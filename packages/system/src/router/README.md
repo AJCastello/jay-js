@@ -285,15 +285,77 @@ type TRouterOptions = {
 
 ### Path Pattern Syntax
 
-The router uses path-to-regexp for path matching, offering powerful pattern matching capabilities:
+The router uses [path-to-regexp](https://github.com/pillarjs/path-to-regexp) for matching URL paths to routes. This allows for powerful path pattern matching features:
 
-- Static segments: `/users/profile`
-- Parameter segments: `/users/:id`
-- Optional parameters: `/files/:folder?/items/:id?`
-- Wildcard routes: `/files/*`
-- Regexp parameters: `/users/:id(\\d+)` (matches only numeric IDs)
+#### Named Parameters
 
-For comprehensive documentation on path patterns, see the [path-to-regexp documentation](https://github.com/pillarjs/path-to-regexp).
+Match dynamic segments with named parameters:
+
+```typescript
+// Matches /users/123, /users/abc, etc.
+{
+  path: '/users/:id',
+  element: () => createUserComponent()
+}
+```
+
+#### Optional Parameters
+
+Make parts of the route optional using braces:
+
+```typescript
+// Matches /files and /files/document.pdf
+{
+  path: '/files{/:filename}',
+  element: () => createFileViewer()
+}
+```
+
+#### Wildcard Parameters
+
+Match multiple segments with wildcards:
+
+```typescript
+// Matches /docs/getting-started, /docs/getting-started/installation, etc.
+{
+  path: '/docs/*splat',
+  element: () => createDocViewer()
+}
+```
+
+#### Parameter Modifiers
+
+Parameters can have custom matching patterns:
+
+```typescript
+// Only matches numeric IDs
+{
+  path: '/users/:id(\\d+)',
+  element: () => createUserComponent()
+}
+
+// Only matches specific file extensions
+{
+  path: '/files/:name.:ext(jpg|png|gif)',
+  element: () => createImageViewer()
+}
+```
+
+#### Accessing Parameters
+
+Parameters from the URL can be accessed using the `getParams` function:
+
+```typescript
+import { getParams } from '@jay-js/system';
+
+function UserProfile() {
+  const { id } = getParams();
+  // Use id to fetch user data
+  return createProfileElement(id);
+}
+```
+
+For routes with wildcard parameters (`*splat`), the parameter value will be an array of path segments.
 
 ### LazyModule Integration
 
