@@ -15,10 +15,10 @@
 export type TRoute = {
 	path: string;
 	element?:
-	| (HTMLElement | DocumentFragment)
-	| ((params?: any) => HTMLElement | DocumentFragment)
-	| ((params?: any) => Promise<HTMLElement | DocumentFragment>)
-	| undefined;
+		| (HTMLElement | DocumentFragment)
+		| ((params?: any) => HTMLElement | DocumentFragment)
+		| ((params?: any) => Promise<HTMLElement | DocumentFragment>)
+		| undefined;
 	target?: HTMLElement | string;
 	layout?: boolean;
 	children?: Array<TRoute>;

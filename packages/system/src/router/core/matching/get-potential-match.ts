@@ -15,8 +15,8 @@ export function getPotentialMatch(): TPotentialMatch {
 	// This is a better approach than just comparing result length
 	potentialMatches.sort((a, b) => {
 		// Count number of path segments
-		const aSegments = a.route.path.split('/').filter(Boolean).length;
-		const bSegments = b.route.path.split('/').filter(Boolean).length;
+		const aSegments = a.route.path.split("/").filter(Boolean).length;
+		const bSegments = b.route.path.split("/").filter(Boolean).length;
 
 		// More segments = higher priority
 		if (aSegments !== bSegments) {
@@ -52,7 +52,7 @@ export function getPotentialMatches(): Array<TPotentialMatch> {
 		if (matchResult) {
 			// Extract param values and ensure they are strings
 			const paramValues = Object.values(matchResult.params || {})
-				.map(value => typeof value === 'string' ? value : Array.isArray(value) ? value.join('/') : String(value))
+				.map((value) => (typeof value === "string" ? value : Array.isArray(value) ? value.join("/") : String(value)))
 				.filter(Boolean);
 
 			potentialMatches.push({

@@ -16,7 +16,7 @@ import { createMatcher } from "./helpers";
  * // Result: { id: '123', filter: 'active' }
  */
 export function getParams(): Record<string, string | string[]> {
-	let params: Record<string, string | string[]> = {};
+	const params: Record<string, string | string[]> = {};
 	const match = getPotentialMatch();
 
 	if (match.route && match.route.path) {

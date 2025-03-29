@@ -1,5 +1,5 @@
+import { compile, match, pathToRegexp } from "path-to-regexp";
 import { routerDefineOptions } from "../core/configuration";
-import { pathToRegexp, match, compile } from "path-to-regexp";
 
 /**
  * Converts a route path to a regular expression pattern
