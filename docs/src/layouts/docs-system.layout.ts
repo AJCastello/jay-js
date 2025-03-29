@@ -5,7 +5,7 @@ import { DocsNavBar } from "../components/navbar/docs-nav-bar";
 
 import "../utils/set-nav-style";
 
-export function SystemDocs() {
+export function DocsSystem() {
 	return Section({
 		className: "min-h-screen flex flex-col",
 		children: [

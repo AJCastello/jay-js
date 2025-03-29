@@ -1,24 +1,34 @@
-import { Button, Section } from "@jay-js/ui";
+import { Section } from "@jay-js/ui";
+import { Hero, Watch, FaqHeader, FaqList, CallToAction } from "../components/home";
+import { ForWho } from "../components/home/for-who";
+import { Note } from "../components/home/note";
+import { Wizard } from "../components/home/wizard";
+import { Features } from "../components/home/features";
+import { Numbers } from "../components/home/numbers";
+import { Pricing } from "../components/home/pricing/pricing";
 
 export function Home() {
-	let count = 0;
-
-	function handleCount(event: MouseEvent) {
-		count++;
-		const target = event.target as HTMLButtonElement;
-		target.innerHTML = `Count is ${count}`;
-	}
-
 	return Section({
-		tag: "section",
-		className: "flex flex-col justify-center items-center",
+		tag: "main",
 		children: [
-			Button({
-				color: "btn-primary",
-				className: "normal-case",
-				children: `Count is ${count}`,
-				onclick: handleCount,
-			}),
-		],
+			Hero(),
+			Note(),
+			ForWho(),
+			Wizard(),
+			Features(),
+			Watch(),
+			// Video(),
+			Pricing(),
+			Numbers(),
+			// Benefits(),
+			// Customers(),
+			// Highlight(),
+			// Offer(),
+			// TestimonialsHeader(),
+			// TestimonialsList(),
+			FaqHeader(),
+			FaqList(),
+			CallToAction()
+		]
 	});
 }

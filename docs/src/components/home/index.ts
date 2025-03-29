@@ -1,0 +1,13 @@
+export { Hero } from "./hero";
+export { Customers } from "./customers";
+export { Benefits } from "./benefits";
+export { Highlight } from "./highlight";
+export { Watch } from "./watch";
+export { Offer } from "./offer";
+export { Video } from "./video";
+export { TestimonialsHeader } from "./testimonials-header";
+export { TestimonialsList } from "./testimonials-list";
+export { FaqHeader } from "./faq-header";
+export { FaqList } from "./faq-list";
+export { CallToAction } from "./call-to-action";
+export { Pricing } from "./pricing";
