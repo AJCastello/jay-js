@@ -59,7 +59,7 @@ export function LocaleSelector() {
           DropdownLabel({
             children: Img({
               className: "h-8 w-8 rounded-full object-cover",
-              src: "", //locales.find((lang) => lang.code === intl("locale"),
+              src: "", //locales.find((lang) => lang.code === intl("locale"), // FIX: 
               alt: "flag icon"
             }),
             className: "bg-base-200 w-12 h-12 rounded-full flex items-center justify-center text-lg cursor-pointer hover:ring-1 ring-primary/40 ring-offset-1 ring-offset-base-100"
