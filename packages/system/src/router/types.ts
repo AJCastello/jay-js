@@ -11,14 +11,15 @@
  * @property {Record<string, any>} [params] - Additional parameters to pass to the module
  * @property {HTMLElement} [loader] - Custom loader element to show while the route is loading
  * @property {(route: TRouteInstance) => boolean | Promise<boolean>} [guard] - Function that controls access to the route, returning true to allow access
+ * @property {Record<string, any>} [metadata] - Additional metadata to associate with the route, can be used for navigation, titles, permissions, etc.
  */
 export type TRoute = {
 	path: string;
 	element?:
-		| (HTMLElement | DocumentFragment)
-		| ((params?: any) => HTMLElement | DocumentFragment)
-		| ((params?: any) => Promise<HTMLElement | DocumentFragment>)
-		| undefined;
+	| (HTMLElement | DocumentFragment)
+	| ((params?: any) => HTMLElement | DocumentFragment)
+	| ((params?: any) => Promise<HTMLElement | DocumentFragment>)
+	| undefined;
 	target?: HTMLElement | string;
 	layout?: boolean;
 	children?: Array<TRoute>;
@@ -27,6 +28,7 @@ export type TRoute = {
 	params?: Record<string, any>;
 	loader?: HTMLElement;
 	guard?: (route: TRouteInstance) => boolean | Promise<boolean>;
+	metadata?: Record<string, any>;
 };
 
 /**
