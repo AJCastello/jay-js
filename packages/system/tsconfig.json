@@ -12,13 +12,18 @@
     "outDir": "./dist",
     "strict": true,
     "noImplicitAny": true,
-    "types": ["jest", "node"],
+    "types": [
+      "jest",
+      "node"
+    ],
     "esModuleInterop": true
   },
   "include": [
     "./src/**/*",
     "./src/index.ts",
-    "./tests/**/*"
+    "./tests/**/*",
+    "legacy/draggable",
+    "legacy/theme"
   ],
   "exclude": [
     "./node_modules",
