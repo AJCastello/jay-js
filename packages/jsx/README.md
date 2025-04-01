@@ -14,7 +14,6 @@
   - [Types](#types)
 - [Examples](#examples)
 - [Contributing](#contributing)
-- [License](#license)
 
 ## Installation
 
