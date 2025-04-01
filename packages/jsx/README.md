@@ -175,7 +175,3 @@ document.body.appendChild(list);
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-MIT © [AJ Castello](https://github.com/AJCastello)
