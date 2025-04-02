@@ -4,6 +4,7 @@ import { DocsSystem } from "../layouts/docs-system.layout";
 import { DocsIntro } from "../pages/docs/docs-intro";
 import { Article } from "../pages/docs/article";
 import { Home } from "../pages/home";
+import { DocsJsx } from "../layouts/docs-jsx.layout";
 
 export function Routes() {
 	Router(
@@ -26,6 +27,17 @@ export function Routes() {
 			{
 				path: "/docs/system",
 				element: DocsSystem,
+				layout: true,
+				children: [
+					{
+						path: "/:slug",
+						element: Article,
+					},
+				],
+			},
+			{
+				path: "/docs/jsx",
+				element: DocsJsx,
 				layout: true,
 				children: [
 					{

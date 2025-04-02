@@ -112,6 +112,41 @@ export default [
     "articleId": 1
   },
   {
+    "title": "Recursos Avançados do Router",
+    "slug": "router-advanced",
+    "category": "Roteamento",
+    "categoryId": 1,
+    "articleId": 5
+  },
+  {
+    "title": "Configuração do Router",
+    "slug": "router-configuration",
+    "category": "Roteamento",
+    "categoryId": 1,
+    "articleId": 2
+  },
+  {
+    "title": "Navegação com o Router",
+    "slug": "router-navigation",
+    "category": "Roteamento",
+    "categoryId": 1,
+    "articleId": 3
+  },
+  {
+    "title": "Visão Geral do Router",
+    "slug": "router-overview",
+    "category": "Roteamento",
+    "categoryId": 1,
+    "articleId": 1
+  },
+  {
+    "title": "Definição de Rotas",
+    "slug": "router-routes",
+    "category": "Roteamento",
+    "categoryId": 1,
+    "articleId": 4
+  },
+  {
     "title": "Estado Básico",
     "slug": "state-basic",
     "category": "State Management",
@@ -208,5 +243,40 @@ export default [
     "category": "Form Management",
     "categoryId": 3,
     "articleId": 3
+  },
+  {
+    "title": "Chaves Únicas",
+    "slug": "utils-core-keys",
+    "category": "Utilitários",
+    "categoryId": 7,
+    "articleId": 4
+  },
+  {
+    "title": "Renderização DOM",
+    "slug": "utils-dom-render",
+    "category": "Utilitários",
+    "categoryId": 7,
+    "articleId": 3
+  },
+  {
+    "title": "Seletores DOM",
+    "slug": "utils-dom-selectors",
+    "category": "Utilitários",
+    "categoryId": 7,
+    "articleId": 2
+  },
+  {
+    "title": "Exemplos Práticos",
+    "slug": "utils-examples",
+    "category": "Utilitários",
+    "categoryId": 7,
+    "articleId": 5
+  },
+  {
+    "title": "Visão Geral de Utilitários",
+    "slug": "utils-overview",
+    "category": "Utilitários",
+    "categoryId": 7,
+    "articleId": 1
   }
 ];

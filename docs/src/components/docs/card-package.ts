@@ -4,8 +4,7 @@ import type { IJayJSPackage } from "../../types";
 
 export function CardPackage(jayJsPackage: IJayJSPackage) {
 	return Card({
-		className:
-			"w-full hover:shadow-xl hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer bg-base-content/20",
+		className: "w-full hover:shadow-xl hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer bg-base-content/20",
 		children: [
 			// CardFigure({
 			//   children: [
