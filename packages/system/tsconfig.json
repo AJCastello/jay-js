@@ -21,12 +21,12 @@
   "include": [
     "./src/**/*",
     "./src/index.ts",
-    "./tests/**/*",
-    "legacy/draggable",
-    "legacy/theme"
+    "./tests/**/*"
   ],
   "exclude": [
     "./node_modules",
-    "./dist"
+    "./dist",
+    "legacy/draggable",
+    "legacy/theme"
   ]
 }
