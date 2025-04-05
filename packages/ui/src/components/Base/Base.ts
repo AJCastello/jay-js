@@ -44,6 +44,7 @@ function processRemovedElement(element: HTMLElement) {
 		if (ondismount) {
 			try {
 				ondismount(element);
+				console.log("JayJS: ondismount callback executed for element:", id);
 			} catch (error) {
 				console.error("JayJS: Error executing ondismount callback:", error);
 			}
