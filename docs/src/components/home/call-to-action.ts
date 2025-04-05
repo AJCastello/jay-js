@@ -1,41 +1,51 @@
-import { Typography, Box, Link, Section } from "@jay-js/ui";
-import { intl } from "../../locales";
+import { Box, Icon, Link, Section, Typography } from "@jay-js/ui";
 
 export function CallToAction() {
   return Section({
     tag: "section",
-    className: "container p-8 mx-auto",
-    children: [
-      Box({
-        className: "flex flex-wrap items-center justify-between w-full max-w-4xl gap-5 mx-auto text-base-content bg-primary px-7 py-7 lg:px-12 lg:py-12 lg:flex-nowrap rounded-xl",
-        children: [
-          Box({
-            className: "flex-grow text-center lg:text-left text-neutral-content",
-            children: [
-              Typography({
-                className: "text-2xl font-medium lg:text-3xl",
-                children: intl("Ready to try-out this template?")
-              }),
-              Typography({
-                className: "mt-2 font-medium text-opacity-90 lg:text-xl",
-                children: intl("Don't let your visitors see a poor landing.")
-              })
-            ]
-          }),
-          Box({
-            className: "flex-shrink-0 w-full text-center lg:w-auto",
-            children: [
-              Link({
-                href: "https://github.com/web3templates",
-                target: "_blank",
-                rel: "noopener",
-                className: "inline-block py-3 mx-auto text-lg font-medium text-center text-primary bg-white rounded-md px-7 no-underline",
-                children: intl("Download for Free")
-              })
-            ]
-          })
-        ]
-      })
-    ]
+    className: "container py-20 mx-auto",
+    children: Box({
+      className: "bg-gradient-to-r from-primary to-accent text-primary-content rounded-xl shadow-xl p-12 text-center",
+      children: [
+        Typography({
+          tag: "h2",
+          className: "text-4xl font-bold mb-4",
+          children: "Ready to Build Something Amazing?"
+        }),
+        Typography({
+          className: "text-xl max-w-2xl mx-auto mb-8 opacity-90",
+          children: "Get started with JayJS today and experience the perfect balance of simplicity, flexibility, and performance."
+        }),
+        Box({
+          className: "flex flex-wrap justify-center gap-4",
+          children: [
+            Link({
+              href: "/docs/getting-started",
+              className: "btn bg-white text-primary hover:bg-base-200 border-none",
+              children: [
+                "Get Started",
+                Icon({
+                  className: "ml-2",
+                  icon: "ph-duotone ph-arrow-right"
+                })
+              ]
+            }),
+            Link({
+              href: "https://github.com/jay-js/jay-js",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "btn btn-outline border-white text-white hover:bg-white hover:text-primary",
+              children: [
+                "Star on GitHub",
+                Icon({
+                  className: "ml-2",
+                  icon: "ph-duotone ph-star"
+                })
+              ]
+            })
+          ]
+        })
+      ]
+    })
   });
 }

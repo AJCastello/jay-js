@@ -1,35 +1,44 @@
-import { Typography, Link, Box, Img, Section } from "@jay-js/ui";
-
-import HeroImage from "/assets/images/mockup-app.png";
+import { Box, Link, Img, Section, Typography } from "@jay-js/ui";
 import { intl } from "../../locales";
 
 export function Hero() {
   return Section({
     tag: "section",
-    className: "container py-24 mx-auto flex flex-wrap",
+    className: "container mx-auto py-24 flex flex-wrap items-center",
     children: [
       Box({
-        className: "flex items-center w-full md:w-1/3",
+        className: "flex items-center w-full lg:w-1/2",
         children: [
           Box({
-            className: "max-w-2xl mb-8",
+            className: "max-w-2xl",
             children: [
               Typography({
-                className: "text-4xl font-bold",
-                children: intl("Welcome")
+                className: "text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent",
+                children: "JayJS"
               }),
               Typography({
-                className: "py-5 text-lg",
-                children: intl("Sell more with WEB delivery app. Streamline your orders with your own App and WhatsApp. For any business model, without intermediaries and without commission. Check it out!")
+                tag: "h2",
+                className: "text-3xl font-bold mt-2",
+                children: "Lightweight & Intuitive JavaScript Framework"
+              }),
+              Typography({
+                className: "py-5 text-lg opacity-80",
+                children: "Build modern web applications with a framework that prioritizes simplicity and performance. JayJS combines the best of both worlds: intuitive APIs with minimal overhead."
               }),
               Box({
-                className: "flex flex-col items-start space-y-3 sm:space-x-4 sm:space-y-0 sm:items-center sm:flex-row",
+                className: "flex flex-wrap gap-4 mt-4",
                 children: [
                   Link({
+                    href: "/docs",
+                    className: "btn btn-primary no-underline",
+                    children: "Get Started"
+                  }),
+                  Link({
+                    href: "https://github.com/jay-js/jay-js",
                     target: "_blank",
-                    href: "https://portal-rada.web.app/",
-                    className: "btn btn-primary no-underline btn-md",
-                    children: intl("Start FREE"),
+                    rel: "noopener noreferrer",
+                    className: "btn btn-outline no-underline",
+                    children: "GitHub"
                   })
                 ]
               })
@@ -38,17 +47,25 @@ export function Hero() {
         ]
       }),
       Box({
-        className: "flex items-center justify-center w-full md:w-2/3",
-        children: Img({
-          alt: "Mockup do aplicativo Rada",
-          loading: "eager",
-          decoding: "async",
-          className: "object-cover ml-4",
-          style: {
-            color: "transparent"
-          },
-          src: HeroImage
-        })
+        className: "flex items-center justify-center w-full lg:w-1/2 mt-10 lg:mt-0",
+        children: [
+          Box({
+            className: "rounded-lg bg-base-200 shadow-xl p-6 w-full max-w-lg",
+            children: [
+              Box({
+                tag: "pre",
+                className: "language-bash",
+                children: [
+                  Typography({
+                    tag: "code",
+                    className: "language-bash font-mono text-sm",
+                    children: "# Install using your favorite package manager\nnpm install @jay-js/system @jay-js/ui\n\n# or with JSX support\nnpm install @jay-js/system @jay-js/ui @jay-js/jsx"
+                  })
+                ]
+              })
+            ]
+          })
+        ]
       })
     ]
   });
