@@ -2,17 +2,13 @@ import { mergeClasses } from "../../utils/merge-classes.js";
 import { uniKey } from "../../utils/uni-key.js";
 import type { TBase, TBaseTagMap, TStyle } from "./Base.types.js";
 
-// Sistema de gerenciamento de ciclo de vida para elementos
 const elementLifecycle = new Map<string, { element: HTMLElement; ondismount?: (element: HTMLElement) => void }>();
 
-// MutationObserver para detectar elementos removidos
 const observer = new MutationObserver((mutations) => {
 	for (const mutation of mutations) {
 		if (mutation.type === "childList" && mutation.removedNodes.length > 0) {
-			// Processa todos os nós removidos
 			mutation.removedNodes.forEach((node) => {
 				if (node instanceof HTMLElement) {
-					// Checa o elemento removido e todos os seus descendentes
 					processRemovedElement(node);
 					const removedElements = node.querySelectorAll("*");
 					removedElements.forEach((el) => {
@@ -26,7 +22,6 @@ const observer = new MutationObserver((mutations) => {
 	}
 });
 
-// Inicia a observação no documento
 function startObserver() {
 	if (typeof document !== "undefined") {
 		observer.observe(document.body, {
@@ -36,7 +31,6 @@ function startObserver() {
 	}
 }
 
-// Função para processar elementos removidos
 function processRemovedElement(element: HTMLElement) {
 	const id = element.id;
 	if (id && elementLifecycle.has(id)) {
@@ -49,12 +43,10 @@ function processRemovedElement(element: HTMLElement) {
 				console.error("JayJS: Error executing ondismount callback:", error);
 			}
 		}
-		// Remove do registro após execução
 		elementLifecycle.delete(id);
 	}
 }
 
-// Inicia o observer quando o documento estiver pronto
 if (typeof document !== "undefined") {
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", startObserver);
@@ -69,7 +61,6 @@ export function Base<T extends TBaseTagMap = "div">(
 	const base = document.createElement(tag || "div");
 	ref && (ref.current = base);
 
-	// Garantir um ID único para rastrear o elemento
 	const elementId = id || uniKey();
 	base.id = elementId;
 
@@ -97,7 +88,7 @@ export function Base<T extends TBaseTagMap = "div">(
 			base.dataset[key] = value as string;
 		});
 
-	// Registrar elemento para gerenciamento de ciclo de vida se tiver onmount ou ondismount
+	// TODO: fix
 	if (ondismount) {
 		elementLifecycle.set(elementId, {
 			element: base,
@@ -105,7 +96,6 @@ export function Base<T extends TBaseTagMap = "div">(
 		});
 	}
 
-	// Execute onmount após o elemento ser adicionado ao DOM
 	if (onmount) {
 		setTimeout(() => {
 			try {
