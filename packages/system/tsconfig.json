@@ -27,6 +27,5 @@
     "./node_modules",
     "./dist",
     "legacy/draggable",
-    "legacy/theme"
   ]
 }

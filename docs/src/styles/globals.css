@@ -9,7 +9,7 @@
 }	
 @plugin "daisyui/theme" {
   name: "light";
-  default: false;
+  default: true;
   prefersdark: false;
   color-scheme: "light";
   --color-base-100: oklch(100% 0 0);
@@ -44,12 +44,10 @@
 
 @plugin "daisyui/theme" {
 	name: "dark";
-  default: false;
-  prefersdark: true;
+  default: true;
+  prefersdark: false;
   color-scheme: "dark";
-  /* --color-base-100: oklch(25.33% 0.016 252.42);
-  --color-base-200: oklch(23.26% 0.014 253.1);
-  --color-base-300: oklch(21.15% 0.012 254.09); */
+  
 	--color-base-100: oklch(30.857% 0.023 264.149);
   --color-base-200: oklch(28.036% 0.019 264.182);
   --color-base-300: oklch(26.346% 0.018 262.177);
