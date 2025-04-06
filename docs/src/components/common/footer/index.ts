@@ -13,7 +13,6 @@ import {
 import { intl } from "../../../locales";
 
 export function Footer() {
-  // Adicionando links específicos para o footer
   const footerNavItems = [
     ...navigationItems,
     {
@@ -31,7 +30,6 @@ export function Footer() {
     }
   ];
 
-  // Links adicionais para aprendizado e recursos
   const resourceItems = [
     {
       label: intl("Getting Started"),
@@ -63,7 +61,6 @@ export function Footer() {
       Box({
         className: "grid grid-cols-1 gap-10 pt-10 mx-auto mt-5 border-t border-base-300 lg:grid-cols-5",
         children: [
-          // Logo e descrição
           Box({
             className: "lg:col-span-2",
             children: [
@@ -76,8 +73,6 @@ export function Footer() {
               })
             ]
           }),
-
-          // Links de navegação
           Box({
             children: [
               Typography({
@@ -90,8 +85,6 @@ export function Footer() {
               })
             ]
           }),
-
-          // Links de recursos
           Box({
             children: [
               Typography({
@@ -104,8 +97,6 @@ export function Footer() {
               })
             ]
           }),
-
-          // Links legais e redes sociais
           Box({
             children: [
               Typography({
@@ -128,8 +119,6 @@ export function Footer() {
           })
         ]
       }),
-
-      // Copyright
       Box({
         className: "my-10 text-sm text-center opacity-50",
         children: [

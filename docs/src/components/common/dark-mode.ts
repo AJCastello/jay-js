@@ -1,4 +1,4 @@
-import { Icon, Box, Typography } from "@jay-js/ui";
+import { Icon, Box, Typography, Button } from "@jay-js/ui";
 import { setTheme } from "@jay-js/system";
 
 export function DarkModeToggle() {
@@ -17,9 +17,10 @@ export function DarkModeToggle() {
   return Box({
     className: "flex flex-row items-center justify-center ml-2 sm:ml-3",
     children: [
-      Typography({
-        tag: "span",
-        className: "bg-base-200 w-12 h-12 rounded-full flex items-center justify-center text-lg cursor-pointer hover:ring-1 ring-primary/40 ring-offset-1 ring-offset-base-100",
+      Button({
+        variant: "btn-ghost",
+        format: "btn-circle",
+        size: "btn-sm",
         children: iconTheme,
         onclick: handleThemeChange
       })

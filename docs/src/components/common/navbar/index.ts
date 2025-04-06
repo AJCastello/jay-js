@@ -10,19 +10,14 @@ export function NavBar() {
     tag: "nav",
     className: "w-full container relative flex flex-wrap items-center justify-between p-8 mx-auto lg:justify-between xl:px-0",
     children: [
-      // Logo section
       Box({
         className: "flex flex-wrap items-center justify-between w-full lg:w-auto",
         children: [NavBarLogo()]
       }),
-
-      // Navigation menu
       Box({
         className: "hidden text-center md:flex grow items-center justify-center",
-        children: navigationItems.map((item) => NavBarMenuItem(item))
+        children: navigationItems.map(NavBarMenuItem)
       }),
-
-      // Right side actions
       Box({
         className: "hidden mr-3 space-x-4 lg:flex nav__item",
         children: [

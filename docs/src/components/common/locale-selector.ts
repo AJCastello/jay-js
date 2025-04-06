@@ -57,12 +57,13 @@ export function LocaleSelector() {
       Dropdown({
         children: [
           DropdownLabel({
+            className: "btn btn-ghost btn-circle btn-sm",
             children: Img({
               className: "h-8 w-8 rounded-full object-cover",
               src: "", //locales.find((lang) => lang.code === intl("locale"), // FIX: 
               alt: "flag icon"
             }),
-            className: "bg-base-200 w-12 h-12 rounded-full flex items-center justify-center text-lg cursor-pointer hover:ring-1 ring-primary/40 ring-offset-1 ring-offset-base-100"
+            // className: "bg-base-200 w-12 h-12 rounded-full flex items-center justify-center text-lg cursor-pointer hover:ring-1 ring-primary/40 ring-offset-1 ring-offset-base-100"
           }),
           DropdownContent({
             className: "menu p-4 gap-2 bg-base-100 rounded-box w-52 shadow-lg border border-solid border-base-200 z-10",
