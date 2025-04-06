@@ -1,6 +1,6 @@
 import { Section, Outlet } from "@jay-js/ui";
-import { Footer } from "../components/common/footer";
 import { NavBar } from "../components/common/navbar";
+import { Footer } from "../components/common/footer";
 
 export function SiteLayout() {
 	return Section({

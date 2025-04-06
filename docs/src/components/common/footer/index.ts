@@ -13,12 +13,46 @@ import {
 import { intl } from "../../../locales";
 
 export function Footer() {
-  // Adicionando "My Account" apenas no footer
+  // Adicionando links específicos para o footer
   const footerNavItems = [
     ...navigationItems,
     {
-      label: intl("My Account"),
-      href: "https://portal-rada.web.app/"
+      label: intl("Community"),
+      href: "/#community",
+      scrollTo: "#community"
+    },
+    {
+      label: intl("Blog"),
+      href: "/blog"
+    },
+    {
+      label: intl("About"),
+      href: "/about"
+    }
+  ];
+
+  // Links adicionais para aprendizado e recursos
+  const resourceItems = [
+    {
+      label: intl("Getting Started"),
+      href: "/#getting-started",
+      scrollTo: "#getting-started"
+    },
+    {
+      label: intl("API Reference"),
+      href: "/docs/api"
+    },
+    {
+      label: intl("Tutorials"),
+      href: "/docs/tutorials"
+    },
+    {
+      label: intl("Examples"),
+      href: "/docs/examples"
+    },
+    {
+      label: intl("CLI Tools"),
+      href: "/docs/cli"
     }
   ];
 
@@ -38,36 +72,57 @@ export function Footer() {
               }),
               Typography({
                 className: "max-w-md mt-4",
-                children: intl("Nextly is a free landing page & marketing website template for startups and indie projects. Its built with Next.js & TailwindCSS. And its completely open-source.")
+                children: intl("Jay JS is a lightweight and intuitive JavaScript framework for building modern web applications with minimal overhead. Build faster with a framework designed for simplicity and performance.")
               })
             ]
           }),
 
           // Links de navegação
           Box({
-            children: Box({
-              className: "flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0",
-              children: footerNavItems.map(FooterNavItem)
-            })
-          }),
-
-          // Links legais
-          Box({
-            children: Box({
-              className: "flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0",
-              children: legalItems.map(FooterLegalItem)
-            })
-          }),
-
-          // Redes sociais
-          Box({
             children: [
-              Box({
-                children: intl("Follow us")
+              Typography({
+                className: "font-semibold mb-3",
+                children: intl("Navigation")
               }),
               Box({
-                className: "flex mt-5",
+                className: "flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0",
+                children: footerNavItems.map(FooterNavItem)
+              })
+            ]
+          }),
+
+          // Links de recursos
+          Box({
+            children: [
+              Typography({
+                className: "font-semibold mb-3",
+                children: intl("Resources")
+              }),
+              Box({
+                className: "flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0",
+                children: resourceItems.map(FooterNavItem)
+              })
+            ]
+          }),
+
+          // Links legais e redes sociais
+          Box({
+            children: [
+              Typography({
+                className: "font-semibold mb-3",
+                children: intl("Connect")
+              }),
+              Box({
+                className: "flex mt-2 mb-5",
                 children: socialItems.map(FooterSocialItem)
+              }),
+              Typography({
+                className: "font-semibold mb-3",
+                children: intl("Legal")
+              }),
+              Box({
+                className: "flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0",
+                children: legalItems.map(FooterLegalItem)
               })
             ]
           })
@@ -78,12 +133,12 @@ export function Footer() {
       Box({
         className: "my-10 text-sm text-center opacity-50",
         children: [
-          `Copyright © ${new Date().getFullYear()
-          }. ${intl("by")} `,
+          `Copyright © ${new Date().getFullYear()}. ${intl("All rights reserved.")} `,
           Link({
-            href: "https://macrostudio.com.br/",
+            href: "https://github.com/jay-js/jay-js",
             target: "_blank",
-            children: "MacroStudio"
+            className: "hover:text-primary",
+            children: "Jay JS"
           })
         ]
       })

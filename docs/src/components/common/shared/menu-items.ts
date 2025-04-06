@@ -8,64 +8,69 @@ export interface MenuItem {
 
 export const navigationItems: MenuItem[] = [
   {
-    label: intl("Start FREE"),
-    href: "https://portal-rada.web.app/"
+    label: intl("Get Started"),
+    href: "/docs"
   },
   {
-    label: intl("How it works"),
+    label: intl("Features"),
     href: "/#features",
     scrollTo: "#features"
   },
   {
-    label: intl("Pricing"),
-    href: "/#pricing",
-    scrollTo: "#pricing"
+    label: intl("Why Jay JS"),
+    href: "/#why-jayjs",
+    scrollTo: "#why-jayjs"
   },
   {
-    label: intl("Support"),
-    href: "/suporte"
+    label: intl("Packages"),
+    href: "/#packages",
+    scrollTo: "#packages"
   },
   {
-    label: intl("FAQ"),
-    href: "/#faq",
-    scrollTo: "#faq"
+    label: intl("Documentation"),
+    href: "/docs"
+  },
+  {
+    label: intl("Examples"),
+    href: "/#code-examples",
+    scrollTo: "#code-examples"
   }
 ];
 
 export const legalItems: MenuItem[] = [
   {
     label: intl("Terms of Use"),
-    href: "/termos"
+    href: "/terms"
   },
   {
     label: intl("Privacy Policy"),
-    href: "/privacidade"
+    href: "/privacy"
   },
   {
-    label: intl("Cookie Policy"),
-    href: "/cookies"
+    label: intl("License"),
+    href: "/license"
   }
 ];
 
 export const socialItems = [
   {
+    label: "GitHub",
+    href: "https://github.com/jay-js/jay-js",
+    icon: "ph-duotone ph-github-logo"
+  },
+  {
     label: "Twitter",
-    href: "https://twitter.com/",
+    href: "https://twitter.com/jayjs_dev",
     icon: "ph-duotone ph-twitter-logo"
   },
   {
-    label: "Facebook",
-    href: "https://facebook.com/",
-    icon: "ph-duotone ph-facebook-logo"
+    label: "Discord",
+    href: "https://discord.gg/jayjs",
+    icon: "ph-duotone ph-discord-logo"
   },
   {
-    label: "Instagram",
-    href: "https://instagram.com/",
-    icon: "ph-duotone ph-instagram-logo"
-  },
-  {
-    label: "Linkedin",
-    href: "https://linkedin.com/",
-    icon: "ph-duotone ph-linkedin-logo"
+    label: "NPM",
+    href: "https://www.npmjs.com/org/jay-js",
+    icon: "ph-duotone ph-package"
   }
 ];

@@ -29,9 +29,16 @@ export function NavBar() {
           LocaleSelector(),
           DarkModeToggle(),
           Link({
-            className: "btn btn-primary no-underline",
-            href: "https://jayjs.org/",
-            children: intl("My Account")
+            className: "btn btn-outline btn-sm no-underline",
+            href: "https://github.com/jay-js/jay-js",
+            target: "_blank",
+            rel: "noopener noreferrer",
+            children: intl("GitHub")
+          }),
+          Link({
+            className: "btn btn-primary btn-sm no-underline",
+            href: "/docs",
+            children: intl("Documentation")
           })
         ]
       })
