@@ -1,4 +1,4 @@
-import { Box, Link, Typography } from "@jay-js/ui";
+import { Link, Typography } from "@jay-js/ui";
 import { Logo } from "../logo";
 import { NavigationLink } from "../shared/navigation-link";
 import { MenuItem } from "../shared/menu-items";
