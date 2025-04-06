@@ -1,7 +1,6 @@
 import { Section, Outlet } from "@jay-js/ui";
 import { Footer } from "../components/common/footer";
 import { NavBar } from "../components/common/navbar";
-import { Widget } from "../components/common/widget";
 
 export function SiteLayout() {
 	return Section({
@@ -9,8 +8,7 @@ export function SiteLayout() {
 		children: [
 			NavBar(),
 			Outlet(),
-			Footer(),
-			Widget()
+			Footer()
 		]
 	});
 }

@@ -82,12 +82,7 @@ export function NavBar() {
             children: [
               Typography({
                 className: "flex items-center space-x-2 text-xl",
-                children: [
-                  Logo("w-12"),
-                  Typography({
-                    children: "Sistemas"
-                  })
-                ]
+                children: Logo("w-12")
               })
             ]
           })
@@ -104,7 +99,7 @@ export function NavBar() {
           DarkModeToggle(),
           Link({
             className: "btn btn-primary no-underline",
-            href: "https://portal-rada.web.app/",
+            href: "https://jayjs.org/",
             children: intl("My Account")
           })
         ]
