@@ -1,4 +1,4 @@
-import type { TBase, TBaseTagMap } from "../Base/Base.types.js";
+import type { TBase, TBaseTagMap } from "@jay-js/elements";
 
 export type TDrawer<T extends TBaseTagMap> = {
 	asChild?: boolean;

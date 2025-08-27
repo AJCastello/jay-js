@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "../Base/Base.js";
-import type { TBaseTagMap } from "../Base/Base.types.js";
-import { Box } from "../Box/Box.js";
+import { Base } from "@jay-js/elements";
+import type { TBaseTagMap } from "@jay-js/elements";
+import { Box } from "@jay-js/elements";
 import type { TButton } from "../Button/Button.types.js";
 
 export function ModalBackdrop<T extends TBaseTagMap = "div">(

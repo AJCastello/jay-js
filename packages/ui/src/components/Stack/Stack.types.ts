@@ -1,4 +1,4 @@
-import type { TBase, TBaseTagMap } from "../Base/Base.types.js";
+import type { TBase, TBaseTagMap } from "@jay-js/elements";
 
 export type TStack<T extends TBaseTagMap> = {
 	position?: "stack-top" | "stack-bottom" | "stack-start" | "stack-end";

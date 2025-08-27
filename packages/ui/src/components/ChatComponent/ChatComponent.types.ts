@@ -1,4 +1,4 @@
-import type { TBase, TBaseTagMap } from "../Base/Base.types.js";
+import type { TBase, TBaseTagMap } from "@jay-js/elements";
 
 export type TChatComponent<T extends TBaseTagMap> = {
 	component?: "chat-bubble" | "chat-image" | "chat-header" | "chat-footer";

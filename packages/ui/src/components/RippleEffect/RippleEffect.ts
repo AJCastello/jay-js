@@ -1,5 +1,5 @@
 import "./RippleEffect.style.css";
-import { Base } from "../Base/Base.js";
+import { Base } from "@jay-js/elements";
 
 export function RippleEffect(event: MouseEvent): HTMLSpanElement {
 	if ("layerX" in event && "layerY" in event) {

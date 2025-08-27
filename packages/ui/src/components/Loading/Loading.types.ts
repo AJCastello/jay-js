@@ -1,4 +1,4 @@
-import type { TBase, TBaseTagMap } from "../Base/Base.types.js";
+import type { TBase, TBaseTagMap } from "@jay-js/elements";
 
 export type TLoading<T extends TBaseTagMap> = {
 	type?: "loading-spinner" | "loading-dots" | "loading-ring" | "loading-ball" | "loading-bars" | "loading-infinity";

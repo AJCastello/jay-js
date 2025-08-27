@@ -1,4 +1,4 @@
-import type { TBase, TBaseTagMap } from "../Base/Base.types.js";
+import type { TBase, TBaseTagMap } from "@jay-js/elements";
 
 export type TChat<T extends TBaseTagMap> = {
 	position?: "chat-start" | "chat-end";

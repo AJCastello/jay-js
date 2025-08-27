@@ -1,5 +1,5 @@
-import { TBase, type TBaseTagMap } from "../Base/Base.types.js";
-import type { TListItem } from "../ListItem/ListItem.types.js";
+import { TBase, type TBaseTagMap } from "@jay-js/elements";
+import type { TListItem } from "@jay-js/elements";
 
 export type TMenuItem<T extends TBaseTagMap> = {
 	disabled?: boolean;

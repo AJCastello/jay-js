@@ -1,5 +1,5 @@
-import { Base } from "../Base/Base.js";
-import type { TBase, TBaseTagMap } from "../Base/Base.types.js";
+import { Base } from "@jay-js/elements";
+import type { TBase, TBaseTagMap } from "@jay-js/elements";
 
 export function DropdownLabel<T extends TBaseTagMap = "label">(
 	{ ...props }: TBase<T> = { tag: "label" },

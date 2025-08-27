@@ -1,6 +1,6 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
-import type { TBaseTagMap } from "../Base/Base.types.js";
-import { List } from "../List/List.js";
+import type { TBaseTagMap } from "@jay-js/elements";
+import { List } from "@jay-js/elements";
 import type { TSteps } from "./Steps.types.js";
 
 export function Steps<T extends TBaseTagMap = "ul">(

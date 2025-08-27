@@ -1,4 +1,4 @@
-import { TBase, type TBaseTagMap } from "../Base/Base.types.js";
+import { TBase, type TBaseTagMap } from "@jay-js/elements";
 import type { TList } from "../List/List.types.js";
 
 export type TMenu<T extends TBaseTagMap> = {
