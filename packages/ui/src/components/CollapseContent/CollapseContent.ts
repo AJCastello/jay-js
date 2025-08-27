@@ -6,7 +6,7 @@ import type { TCollapseContent } from "./CollapseContent.types.js";
 export function CollapseContent<T extends TBaseTagMap = "div">(
 	{ ...props }: TCollapseContent<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["collapse-content", props.className]);
+	const className = mergeClasses("collapse-content", props.className);
 
 	return Base({
 		...props,

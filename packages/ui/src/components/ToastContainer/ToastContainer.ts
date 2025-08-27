@@ -8,7 +8,7 @@ export function ToastContainer<T extends TBaseTagMap = "div">(
 		tag: "div",
 	},
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["toast-container", props.className]);
+	const className = mergeClasses("toast-container", props.className);
 
 	return Base({
 		...props,

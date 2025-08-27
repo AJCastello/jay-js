@@ -2,55 +2,40 @@ import { mergeClasses } from "../merge-classes";
 
 describe("mergeClasses", () => {
 	it("should merge multiple class strings", () => {
-		// Arrange
-		const classes = ["btn", "btn-primary", "text-white"];
-
 		// Act
-		const result = mergeClasses(classes);
+		const result = mergeClasses("btn", "btn-primary", "text-white");
 
 		// Assert
 		expect(result).toBe("btn btn-primary text-white");
 	});
 
 	it("should filter out falsy values", () => {
-		// Arrange
-		const classes = ["btn", undefined, "btn-primary", null, false, "text-white", ""];
-
 		// Act
-		const result = mergeClasses(classes as string[]);
+		const result = mergeClasses("btn", undefined, "btn-primary", undefined, "text-white");
 
 		// Assert
 		expect(result).toBe("btn btn-primary text-white");
 	});
 
-	it("should handle empty array", () => {
-		// Arrange
-		const classes: string[] = [];
-
+	it("should handle no arguments", () => {
 		// Act
-		const result = mergeClasses(classes);
+		const result = mergeClasses();
 
 		// Assert
 		expect(result).toBe("");
 	});
 
-	it("should handle array with only undefined values", () => {
-		// Arrange
-		const classes = [undefined, undefined];
-
+	it("should handle only undefined values", () => {
 		// Act
-		const result = mergeClasses(classes);
+		const result = mergeClasses(undefined, undefined);
 
 		// Assert
 		expect(result).toBe("");
 	});
 
 	it("should resolve Tailwind conflicts", () => {
-		// Arrange
-		const classes = ["p-2", "p-4", "text-red-500", "text-blue-500"];
-
 		// Act
-		const result = mergeClasses(classes);
+		const result = mergeClasses("p-2", "p-4", "text-red-500", "text-blue-500");
 
 		// Assert
 		// tailwind-merge should keep the last conflicting class
@@ -58,11 +43,8 @@ describe("mergeClasses", () => {
 	});
 
 	it("should preserve non-conflicting classes", () => {
-		// Arrange
-		const classes = ["p-2", "m-4", "rounded", "bg-blue-500"];
-
 		// Act
-		const result = mergeClasses(classes);
+		const result = mergeClasses("p-2", "m-4", "rounded", "bg-blue-500");
 
 		// Assert
 		expect(result).toBe("p-2 m-4 rounded bg-blue-500");
@@ -72,10 +54,9 @@ describe("mergeClasses", () => {
 		// Arrange
 		const isActive = true;
 		const isDisabled = false;
-		const classes = ["btn", isActive && "btn-active", isDisabled && "btn-disabled", "text-white"];
 
 		// Act
-		const result = mergeClasses(classes as string[]);
+		const result = mergeClasses("btn", isActive && "btn-active", isDisabled && "btn-disabled", "text-white");
 
 		// Assert
 		expect(result).toBe("btn btn-active text-white");

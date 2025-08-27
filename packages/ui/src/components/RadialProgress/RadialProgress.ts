@@ -6,7 +6,7 @@ import type { TRadialProgress } from "./RadialProgress.types.js";
 export function RadialProgress<T extends TBaseTagMap = "div">(
 	{ value = 0, size, thickness, ...props }: TRadialProgress<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["radial-progress", props.className]);
+	const className = mergeClasses("radial-progress", props.className);
 
 	const element = Base({
 		...props,

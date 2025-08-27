@@ -36,19 +36,17 @@ export function TextInput<T extends TBaseTagMap = "input">(
 	}
 
 	if (startAdornment || endAdornment) {
-		inputElement.className = mergeClasses([className]);
-
-		const containerClassNames = [
-			"input",
-			color,
-			fullWidth ? "w-full" : "",
-			inputSize,
-			containerClassName
-		]
+		inputElement.className = mergeClasses(className);
 
 		const inputLabelContainer = Box({
 			tag: "label",
-			className: mergeClasses(containerClassNames),
+			className: mergeClasses(
+				"input",
+				color,
+				fullWidth ? "w-full" : "",
+				inputSize,
+				containerClassName
+			),
 			children: [
 				getStartAdornment(),
 				inputElement,
@@ -58,14 +56,12 @@ export function TextInput<T extends TBaseTagMap = "input">(
 		return inputLabelContainer as HTMLElementTagNameMap[T];
 	}
 
-	const classNames = [
+	inputElement.className = mergeClasses(
 		"input",
 		color,
 		inputSize,
 		className,
 		fullWidth ? "w-full" : ""
-	];
-
-	inputElement.className = mergeClasses(classNames);
+	);
 	return inputElement as HTMLElementTagNameMap[T];
 }

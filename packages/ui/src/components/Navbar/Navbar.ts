@@ -6,7 +6,7 @@ import type { TNavbar } from "./Navbar.types.js";
 export function Navbar<T extends TBaseTagMap = "nav">(
 	{ ...props }: TNavbar<T> = { tag: "nav" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["navbar", props.className]);
+	const className = mergeClasses("navbar", props.className);
 
 	return Base({
 		...props,

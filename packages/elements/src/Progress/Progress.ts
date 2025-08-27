@@ -6,7 +6,7 @@ import type { TProgress } from "./Progress.types.js";
 export function Progress<T extends TBaseTagMap = "progress">(
 	{ color, ...props }: TProgress<T> = { tag: "progress" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["progress", color, props.className]);
+	const className = mergeClasses("progress", color, props.className);
 
 	return Base<"base">({
 		...props,

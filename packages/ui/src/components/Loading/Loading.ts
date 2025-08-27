@@ -6,7 +6,7 @@ import type { TLoading } from "./Loading.types.js";
 export function Loading<T extends TBaseTagMap = "span">(
 	{ type = "loading-spinner", size = "loading-md", ...props }: TLoading<T> = { tag: "span" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["loading", type, size, props.className]);
+	const className = mergeClasses("loading", type, size, props.className);
 
 	return Base({
 		tag: "span",

@@ -19,15 +19,13 @@ export function TextArea<T extends TBaseTagMap = "textarea">(
 		tag: "textarea",
 	});
 
-	const classNames = [
+	textareaElement.className = mergeClasses(
 		"textarea",
 		variant,
 		color,
 		size,
 		className,
 		fullWidth ? "w-full" : ""
-	];
-
-	textareaElement.className = mergeClasses(classNames);
+	);
 	return textareaElement as HTMLElementTagNameMap[T];
 }

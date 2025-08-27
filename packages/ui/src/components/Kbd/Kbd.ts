@@ -6,7 +6,7 @@ import type { TKbd } from "./Kbd.types.js";
 export function Kbd<T extends TBaseTagMap = "kbd">(
 	{ size, ...props }: TKbd<T> = { tag: "kbd" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["kbd", size, props.className]);
+	const className = mergeClasses("kbd", size, props.className);
 
 	return Base({
 		tag: "kbd",

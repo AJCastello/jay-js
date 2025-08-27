@@ -6,7 +6,7 @@ import type { TCardDescription } from "./CardDescription.types.js";
 export function CardDescription<T extends TBaseTagMap = "p">(
 	{ ...props }: TCardDescription<T> = { tag: "p" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["card-description", props.className]);
+	const className = mergeClasses("card-description", props.className);
 
 	return Base({
 		...props,

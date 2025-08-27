@@ -6,7 +6,7 @@ import type { TMenuTitle } from "./MenuTitle.types.js";
 export function MenuTitle<T extends TBaseTagMap = "li">(
 	{ tag = "li", ...props }: TMenuTitle<T> = { tag: "li" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["menu-title", props.className]);
+	const className = mergeClasses("menu-title", props.className);
 
 	return Base({
 		tag,

@@ -6,7 +6,7 @@ import type { TModal } from "./Modal.types.js";
 export function Modal<T extends TBaseTagMap = "dialog">(
 	{ position, ...props }: TModal<T> = { tag: "dialog" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["modal", position, props.className]);
+	const className = mergeClasses("modal", position, props.className);
 
 	return Base({
 		...props,

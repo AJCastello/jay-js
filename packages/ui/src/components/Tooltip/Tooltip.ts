@@ -6,7 +6,7 @@ import type { TTooltip } from "./Tooltip.types.js";
 export function Tooltip<T extends TBaseTagMap = "div">(
 	{ tip, color, position = "tooltip-top", forceOpen = false, ...props }: TTooltip<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["tooltip", position, forceOpen ? "tooltip-open" : "", color, props.className]);
+	const className = mergeClasses("tooltip", position, forceOpen ? "tooltip-open" : "", color, props.className);
 
 	const tooltipContainer = Base({
 		...props,

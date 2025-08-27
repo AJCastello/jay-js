@@ -8,7 +8,7 @@ import type { TToggle } from "./Toggle.types.js";
 export function Toggle<T extends TBaseTagMap = "div" | "input">(
 	{ label, color, size, position = "toggle-after", formControl, ...props }: TToggle<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["toggle", color, size, props.className]);
+	const className = mergeClasses("toggle", color, size, props.className);
 
 	const toggleElement = Input({
 		...props,
@@ -39,7 +39,7 @@ export function Toggle<T extends TBaseTagMap = "div" | "input">(
 
 		const formControlContainer = Base({
 			...formControl,
-			className: mergeClasses(["form-control", formControl?.className]),
+			className: mergeClasses("form-control", formControl?.className),
 			children: labelElement,
 		}) as HTMLDivElement;
 

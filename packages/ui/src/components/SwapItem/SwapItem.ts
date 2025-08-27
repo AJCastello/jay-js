@@ -6,7 +6,7 @@ import type { TSwapItem } from "./SwapItem.types.js";
 export function SwapItem<T extends TBaseTagMap = "div">(
 	{ state, ...props }: TSwapItem<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses([state, props.className]);
+	const className = mergeClasses(state, props.className);
 
 	return Box({
 		...props,

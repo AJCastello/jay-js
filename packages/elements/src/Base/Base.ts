@@ -85,7 +85,7 @@ export function Base<T extends TBaseTagMap = "div">(
 		if (typeof className === "function" && (className as Function).name.includes("_set_value_effect")) {
 			(className as Function)(base, "className");
 		} else {
-			base.className = mergeClasses([className]);
+			base.className = mergeClasses(className);
 		}
 	}
 

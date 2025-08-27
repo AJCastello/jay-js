@@ -6,7 +6,7 @@ import type { TTimeline } from "./Timeline.types.js";
 export function Timeline<T extends TBaseTagMap = "ul">(
 	{ direction, compact, ...props }: TTimeline<T> = { tag: "ul" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["timeline", direction, compact ? "timeline-compact" : "", props.className]);
+	const className = mergeClasses("timeline", direction, compact ? "timeline-compact" : "", props.className);
 
 	return List({
 		...props,

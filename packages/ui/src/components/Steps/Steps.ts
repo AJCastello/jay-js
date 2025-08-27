@@ -6,7 +6,7 @@ import type { TSteps } from "./Steps.types.js";
 export function Steps<T extends TBaseTagMap = "ul">(
 	{ orientation = "steps-horizontal", ...props }: TSteps<T> = { tag: "ul" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["steps", orientation, props.className]);
+	const className = mergeClasses("steps", orientation, props.className);
 
 	return List({
 		...props,

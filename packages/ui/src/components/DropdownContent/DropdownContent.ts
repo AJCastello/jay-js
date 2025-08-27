@@ -6,7 +6,7 @@ import type { TDropdownContent } from "./DropdownContent.types.js";
 export function DropdownContent<T extends TBaseTagMap = "div">(
 	{ ...props }: TDropdownContent<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["dropdown-content", props.className]);
+	const className = mergeClasses("dropdown-content", props.className);
 
 	return Base({
 		...props,

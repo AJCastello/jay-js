@@ -6,7 +6,7 @@ import type { TCardBody } from "./CardBody.types.js";
 export function CardBody<T extends TBaseTagMap = "div">(
 	{ ...props }: TCardBody<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["card-body", props.className]);
+	const className = mergeClasses("card-body", props.className);
 
 	return Base({
 		...props,

@@ -6,7 +6,7 @@ import type { TBreadcrumbs } from "./Breadcrumbs.types.js";
 export function Breadcrumbs<T extends TBaseTagMap = "div">(
 	{ ...props }: TBreadcrumbs<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["breadcrumbs", props.className]);
+	const className = mergeClasses("breadcrumbs", props.className);
 
 	return Base({
 		...props,

@@ -6,7 +6,7 @@ import type { TTimelineItems } from "./TimelineItems.types.js";
 export function TimelineItems<T extends TBaseTagMap = "li">(
 	{ ...props }: TTimelineItems<T> = { tag: "li" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses([props.className]);
+	const className = mergeClasses(props.className);
 
 	return ListItem({
 		...props,

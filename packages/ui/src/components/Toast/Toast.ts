@@ -6,7 +6,7 @@ import type { TToast } from "./Toast.types.js";
 export function Toast<T extends TBaseTagMap = "div">(
 	{ horizontal = "toast-end", vertical = "toast-top", asChild = false, ...props }: TToast<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["toast", asChild ? "absolute" : "", horizontal, vertical, props.className]);
+	const className = mergeClasses("toast", asChild ? "absolute" : "", horizontal, vertical, props.className);
 
 	const toast = Base({
 		...props,

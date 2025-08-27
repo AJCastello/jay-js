@@ -6,7 +6,7 @@ import type { TRadio } from "./Radio.types.js";
 export function Radio<T extends TBaseTagMap = "input">(
 	{ label, color, size, position = "radio-after", formControl, ...props }: TRadio<T> = { tag: "input" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses(["radio", color, size, props.className]);
+	const className = mergeClasses("radio", color, size, props.className);
 
 	const radioElement = Base({
 		...props,
@@ -31,7 +31,7 @@ export function Radio<T extends TBaseTagMap = "input">(
 		const formControlContainer = Base({
 			...formControl,
 			tag: "div",
-			className: mergeClasses(["form-control", formControl?.className]),
+			className: mergeClasses("form-control", formControl?.className),
 			children: labelElement,
 		});
 		return formControlContainer as HTMLElementTagNameMap[T];

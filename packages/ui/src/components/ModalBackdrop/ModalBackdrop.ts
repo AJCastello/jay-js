@@ -7,7 +7,7 @@ import type { TButton } from "@jay-js/elements";
 export function ModalBackdrop<T extends TBaseTagMap = "div">(
 	{ ...props }: TButton<T> = { tag: "div" },
 ): HTMLDivElement {
-	const className = mergeClasses(["modal-backdrop", props.className]);
+	const className = mergeClasses("modal-backdrop", props.className);
 
 	return Box({
 		className,
