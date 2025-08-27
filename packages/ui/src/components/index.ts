@@ -50,6 +50,7 @@ export * from "./Swap/index.js";
 export * from "./SwapItem/index.js";
 export * from "./TabItem/index.js";
 export * from "./Tabs/index.js";
+export * from "./TextInput/index.js";
 export * from "./Timeline/index.js";
 export * from "./TimelineItem/index.js";
 export * from "./TimelineItems/index.js";
