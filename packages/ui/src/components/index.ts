@@ -43,7 +43,6 @@ export * from "./NavbarComponent/index.js";
 export * from "./RadialProgress/index.js";
 export * from "./Rating/index.js";
 export * from "./ResizableSplitter/index.js";
-export * from "./RippleEffect/index.js";
 export * from "./Stack/index.js";
 export * from "./StepItem/index.js";
 export * from "./Steps/index.js";

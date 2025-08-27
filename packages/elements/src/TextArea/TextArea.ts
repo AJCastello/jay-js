@@ -1,4 +1,4 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
+import { mergeClasses } from "../utils/merge-classes.js";
 import { type TBaseTagMap } from "../Base";
 import { Base } from "../Base/Base.js";
 import type { TTextArea } from "./TextArea.types.js";

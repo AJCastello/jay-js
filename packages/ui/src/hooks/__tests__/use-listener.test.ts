@@ -1,4 +1,4 @@
-import type { Listener } from "../../components/Base/Base.types";
+import type { Listener } from "@jay-js/elements";
 import { useListener } from "../use-listener";
 
 describe("useListener", () => {

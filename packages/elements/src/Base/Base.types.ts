@@ -1,4 +1,4 @@
-import type { TRefObject } from "../../hooks/use-ref.js";
+import type { TRefObject } from "../hooks/use-ref.js";
 
 interface HTMLFormElementExt extends HTMLElement {
 	acceptCharset: string;

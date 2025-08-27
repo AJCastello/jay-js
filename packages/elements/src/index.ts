@@ -20,5 +20,7 @@ export * from "./ListItem";
 export * from "./TextInput";
 export * from "./TextArea";
 export * from "./Outlet";
+export * from "./RippleEffect";
 
 export * from "./utils";
+export * from "./hooks";

@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import { RippleEffect } from "../RippleEffect/index.js";
+import { RippleEffect } from "@jay-js/elements";
 import type { TCard } from "./Card.types.js";
 
 export function Card<T extends TBaseTagMap = "div">(

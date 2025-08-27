@@ -1,5 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { uniKey } from "../../utils/uni-key.js";
+import { mergeClasses } from "../utils/merge-classes.js";
+import { uniKey } from "../utils/uni-key.js";
 import type { TBase, TBaseTagMap, TLifecycleElement, TStyle } from "./Base.types.js";
 import { registerJayJsElement } from "./JayJsElement.js";
 
