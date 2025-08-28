@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import type { TBaseTagMap } from "@jay-js/elements";
-import { ListItem } from "@jay-js/elements";
-import type { TMenuItem } from "./menu-item.types.js";
+import { TBaseTagMap, mergeClasses, ListItem } from "@jay-js/elements";
+import { TMenuItem } from "./menu-item.types";
 
 export function MenuItem<T extends TBaseTagMap = "li">(
 	{ disabled, active, focus, ...props }: TMenuItem<T> = { tag: "li" },

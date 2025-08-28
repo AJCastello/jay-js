@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TKbd } from "./kbd.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TKbd } from "./kbd.types";
 
 export function Kbd<T extends TBaseTagMap = "kbd">(
 	{ size, ...props }: TKbd<T> = { tag: "kbd" },

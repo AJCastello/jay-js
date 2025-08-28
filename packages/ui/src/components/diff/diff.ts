@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDiff } from "./diff.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TDiff } from "./diff.types";
 
 export function Diff<T extends TBaseTagMap = "div">({ ...props }: TDiff<T> = { tag: "div" }): HTMLElementTagNameMap[T] {
 	const className = mergeClasses("diff", props.className);

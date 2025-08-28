@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TModalBox } from "./modal-box.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TModalBox } from "./modal-box.types";
 
 export function ModalBox<T extends TBaseTagMap = "div">(
 	{ ...props }: TModalBox<T> = { tag: "div" },

@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TIndicatorItem } from "./indicator-item.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TIndicatorItem } from "./indicator-item.types";
 
 export function IndicatorItem<T extends TBaseTagMap = "span">(
 	{ horizontal, vertical, ...props }: TIndicatorItem<T> = { tag: "span" },

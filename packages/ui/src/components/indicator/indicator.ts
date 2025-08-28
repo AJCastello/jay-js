@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TIndicator } from "./indicator.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TIndicator } from "./indicator.types";
 
 export function Indicator<T extends TBaseTagMap = "div">(
 	{ ...props }: TIndicator<T> = { tag: "div" },
