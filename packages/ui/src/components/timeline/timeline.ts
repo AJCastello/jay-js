@@ -1,6 +1,4 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import type { TBaseTagMap } from "@jay-js/elements";
-import { List } from "@jay-js/elements";
+import { TBaseTagMap, mergeClasses, List } from "@jay-js/elements";
 import type { TTimeline } from "./timeline.types.js";
 
 export function Timeline<T extends TBaseTagMap = "ul">(
