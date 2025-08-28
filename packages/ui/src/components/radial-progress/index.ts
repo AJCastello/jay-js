@@ -1,2 +1,2 @@
-export * from "./radialprogress.js";
-export * from "./radialprogress.types.js";
+export * from "./radial-progress.js";
+export * from "./radial-progress.types.js";

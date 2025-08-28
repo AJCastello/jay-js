@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import type { TBaseTagMap } from "@jay-js/elements";
-import { List } from "@jay-js/elements";
-import type { TSteps } from "./steps.types.js";
+import { TBaseTagMap, mergeClasses, List } from "@jay-js/elements";
+import { TSteps } from "./steps.types";
 
 export function Steps<T extends TBaseTagMap = "ul">(
 	{ orientation = "steps-horizontal", ...props }: TSteps<T> = { tag: "ul" },

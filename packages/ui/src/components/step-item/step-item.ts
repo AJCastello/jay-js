@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import type { TBaseTagMap } from "@jay-js/elements";
-import { ListItem } from "@jay-js/elements";
-import type { TStepItem } from "./step-item.types.js";
+import { TBaseTagMap, mergeClasses, ListItem } from "@jay-js/elements";
+import { TStepItem } from "./step-item.types";
 
 export function StepItem<T extends TBaseTagMap = "li">(
 	{ color, ...props }: TStepItem<T> = { tag: "li" },

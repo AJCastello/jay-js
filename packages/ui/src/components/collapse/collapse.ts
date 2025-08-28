@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TCollapse } from "./collapse.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TCollapse } from "./collapse.types";
 
 export function Collapse<T extends TBaseTagMap = "div">(
 	{ variant, forceOpen, forceClose, ...props }: TCollapse<T> = { tag: "div" },

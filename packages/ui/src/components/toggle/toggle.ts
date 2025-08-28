@@ -1,9 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import { Input } from "@jay-js/elements";
-import { Typography } from "@jay-js/elements";
-import type { TToggle } from "./toggle.types.js";
+import { TBaseTagMap, mergeClasses, Input, Base, Typography } from "@jay-js/elements";
+import { TToggle } from "./toggle.types";
 
 export function Toggle<T extends TBaseTagMap = "div" | "input">(
 	{ label, color, size, position = "toggle-after", formControl, ...props }: TToggle<T> = { tag: "div" },

@@ -1,1 +1,1 @@
-export * from "./timelineitems.js";
+export * from "./timeline-items.js";

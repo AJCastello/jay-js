@@ -1,2 +1,2 @@
-export * from "./draweroverlay.js";
-export * from "./draweroverlay.types.js";
+export * from "./drawer-overlay.js";
+export * from "./drawer-overlay.types.js";

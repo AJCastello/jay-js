@@ -1,2 +1,2 @@
-export * from "./dropdownlabel.js";
-export * from "./dropdownlabel.types.js";
+export * from "./dropdown-label.js";
+export * from "./dropdown-label.types.js";

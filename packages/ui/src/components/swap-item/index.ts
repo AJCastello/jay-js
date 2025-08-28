@@ -1,2 +1,2 @@
-export * from "./swapitem.js";
-export * from "./swapitem.types.js";
+export * from "./swap-item.js";
+export * from "./swap-item.types.js";

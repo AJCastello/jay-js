@@ -1,2 +1,2 @@
-export * from "./drawercontent.js";
-export * from "./drawercontent.types.js";
+export * from "./drawer-content.js";
+export * from "./drawer-content.types.js";

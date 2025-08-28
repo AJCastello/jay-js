@@ -1,1 +1,1 @@
-export * from "./diffitem.js";
+export * from "./diff-item.js";

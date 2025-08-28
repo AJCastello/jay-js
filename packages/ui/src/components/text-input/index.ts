@@ -1,2 +1,2 @@
-export * from "./textinput.js";
-export * from "./textinput.types.js";
+export * from "./text-input.js";
+export * from "./text-input.types.js";

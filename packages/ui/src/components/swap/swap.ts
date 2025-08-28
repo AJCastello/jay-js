@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TSwap } from "./swap.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TSwap } from "./swap.types";
 
 export function Swap<T extends TBaseTagMap = "label">(
 	{ effect, ...props }: TSwap<T> = { tag: "label" },

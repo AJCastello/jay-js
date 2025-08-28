@@ -1,2 +1,2 @@
-export * from "./cardtitle.js";
-export * from "./cardtitle.types.js";
+export * from "./card-title.js";
+export * from "./card-title.types.js";

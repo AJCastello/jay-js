@@ -1,2 +1,2 @@
-export * from "./navbarcomponent.js";
-export * from "./navbarcomponent.types.js";
+export * from "./navbar-component.js";
+export * from "./navbar-component.types.js";

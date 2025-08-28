@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import type { TBaseTagMap } from "@jay-js/elements";
-import { Box } from "@jay-js/elements";
-import type { TSwapItem } from "./swap-item.types.js";
+import { TBaseTagMap, mergeClasses, Box } from "@jay-js/elements";
+import { TSwapItem } from "./swap-item.types";
 
 export function SwapItem<T extends TBaseTagMap = "div">(
 	{ state, ...props }: TSwapItem<T> = { tag: "div" },

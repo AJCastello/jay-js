@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TRating } from "./rating.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TRating } from "./rating.types";
 
 export function Rating<T extends TBaseTagMap = "div">(
 	{ size, half, hidden, ...props }: TRating<T> = { tag: "div" },
