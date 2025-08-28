@@ -1,6 +1,4 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
 import type { TDivider } from "./divider.types.js";
 
 export function Divider<T extends TBaseTagMap = "div">(

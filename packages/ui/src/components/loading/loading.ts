@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TLoading } from "./loading.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TLoading } from "./loading.types";
 
 export function Loading<T extends TBaseTagMap = "span">(
 	{ type = "loading-spinner", size = "loading-md", ...props }: TLoading<T> = { tag: "span" },

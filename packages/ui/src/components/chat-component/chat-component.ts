@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TChatComponent } from "./chat-component.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TChatComponent } from "./chat-component.types";
 
 export function ChatComponent<T extends TBaseTagMap = "div">(
 	{ component = "chat-bubble", color, ...props }: TChatComponent<T> = { tag: "div" },

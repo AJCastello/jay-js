@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TFooter } from "./footer.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TFooter } from "./footer.types";
 
 export function Footer<T extends TBaseTagMap = "footer">(
 	{ position, direction, ...props }: TFooter<T> = { tag: "footer" },

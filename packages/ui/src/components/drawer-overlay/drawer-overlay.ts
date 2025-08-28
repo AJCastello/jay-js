@@ -1,8 +1,6 @@
-import { useDrawer } from "../../hooks/use-drawer.js";
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
 import type { TDrawerOverlay } from "./drawer-overlay.types.js";
+import { useDrawer } from "../../hooks/use-drawer.js";
 
 export function DrawerOverlay<T extends TBaseTagMap = "div">(
 	{ ...props }: TDrawerOverlay<T> = { tag: "div" },

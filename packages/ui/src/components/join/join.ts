@@ -1,6 +1,4 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
 import type { TJoin } from "./join.types.js";
 
 export function Join<T extends TBaseTagMap = "div">({ ...props }: TJoin<T> = { tag: "div" }): HTMLElementTagNameMap[T] {

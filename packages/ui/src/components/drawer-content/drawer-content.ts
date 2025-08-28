@@ -1,7 +1,5 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDrawerContent } from "./drawer-content.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TDrawerContent } from "./drawer-content.types";
 
 export function DrawerContent<T extends TBaseTagMap = "div">(
 	{ position = "left", ...props }: TDrawerContent<T> = { tag: "div" },
