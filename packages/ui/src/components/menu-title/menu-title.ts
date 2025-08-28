@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TMenuTitle } from "./MenuTitle.types.js";
+import type { TMenuTitle } from "./menu-title.types.js";
 
 export function MenuTitle<T extends TBaseTagMap = "li">(
 	{ tag = "li", ...props }: TMenuTitle<T> = { tag: "li" },

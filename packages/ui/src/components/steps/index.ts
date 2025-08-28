@@ -1,2 +1,2 @@
-export * from "./Steps.js";
-export * from "./Steps.types.js";
+export * from "./steps.js";
+export * from "./steps.types.js";

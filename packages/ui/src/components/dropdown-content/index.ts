@@ -1,2 +1,2 @@
-export * from "./DropdownContent.js";
-export * from "./DropdownContent.types.js";
+export * from "./dropdowncontent.js";
+export * from "./dropdowncontent.types.js";

@@ -1,1 +1,1 @@
-export * from "./Stack.js";
+export * from "./stack.js";

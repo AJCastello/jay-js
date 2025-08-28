@@ -1,2 +1,2 @@
-export * from "./Toast.js";
-export * from "./Toast.types.js";
+export * from "./toast.js";
+export * from "./toast.types.js";

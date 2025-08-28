@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDiffResizer } from "./DiffResizer.types.js";
+import type { TDiffResizer } from "./diff-resizer.types.js";
 
 export function DiffResizer<T extends TBaseTagMap = "div">(
 	{ ...props }: TDiffResizer<T> = { tag: "div" },

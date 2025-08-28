@@ -2,12 +2,12 @@ import { useDrawer } from "../../hooks/use-drawer.js";
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDrawerOverlay } from "./DrawerOverlay.types.js";
+import type { TDrawerOverlay } from "./drawer-overlay.types.js";
 
 export function DrawerOverlay<T extends TBaseTagMap = "div">(
 	{ ...props }: TDrawerOverlay<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses([
+	const className = mergeClasses(
 		"transition-opacity",
 		"ease-in-out",
 		"duration-300",
@@ -17,7 +17,7 @@ export function DrawerOverlay<T extends TBaseTagMap = "div">(
 		"bg-black/30",
 		"z-10",
 		props.className,
-	]);
+	);
 
 	const handleDrawer = useDrawer({ id: props.id });
 

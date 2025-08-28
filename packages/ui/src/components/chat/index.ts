@@ -1,2 +1,2 @@
-export * from "./Chat.js";
-export * from "./Chat.types.js";
+export * from "./chat.js";
+export * from "./chat.types.js";

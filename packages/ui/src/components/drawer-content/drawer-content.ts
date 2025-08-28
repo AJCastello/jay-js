@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDrawerContent } from "./DrawerContent.types.js";
+import type { TDrawerContent } from "./drawer-content.types.js";
 
 export function DrawerContent<T extends TBaseTagMap = "div">(
 	{ position = "left", ...props }: TDrawerContent<T> = { tag: "div" },
@@ -13,7 +13,7 @@ export function DrawerContent<T extends TBaseTagMap = "div">(
 		bottom: "translate-y-full",
 	};
 
-	const className = mergeClasses([
+	const className = mergeClasses(
 		"drawer-content",
 		`drawer-${position}`,
 		"transition-transform",
@@ -25,7 +25,7 @@ export function DrawerContent<T extends TBaseTagMap = "div">(
 		"z-20",
 		translateClass[position],
 		props.className,
-	]);
+	);
 
 	return Base({
 		...props,

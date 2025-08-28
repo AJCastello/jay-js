@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TStack } from "./Stack.types.js";
+import type { TStack } from "./stack.types.js";
 
 export function Stack<T extends TBaseTagMap = "div">(
 	{ ...props }: TStack<T> = { tag: "div" },

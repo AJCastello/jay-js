@@ -1,2 +1,2 @@
-export * from "./Join.js";
-export * from "./Join.types.js";
+export * from "./join.js";
+export * from "./join.types.js";

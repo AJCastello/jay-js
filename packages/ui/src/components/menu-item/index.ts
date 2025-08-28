@@ -1,2 +1,2 @@
-export * from "./MenuItem.js";
-export * from "./MenuItem.types.js";
+export * from "./menuitem.js";
+export * from "./menuitem.types.js";

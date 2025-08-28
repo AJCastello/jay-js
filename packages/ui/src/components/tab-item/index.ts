@@ -1,2 +1,2 @@
-export * from "./TabItem.js";
-export * from "./TabItem.types.js";
+export * from "./tabitem.js";
+export * from "./tabitem.types.js";

@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDiffItem } from "./DiffItem.types.js";
+import type { TDiffItem } from "./diff-item.types.js";
 
 export function DiffItem<T extends TBaseTagMap = "div">(
 	{ side, ...props }: TDiffItem<T> = { tag: "div" },

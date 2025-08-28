@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TCollapseTitle } from "./CollapseTitle.types.js";
+import type { TCollapseTitle } from "./collapse-title.types.js";
 
 export function CollapseTitle<T extends TBaseTagMap = "div">(
 	{ ...props }: TCollapseTitle<T> = { tag: "div" },

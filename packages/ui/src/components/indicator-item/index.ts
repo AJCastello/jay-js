@@ -1,1 +1,1 @@
-export * from "./IndicatorItem.js";
+export * from "./indicatoritem.js";

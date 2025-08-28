@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TNavbarComponent } from "./NavbarComponent.types.js";
+import type { TNavbarComponent } from "./navbar-component.types.js";
 
 export function NavbarComponent<T extends TBaseTagMap = "nav">(
 	{ component = "navbar-start", ...props }: TNavbarComponent<T> = { tag: "nav" },

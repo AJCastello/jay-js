@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDrawer } from "./Drawer.types.js";
+import type { TDrawer } from "./drawer.types.js";
 
 export function Drawer<T extends TBaseTagMap = "div">(
 	{ asChild = false, position = "left", ...props }: TDrawer<T> = { tag: "div" },
@@ -13,14 +13,14 @@ export function Drawer<T extends TBaseTagMap = "div">(
 		bottom: "items-end",
 	};
 
-	const className = mergeClasses([
+	const className = mergeClasses(
 		asChild ? "absolute" : "fixed",
 		"inset-0",
 		"hidden",
 		"z-30",
 		positionClass[position],
 		props.className,
-	]);
+	);
 
 	const drawer = Base({
 		...props,

@@ -1,2 +1,2 @@
-export * from "./ResizableSplitter.js";
-export * from "./ResizableSplitter.types.js";
+export * from "./resizablesplitter.js";
+export * from "./resizablesplitter.types.js";

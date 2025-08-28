@@ -1,2 +1,2 @@
-export * from "./ModalBackdrop.js";
-export * from "./ModalBackdrop.types.js";
+export * from "./modalbackdrop.js";
+export * from "./modalbackdrop.types.js";

@@ -3,7 +3,7 @@ import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
 import { Input } from "@jay-js/elements";
 import { Typography } from "@jay-js/elements";
-import type { TToggle } from "./Toggle.types.js";
+import type { TToggle } from "./toggle.types.js";
 
 export function Toggle<T extends TBaseTagMap = "div" | "input">(
 	{ label, color, size, position = "toggle-after", formControl, ...props }: TToggle<T> = { tag: "div" },

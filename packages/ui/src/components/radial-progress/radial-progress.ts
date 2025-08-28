@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TRadialProgress } from "./RadialProgress.types.js";
+import type { TRadialProgress } from "./radial-progress.types.js";
 
 export function RadialProgress<T extends TBaseTagMap = "div">(
 	{ value = 0, size, thickness, ...props }: TRadialProgress<T> = { tag: "div" },

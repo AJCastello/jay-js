@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TCardTitle } from "./CardTitle.types.js";
+import type { TCardTitle } from "./card-title.types.js";
 
 export function CardTitle<T extends TBaseTagMap = "h1">(
 	{ ...props }: TCardTitle<T> = { tag: "h1" },

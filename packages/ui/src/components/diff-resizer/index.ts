@@ -1,1 +1,1 @@
-export * from "./DiffResizer.js";
+export * from "./diffresizer.js";

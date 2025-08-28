@@ -1,1 +1,1 @@
-export * from "./Rating.js";
+export * from "./rating.js";

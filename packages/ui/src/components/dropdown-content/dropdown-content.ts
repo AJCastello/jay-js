@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDropdownContent } from "./DropdownContent.types.js";
+import type { TDropdownContent } from "./dropdown-content.types.js";
 
 export function DropdownContent<T extends TBaseTagMap = "div">(
 	{ ...props }: TDropdownContent<T> = { tag: "div" },

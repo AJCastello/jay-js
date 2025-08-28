@@ -1,2 +1,2 @@
-export * from "./Collapse.js";
-export * from "./Collapse.types.js";
+export * from "./collapse.js";
+export * from "./collapse.types.js";

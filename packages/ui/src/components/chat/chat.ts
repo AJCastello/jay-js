@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TChat } from "./Chat.types.js";
+import type { TChat } from "./chat.types.js";
 
 export function Chat<T extends TBaseTagMap = "div">(
 	{ position = "chat-start", ...props }: TChat<T> = { tag: "div" },

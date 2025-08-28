@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TTooltip } from "./Tooltip.types.js";
+import type { TTooltip } from "./tooltip.types.js";
 
 export function Tooltip<T extends TBaseTagMap = "div">(
 	{ tip, color, position = "tooltip-top", forceOpen = false, ...props }: TTooltip<T> = { tag: "div" },

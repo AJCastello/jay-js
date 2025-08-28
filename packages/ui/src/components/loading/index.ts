@@ -1,2 +1,2 @@
-export * from "./Loading.js";
-export * from "./Loading.types.js";
+export * from "./loading.js";
+export * from "./loading.types.js";

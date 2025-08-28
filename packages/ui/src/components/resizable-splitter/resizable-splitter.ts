@@ -1,5 +1,5 @@
 import { Base } from "@jay-js/elements";
-import type { IResizableSplitter } from "./ResizableSplitter.types.js";
+import type { IResizableSplitter } from "./resizable-splitter.types.js";
 
 export function ResizableSplitter({ direction = "vertical", ...props }: IResizableSplitter = {}): HTMLDivElement {
 	const splitter = Base({

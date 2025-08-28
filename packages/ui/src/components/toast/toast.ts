@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TToast } from "./Toast.types.js";
+import type { TToast } from "./toast.types.js";
 
 export function Toast<T extends TBaseTagMap = "div">(
 	{ horizontal = "toast-end", vertical = "toast-top", asChild = false, ...props }: TToast<T> = { tag: "div" },

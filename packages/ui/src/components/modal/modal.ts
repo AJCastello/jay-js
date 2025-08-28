@@ -1,7 +1,7 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TModal } from "./Modal.types.js";
+import type { TModal } from "./modal.types.js";
 
 export function Modal<T extends TBaseTagMap = "dialog">(
 	{ position, ...props }: TModal<T> = { tag: "dialog" },

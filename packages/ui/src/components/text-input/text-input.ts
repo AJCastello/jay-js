@@ -1,6 +1,6 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { type TBaseTagMap, Box, Input } from "@jay-js/elements";
-import type { TTextInput } from "./TextInput.types.js";
+import type { TTextInput } from "./text-input.types.js";
 
 export function TextInput<T extends TBaseTagMap = "input">(
 	{

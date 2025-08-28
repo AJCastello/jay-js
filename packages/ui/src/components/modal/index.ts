@@ -1,2 +1,2 @@
-export * from "./Modal.js";
-export * from "./Modal.types.js";
+export * from "./modal.js";
+export * from "./modal.types.js";

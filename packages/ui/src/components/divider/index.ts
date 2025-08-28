@@ -1,2 +1,2 @@
-export * from "./Divider.js";
-export * from "./Divider.types.js";
+export * from "./divider.js";
+export * from "./divider.types.js";

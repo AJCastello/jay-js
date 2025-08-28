@@ -1,2 +1,2 @@
-export * from "./Kbd.js";
-export * from "./Kbd.types.js";
+export * from "./kbd.js";
+export * from "./kbd.types.js";

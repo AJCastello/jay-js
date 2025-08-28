@@ -1,19 +1,19 @@
 import { mergeClasses } from "../../utils/merge-classes.js";
 import { Base } from "@jay-js/elements";
 import type { TBaseTagMap } from "@jay-js/elements";
-import type { TDropdown } from "./Dropdown.types.js";
+import type { TDropdown } from "./dropdown.types.js";
 
 export function Dropdown<T extends TBaseTagMap = "div">(
 	{ position = "dropdown-bottom", openOnHover, forceOpen, toEnd, ...props }: TDropdown<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
-	const className = mergeClasses([
+	const className = mergeClasses(
 		"dropdown",
 		position,
 		openOnHover ? "dropdown-hover" : "",
 		forceOpen ? "dropdown-open" : "",
 		toEnd ? "dropdown-end" : "",
 		props.className,
-	]);
+	);
 
 	return Base({
 		...props,
