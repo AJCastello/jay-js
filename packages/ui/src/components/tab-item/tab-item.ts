@@ -1,7 +1,6 @@
-import { mergeClasses } from "../../utils/merge-classes.js";
-import { Base } from "@jay-js/elements";
-import type { TBaseTagMap } from "@jay-js/elements";
-import type { TTabItem } from "./tab-item.types.js";
+import { TBaseTagMap, mergeClasses, Base } from "@jay-js/elements";
+import { TTabItem } from "./tab-item.types";
+
 
 export function TabItem<T extends TBaseTagMap = "input">(
 	{ size, active, disabled, ...props }: TTabItem<T> = { tag: "a" },
