@@ -21,8 +21,7 @@
     "build": "swc src -d dist --config-file .swcrc && tsc --emitDeclarationOnly --outDir dist",
     "dev": "swc src -d dist --config-file ../../.swcrc --watch",
     "typecheck": "tsc --noEmit",
-    "lint": "npx biome check src/",
-    "lint:fix": "npx biome check --apply src/",
+    "lint": "biome check --write ./src",
     "clean": "rm -rf dist"
   },
   "keywords": [

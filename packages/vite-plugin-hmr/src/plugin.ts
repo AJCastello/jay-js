@@ -1,13 +1,13 @@
-import type { Plugin, ResolvedConfig, ViteDevServer, HmrContext } from 'vite';
-import { createFilter } from '@rollup/pluginutils';
-import { THMROptions } from './types.js';
+import { createFilter } from "@rollup/pluginutils";
+import type { HmrContext, Plugin, ResolvedConfig, ViteDevServer } from "vite";
+import type { THMROptions } from "./types.js";
 
 const DEFAULT_OPTIONS: THMROptions = {
   preserveState: true,
   preserveScroll: false,
-  logLevel: 'info',
-  include: ['**/*.ts', '**/*.js'],
-  exclude: ['**/node_modules/**', '**/dist/**']
+  logLevel: "info",
+  include: ["**/*.ts", "**/*.js"],
+  exclude: ["**/node_modules/**", "**/dist/**"],
 };
 
 export function jayJsHMR(options: THMROptions = {}): Plugin {
@@ -15,20 +15,20 @@ export function jayJsHMR(options: THMROptions = {}): Plugin {
   const filter = createFilter(opts.include, opts.exclude);
 
   return {
-    name: 'jay-js-hmr',
-    enforce: 'pre',
-    
+    name: "jay-js-hmr",
+    enforce: "pre",
+
     configResolved(config: ResolvedConfig) {
-      if (config.command === 'build') return;
-      
+      if (config.command === "build") return;
+
       if (!config.server?.hmr) {
-        console.warn('[jay-js-hmr] HMR is disabled in Vite config');
+        console.warn("[jay-js-hmr] HMR is disabled in Vite config");
       }
     },
 
     buildStart() {
       if (this.meta?.watchMode) {
-        console.log('[jay-js-hmr] Hot Module Replacement enabled for Jay JS components');
+        console.log("[jay-js-hmr] Hot Module Replacement enabled for Jay JS components");
       }
     },
 
@@ -38,10 +38,10 @@ export function jayJsHMR(options: THMROptions = {}): Plugin {
 
       const componentId = generateComponentId(id);
       const hmrCode = generateHMRCode(code, componentId, opts);
-      
+
       return {
         code: hmrCode,
-        map: null
+        map: null,
       };
     },
 
@@ -53,49 +53,49 @@ export function jayJsHMR(options: THMROptions = {}): Plugin {
       if (!modules) return;
 
       const componentId = generateComponentId(file);
-      
+
       server.ws.send({
-        type: 'custom',
-        event: 'jay-js-hmr-update',
+        type: "custom",
+        event: "jay-js-hmr-update",
         data: {
           componentId,
-          file
-        }
+          file,
+        },
       });
 
       return [...modules];
-    }
+    },
   };
 }
 
 function isJayJsComponent(codeOrFile: string): boolean {
   let code = codeOrFile;
-  
-  if (codeOrFile.includes('.')) {
+
+  if (codeOrFile.includes(".")) {
     try {
-      const fs = require('fs');
-      code = fs.readFileSync(codeOrFile, 'utf-8');
+      const fs = require("node:fs");
+      code = fs.readFileSync(codeOrFile, "utf-8");
     } catch {
       return false;
     }
   }
 
   const jayJsPatterns = [
-    /import.*from\s+['"]@jay-js\/(system|elements|ui)['"]/, 
-    /import.*\{.*Base.*\}.*from\s+['"]@jay-js\/elements['"]/, 
-    /import.*\{.*State.*\}.*from\s+['"]@jay-js\/system['"]/, 
+    /import.*from\s+['"]@jay-js\/(system|elements|ui)['"]/,
+    /import.*\{.*Base.*\}.*from\s+['"]@jay-js\/elements['"]/,
+    /import.*\{.*State.*\}.*from\s+['"]@jay-js\/system['"]/,
     /Base\(/,
     /State\(/,
     /onmount:/,
     /onunmount:/,
-    /render\(/
+    /render\(/,
   ];
 
-  return jayJsPatterns.some(pattern => pattern.test(code));
+  return jayJsPatterns.some((pattern) => pattern.test(code));
 }
 
 function generateComponentId(filePath: string): string {
-  return filePath.replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_');
+  return filePath.replace(/[^a-zA-Z0-9]/g, "_").replace(/_+/g, "_");
 }
 
 function generateHMRCode(originalCode: string, componentId: string, options: THMROptions): string {

@@ -1,12 +1,12 @@
-export { jayJsHMR } from './plugin.js';
-export { createHMRRuntime, interceptRenderFunction } from './runtime.js';
-export { createHMRRegistry } from './registry.js';
-export type { 
-  THMROptions, 
-  TComponentInfo, 
-  THMRRegistry, 
-  THMRRuntime 
-} from './types.js';
+export { jayJsHMR } from "./plugin.js";
+export { createHMRRegistry } from "./registry.js";
+export { createHMRRuntime, interceptRenderFunction } from "./runtime.js";
+export type {
+	TComponentInfo,
+	THMROptions,
+	THMRRegistry,
+	THMRRuntime,
+} from "./types.js";
 
-import { jayJsHMR } from './plugin.js';
+import { jayJsHMR } from "./plugin.js";
 export default jayJsHMR;
