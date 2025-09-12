@@ -109,7 +109,7 @@ export function createHMRRegistry(options: THMROptions): THMRRegistry {
 			}
 		},
 
-		async createNewElement(newModule: any, originalComponent: TComponentInfo): Promise<HTMLElement | null> {
+		async createNewElement(newModule: any, _originalComponent: TComponentInfo): Promise<HTMLElement | null> {
 			try {
 				if (typeof newModule === "function") {
 					return newModule();

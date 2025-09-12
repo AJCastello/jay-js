@@ -1,105 +1,105 @@
 import { createFilter } from "@rollup/pluginutils";
-import type { HmrContext, Plugin, ResolvedConfig, ViteDevServer } from "vite";
+import type { HmrContext, Plugin, ResolvedConfig } from "vite";
 import type { THMROptions } from "./types.js";
 
 const DEFAULT_OPTIONS: THMROptions = {
-  preserveState: true,
-  preserveScroll: false,
-  logLevel: "info",
-  include: ["**/*.ts", "**/*.js"],
-  exclude: ["**/node_modules/**", "**/dist/**"],
+	preserveState: true,
+	preserveScroll: false,
+	logLevel: "info",
+	include: ["**/*.ts", "**/*.js"],
+	exclude: ["**/node_modules/**", "**/dist/**"],
 };
 
 export function jayJsHMR(options: THMROptions = {}): Plugin {
-  const opts = { ...DEFAULT_OPTIONS, ...options };
-  const filter = createFilter(opts.include, opts.exclude);
+	const opts = { ...DEFAULT_OPTIONS, ...options };
+	const filter = createFilter(opts.include, opts.exclude);
 
-  return {
-    name: "jay-js-hmr",
-    enforce: "pre",
+	return {
+		name: "jay-js-hmr",
+		enforce: "pre",
 
-    configResolved(config: ResolvedConfig) {
-      if (config.command === "build") return;
+		configResolved(config: ResolvedConfig) {
+			if (config.command === "build") return;
 
-      if (!config.server?.hmr) {
-        console.warn("[jay-js-hmr] HMR is disabled in Vite config");
-      }
-    },
+			if (!config.server?.hmr) {
+				console.warn("[jay-js-hmr] HMR is disabled in Vite config");
+			}
+		},
 
-    buildStart() {
-      if (this.meta?.watchMode) {
-        console.log("[jay-js-hmr] Hot Module Replacement enabled for Jay JS components");
-      }
-    },
+		buildStart() {
+			if (this.meta?.watchMode) {
+				console.log("[jay-js-hmr] Hot Module Replacement enabled for Jay JS components");
+			}
+		},
 
-    transform(code: string, id: string) {
-      if (!filter(id)) return;
-      if (!isJayJsComponent(code)) return;
+		transform(code: string, id: string) {
+			if (!filter(id)) return;
+			if (!isJayJsComponent(code)) return;
 
-      const componentId = generateComponentId(id);
-      const hmrCode = generateHMRCode(code, componentId, opts);
+			const componentId = generateComponentId(id);
+			const hmrCode = generateHMRCode(code, componentId, opts);
 
-      return {
-        code: hmrCode,
-        map: null,
-      };
-    },
+			return {
+				code: hmrCode,
+				map: null,
+			};
+		},
 
-    handleHotUpdate({ file, server }: HmrContext) {
-      if (!filter(file)) return;
-      if (!isJayJsComponent(file)) return;
+		handleHotUpdate({ file, server }: HmrContext) {
+			if (!filter(file)) return;
+			if (!isJayJsComponent(file)) return;
 
-      const modules = server.moduleGraph.getModulesByFile(file);
-      if (!modules) return;
+			const modules = server.moduleGraph.getModulesByFile(file);
+			if (!modules) return;
 
-      const componentId = generateComponentId(file);
+			const componentId = generateComponentId(file);
 
-      server.ws.send({
-        type: "custom",
-        event: "jay-js-hmr-update",
-        data: {
-          componentId,
-          file,
-        },
-      });
+			server.ws.send({
+				type: "custom",
+				event: "jay-js-hmr-update",
+				data: {
+					componentId,
+					file,
+				},
+			});
 
-      return [...modules];
-    },
-  };
+			return [...modules];
+		},
+	};
 }
 
 function isJayJsComponent(codeOrFile: string): boolean {
-  let code = codeOrFile;
+	let code = codeOrFile;
 
-  if (codeOrFile.includes(".")) {
-    try {
-      const fs = require("node:fs");
-      code = fs.readFileSync(codeOrFile, "utf-8");
-    } catch {
-      return false;
-    }
-  }
+	if (codeOrFile.includes(".")) {
+		try {
+			const fs = require("node:fs");
+			code = fs.readFileSync(codeOrFile, "utf-8");
+		} catch {
+			return false;
+		}
+	}
 
-  const jayJsPatterns = [
-    /import.*from\s+['"]@jay-js\/(system|elements|ui)['"]/,
-    /import.*\{.*Base.*\}.*from\s+['"]@jay-js\/elements['"]/,
-    /import.*\{.*State.*\}.*from\s+['"]@jay-js\/system['"]/,
-    /Base\(/,
-    /State\(/,
-    /onmount:/,
-    /onunmount:/,
-    /render\(/,
-  ];
+	const jayJsPatterns = [
+		/import.*from\s+['"]@jay-js\/(system|elements|ui)['"]/,
+		/import.*\{.*Base.*\}.*from\s+['"]@jay-js\/elements['"]/,
+		/import.*\{.*State.*\}.*from\s+['"]@jay-js\/system['"]/,
+		/Base\(/,
+		/State\(/,
+		/onmount:/,
+		/onunmount:/,
+		/render\(/,
+	];
 
-  return jayJsPatterns.some((pattern) => pattern.test(code));
+	return jayJsPatterns.some((pattern) => pattern.test(code));
 }
 
 function generateComponentId(filePath: string): string {
-  return filePath.replace(/[^a-zA-Z0-9]/g, "_").replace(/_+/g, "_");
+	return filePath.replace(/[^a-zA-Z0-9]/g, "_").replace(/_+/g, "_");
 }
 
 function generateHMRCode(originalCode: string, componentId: string, options: THMROptions): string {
-  const runtimeInjection = `
+	const runtimeInjection = `
 // Jay JS HMR Runtime Injection
 if (import.meta.hot && typeof window !== 'undefined') {
   if (!window.__jayjs_hmr__) {
@@ -155,5 +155,5 @@ if (import.meta.hot && typeof window !== 'undefined' && window.__jayjs_hmr__) {
 }
 `;
 
-  return runtimeInjection;
+	return runtimeInjection;
 }
