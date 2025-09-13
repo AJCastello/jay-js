@@ -3,7 +3,7 @@ import { Base } from "@jay-js/elements";
 
 export const TestHMRComponent = () => {
   const count = State(0);
-  const message = State("🔥 Testing HMR with Jay JS!");
+  const message = State("🚀 HMR is WORKING! Jay JS rocks!");
   
   return Base({
     tag: "div",
@@ -47,16 +47,17 @@ export const TestHMRComponent = () => {
         children: [
           Base({
             tag: "button",
-            children: ["➕ Increment"],
+            children: ["🚀 Add More!"],
             style: {
-              padding: "10px 20px",
-              background: "linear-gradient(135deg, #007acc, #0066b3)",
+              padding: "12px 24px",
+              background: "linear-gradient(135deg, #00cc66, #009944)",
               color: "white",
               border: "none",
-              borderRadius: "8px",
+              borderRadius: "10px",
               cursor: "pointer",
-              fontWeight: "600",
-              transition: "all 0.2s ease"
+              fontWeight: "700",
+              transition: "all 0.3s ease",
+              boxShadow: "0 2px 8px rgba(0, 204, 102, 0.3)"
             },
             onclick: () => {
               count.set(count.get() + 1);
@@ -172,7 +173,7 @@ export const TestHMRComponent = () => {
           fontSize: "0.9rem",
           color: "#666"
         },
-        children: ["💡 Try editing this file to see HMR in action! The state will be preserved."]
+        children: ["🎯 HMR IS WORKING! Notice how your button clicks and input text stay the same when this file updates!"]
       })
     ],
     onmount: () => {

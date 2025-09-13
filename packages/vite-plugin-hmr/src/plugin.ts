@@ -103,7 +103,7 @@ function generateHMRCode(originalCode: string, componentId: string, options: THM
 // Jay JS HMR Runtime Injection
 if (import.meta.hot && typeof window !== 'undefined') {
   if (!window.__jayjs_hmr__) {
-    const { createHMRRuntime } = await import('@jay-js/vite-plugin-hmr/runtime');
+    const { createHMRRuntime } = await import('@jay-js/vite-plugin-hmr');
     window.__jayjs_hmr__ = createHMRRuntime(${JSON.stringify(options)});
   }
 
