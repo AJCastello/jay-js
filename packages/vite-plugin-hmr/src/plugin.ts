@@ -1,4 +1,4 @@
-import { createFilter } from "@rollup/pluginutils";
+// import { createFilter } from "@rollup/pluginutils";
 import type { HmrContext, Plugin, ResolvedConfig } from "vite";
 import type { THMROptions } from "./types.js";
 
@@ -10,9 +10,39 @@ const DEFAULT_OPTIONS: THMROptions = {
 	exclude: ["**/node_modules/**", "**/dist/**"],
 };
 
+// Simple filter function to replace @rollup/pluginutils
+function createSimpleFilter(include?: string | string[], exclude?: string | string[]) {
+	const includePatterns = Array.isArray(include) ? include : include ? [include] : ['**/*'];
+	const excludePatterns = Array.isArray(exclude) ? exclude : exclude ? [exclude] : [];
+	
+	return (id: string) => {
+		// Check exclude patterns first
+		for (const pattern of excludePatterns) {
+			if (pattern.includes('*')) {
+				const regex = new RegExp(pattern.replace(/\*\*/g, '.*').replace(/\*/g, '[^/]*'));
+				if (regex.test(id)) return false;
+			} else if (id.includes(pattern)) {
+				return false;
+			}
+		}
+		
+		// Check include patterns
+		for (const pattern of includePatterns) {
+			if (pattern.includes('*')) {
+				const regex = new RegExp(pattern.replace(/\*\*/g, '.*').replace(/\*/g, '[^/]*'));
+				if (regex.test(id)) return true;
+			} else if (id.includes(pattern)) {
+				return true;
+			}
+		}
+		
+		return false;
+	};
+}
+
 export function jayJsHMR(options: THMROptions = {}): Plugin {
 	const opts = { ...DEFAULT_OPTIONS, ...options };
-	const filter = createFilter(opts.include, opts.exclude);
+	const filter = createSimpleFilter(opts.include, opts.exclude);
 
 	return {
 		name: "jay-js-hmr",

@@ -4,7 +4,7 @@ import { Base } from "@jay-js/elements";
 export const TestHMRComponent = () => {
   const count = State(0);
   const message = State("🚀 HMR is WORKING! Jay JS rocks!");
-  
+
   return Base({
     tag: "div",
     style: {
@@ -47,7 +47,7 @@ export const TestHMRComponent = () => {
         children: [
           Base({
             tag: "button",
-            children: ["🚀 Add More!"],
+            children: ["🚀 Add More 2!"],
             style: {
               padding: "12px 24px",
               background: "linear-gradient(135deg, #00cc66, #009944)",
@@ -178,12 +178,12 @@ export const TestHMRComponent = () => {
     ],
     onmount: () => {
       console.log("🎯 [HMR Test] Component mounted!");
-      
+
       // Add state effect listeners  
       count.effects.set('hmr-counter', () => {
         console.log(`📊 [HMR Test] Count state changed to: ${count.get()}`);
       });
-      
+
       message.effects.set('hmr-message', () => {
         console.log(`💬 [HMR Test] Message state changed to: ${message.get()}`);
       });

@@ -22,13 +22,13 @@ if (import.meta.env.DEV) {
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   `;
   document.body.appendChild(testContainer);
-  
-  render(TestHMRComponent(), testContainer);
+
+  render(testContainer, TestHMRComponent());
   console.log("🔥 HMR Test Component loaded!");
 }
 
 export default { resolvedRoutes };
 
 setTimeout(() => {
-	console.log(resolvedRoutes);
+  console.log(resolvedRoutes);
 }, 3000);
