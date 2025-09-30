@@ -2,6 +2,38 @@ import { uniKey } from "../utils/uni-key.js";
 import { TBaseTagMap, TBase, TLifecycleElement, TStyle } from "./base.types.js";
 import { registerJayJsElement } from "./jay-js-element.js";
 
+/**
+ * Properties that support automatic reactive binding
+ */
+const REACTIVE_PROPERTIES = ['className', 'textContent', 'innerHTML', 'value', 'checked', 'disabled', 'hidden', 'title', 'placeholder', 'src', 'href'];
+
+/**
+ * Checks if a value is a reactive function and applies it to the element
+ */
+function applyReactiveProperty(element: HTMLElement, propName: string, value: any): boolean {
+	if (typeof value === "function") {
+		// Check for Values() pattern (_set_value_effect)
+		if (value.name.includes("_set_value_effect")) {
+			value(element, propName);
+			return true;
+		}
+
+		// Check for auto-reactive pattern (__isAutoReactive)
+		if ((value as any).__isAutoReactive || value.name.includes("_auto_reactive_value")) {
+			const result = value(element, propName);
+			// Set initial value
+			if (propName === 'style' && typeof result === 'object') {
+				Object.assign((element as any).style, result);
+			} else {
+				(element as any)[propName] = result;
+			}
+			return true;
+		}
+	}
+
+	return false;
+}
+
 export function Base<T extends TBaseTagMap = "div">(
 	{ id, tag, ref, style, children, dataset, className, listeners, onmount, onunmount, ...props }: TBase<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
@@ -28,9 +60,7 @@ export function Base<T extends TBaseTagMap = "div">(
 	base.id = elementId;
 
 	if (className) {
-		if (typeof className === "function" && (className as Function).name.includes("_set_value_effect")) {
-			(className as Function)(base, "className");
-		} else {
+		if (!applyReactiveProperty(base, "className", className)) {
 			base.className = className;
 		}
 	}
@@ -40,11 +70,16 @@ export function Base<T extends TBaseTagMap = "div">(
 			base.addEventListener(key, value as EventListener);
 		});
 
-	style &&
-		Object.entries(style).forEach(([key, value]: [string, any]) => {
-			if (key === "parentRule" || key === "length") return;
-			base.style[key as keyof TStyle] = value;
-		});
+	if (style) {
+		// Check if style itself is reactive
+		if (!applyReactiveProperty(base, "style", style)) {
+			// Apply individual style properties
+			Object.entries(style).forEach(([key, value]: [string, any]) => {
+				if (key === "parentRule" || key === "length") return;
+				base.style[key as keyof TStyle] = value;
+			});
+		}
+	}
 
 	dataset &&
 		Object.entries(dataset).forEach(([key, value]) => {
@@ -85,7 +120,13 @@ export function Base<T extends TBaseTagMap = "div">(
 	props &&
 		Object.entries(props).forEach(([key, value]) => {
 			try {
-				(base as any)[key] = value;
+				// Check if this property supports reactive binding
+				if (REACTIVE_PROPERTIES.includes(key) && !applyReactiveProperty(base, key, value)) {
+					(base as any)[key] = value;
+				} else if (!REACTIVE_PROPERTIES.includes(key)) {
+					// For non-reactive properties, set directly
+					(base as any)[key] = value;
+				}
 			} catch (error) {
 				if (error instanceof TypeError) {
 					console.warn(`JayJS: Cannot set property "${key}" of type "${typeof value}" to "${value}".`);
@@ -95,22 +136,22 @@ export function Base<T extends TBaseTagMap = "div">(
 		});
 
 	// Development-only: Register element with inspector if available
-	if (process.env.NODE_ENV === "development" && typeof window !== "undefined" && window.__jayjs_debug__) {
-		// Get caller information for better debugging (fallback metadata)
-		const metadata = {
-			component: (tag || "div").charAt(0).toUpperCase() + (tag || "div").slice(1),
-			file: "unknown",
-			line: 0,
-			column: 0,
-		};
+	// if (process.env.NODE_ENV === "development" && typeof window !== "undefined" && window.__jayjs_debug__) {
+	// 	// Get caller information for better debugging (fallback metadata)
+	// 	const metadata = {
+	// 		component: (tag || "div").charAt(0).toUpperCase() + (tag || "div").slice(1),
+	// 		file: "unknown",
+	// 		line: 0,
+	// 		column: 0,
+	// 	};
 
-		try {
-			window.__jayjs_debug__(base, metadata);
-		} catch (error) {
-			// Silently ignore inspector errors in production-like scenarios
-			console.debug("Inspector registration failed:", error);
-		}
-	}
+	// 	try {
+	// 		window.__jayjs_debug__(base, metadata);
+	// 	} catch (error) {
+	// 		// Silently ignore inspector errors in production-like scenarios
+	// 		console.debug("Inspector registration failed:", error);
+	// 	}
+	// }
 
 	return base as HTMLElementTagNameMap[T];
 }

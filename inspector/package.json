@@ -15,6 +15,7 @@
   "dependencies": {
 		"@jay-js/elements": "file:../packages/elements/dist",
 		"@jay-js/system": "file:../packages/system/dist",
+		"@jay-js/ui": "file:../packages/ui/dist",
     "vite": "^7.1.5"
   },
 	"devDependencies": {
