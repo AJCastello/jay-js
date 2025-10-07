@@ -3,8 +3,8 @@
  * Isolates the logic of managing the current subscriber and avoids using global variables
  */
 class SubscriberManager {
-	// The current active subscriber
 	private _current: ((args?: any) => void | Promise<void>) | null = null;
+	private _trackingContext: string | null = null;
 
 	/**
 	 * Sets the current subscriber
@@ -35,6 +35,21 @@ class SubscriberManager {
 	 */
 	clearSubscriber(): void {
 		this._current = null;
+		this._trackingContext = null;
+	}
+
+	/**
+	 * Sets a tracking context ID for subscription registry
+	 */
+	setTrackingContext(contextId: string | null): void {
+		this._trackingContext = contextId;
+	}
+
+	/**
+	 * Gets the current tracking context
+	 */
+	getTrackingContext(): string | null {
+		return this._trackingContext;
 	}
 
 	/**
@@ -56,5 +71,4 @@ class SubscriberManager {
 	}
 }
 
-// Exports a single instance of the manager to be shared across the application
 export const subscriberManager = new SubscriberManager();

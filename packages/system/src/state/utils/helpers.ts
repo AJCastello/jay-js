@@ -1,5 +1,7 @@
 import { State } from "../core/state.js";
 import { subscriberManager } from "../core/subscriber.js";
+import { lifecycleManager } from "./lifecycle-manager.js";
+import { registry } from "./subscription-registry.js";
 import type { ISetValue, StateType } from "../types.js";
 
 /**
@@ -62,7 +64,35 @@ export function Values(fn: () => any): any {
 	function _set_value_effect(object: any, ...path: string[]) {
 		_setValue._object = object;
 		_setValue._path = path;
-		Effect(_setValue);
+
+		if (object instanceof HTMLElement) {
+			const subscriptionId = subscriberManager.generateFunctionHash(_setValue);
+
+			setupElementCleanup(object, subscriptionId);
+
+			subscriberManager.setTrackingContext(subscriptionId);
+			Effect(_setValue);
+			subscriberManager.setTrackingContext(null);
+		} else {
+			Effect(_setValue);
+		}
 	}
 	return _set_value_effect;
+}
+
+function setupElementCleanup(element: HTMLElement, subscriptionId: string): void {
+	if (!lifecycleManager.hasCleanup(element)) {
+		const originalUnmount = (element as any).onunmount;
+
+		(element as any).onunmount = function () {
+			lifecycleManager.cleanupElement(element);
+			if (originalUnmount) {
+				originalUnmount.call(this);
+			}
+		};
+	}
+
+	lifecycleManager.registerCleanup(element, subscriptionId, () => {
+		registry.cleanup(subscriptionId);
+	});
 }

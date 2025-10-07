@@ -1,0 +1,71 @@
+{
+  "name": "@jay-js/vite-plugin-reactive",
+  "version": "1.0.0",
+  "description": "Vite plugin for automatic reactive state transformation in Jay JS framework",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
+    "build": "swc src -d dist --strip-leading-paths --delete-dir-on-start && npm run build:types",
+    "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
+    "pub": "cd ./dist && npm publish --access public",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check --write ./src",
+    "test": "jest --verbose",
+    "test:watch": "jest --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "clean-package": "../../clean-package.config.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AJCastello/jay-js.git",
+    "directory": "packages/vite-plugin-jayjs"
+  },
+  "keywords": [
+    "vite",
+    "plugin",
+    "jay-js",
+    "reactive",
+    "state",
+    "compiler",
+    "transform",
+    "ast"
+  ],
+  "author": "AJ Castello",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/AJCastello/jay-js/issues"
+  },
+  "homepage": "https://github.com/AJCastello/jay-js#readme",
+  "dependencies": {
+    "@babel/parser": "^7.26.3",
+    "@babel/traverse": "^7.26.5",
+    "@babel/types": "^7.26.3",
+    "@babel/generator": "^7.26.3",
+    "magic-string": "^0.30.17"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.3",
+    "@types/babel__core": "^7.20.5",
+    "@types/babel__generator": "^7.6.8",
+    "@types/babel__traverse": "^7.20.6",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.6",
+    "typescript": "^5.4.5",
+    "vite": "^6.0.7"
+  },
+  "peerDependencies": {
+    "vite": "^5.0.0 || ^6.0.0"
+  }
+}

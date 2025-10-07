@@ -1,5 +1,6 @@
 import type { StateType, TSetOptions } from "../types.js";
 import { subscriberManager } from "./subscriber.js";
+import { registry } from "../utils/subscription-registry.js";
 
 /**
  * Creates a reactive state container that can be subscribed to for changes
@@ -151,7 +152,6 @@ export const State = <T>(data: T): StateType<T> => {
 			if (currentSubscriber) {
 				let hash: string;
 
-				// Check if it's a setValue (from Values function)
 				if (currentSubscriber.name.includes("_setValue") && (currentSubscriber as any)._fn) {
 					hash = subscriberManager.generateFunctionHash((currentSubscriber as any)._fn);
 				} else {
@@ -159,6 +159,11 @@ export const State = <T>(data: T): StateType<T> => {
 				}
 
 				state.sub(hash, currentSubscriber);
+
+				const trackingContext = subscriberManager.getTrackingContext();
+				if (trackingContext) {
+					registry.register(trackingContext, state, hash);
+				}
 			}
 
 			return this.get();
