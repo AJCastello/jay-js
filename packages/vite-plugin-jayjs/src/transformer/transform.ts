@@ -1,17 +1,20 @@
-import traverse from "@babel/traverse";
-import generate from "@babel/generator";
+import traverseModule from "@babel/traverse";
+import generateModule from "@babel/generator";
 import * as t from "@babel/types";
 import type { File } from "@babel/types";
 import { detectStateAccess, isEventHandler } from "../parser/detector.js";
 import { wrapWithValues, shouldWrapProperty } from "./wrapper.js";
 import type { TTransformResult } from "../types/index.js";
 
+const traverse = (traverseModule as any).default || traverseModule;
+const generate = (generateModule as any).default || generateModule;
+
 export function transformAST(ast: File, debug = false): TTransformResult {
 	let hasTransformations = false;
 	let needsValuesImport = false;
 
 	traverse(ast, {
-		CallExpression(path) {
+		CallExpression(path: any) {
 			if (!isJayJsComponentCall(path.node)) {
 				return;
 			}

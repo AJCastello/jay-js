@@ -1,6 +1,8 @@
-import generate from "@babel/generator";
+import generateModule from "@babel/generator";
 import * as t from "@babel/types";
 import type { Node } from "@babel/types";
+
+const generate = (generateModule as any).default || generateModule;
 
 export function wrapWithValues(node: Node): t.CallExpression {
 	const arrowFunction = t.arrowFunctionExpression([], node as t.Expression);

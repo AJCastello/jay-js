@@ -1,4 +1,3 @@
-import traverse from "@babel/traverse";
 import type { Node } from "@babel/types";
 import type { TStateAccessInfo } from "../types/index.js";
 
@@ -6,20 +5,37 @@ export function detectStateAccess(node: Node): TStateAccessInfo {
 	const identifiers: string[] = [];
 	let found = false;
 
-	traverse(node, {
-		MemberExpression(path) {
+	function walk(n: any): void {
+		if (!n || typeof n !== "object") return;
+
+		if (n.type === "MemberExpression") {
 			if (
-				path.node.property.type === "Identifier" &&
-				path.node.property.name === "value"
+				n.property?.type === "Identifier" &&
+				n.property?.name === "value"
 			) {
 				found = true;
 
-				if (path.node.object.type === "Identifier") {
-					identifiers.push(path.node.object.name);
+				if (n.object?.type === "Identifier") {
+					identifiers.push(n.object.name);
 				}
 			}
-		},
-	});
+		}
+
+		for (const key in n) {
+			if (key === "loc" || key === "range" || key === "leadingComments" || key === "trailingComments") {
+				continue;
+			}
+
+			const value = n[key];
+			if (Array.isArray(value)) {
+				value.forEach(walk);
+			} else if (value && typeof value === "object") {
+				walk(value);
+			}
+		}
+	}
+
+	walk(node);
 
 	return { found, identifiers };
 }

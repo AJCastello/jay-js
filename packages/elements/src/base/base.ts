@@ -2,6 +2,58 @@ import { uniKey } from "../utils/uni-key.js";
 import { TBaseTagMap, TBase, TLifecycleElement, TStyle } from "./base.types.js";
 import { registerJayJsElement } from "./jay-js-element.js";
 
+function isReactiveValue(value: any): boolean {
+	return typeof value === "function" && (value as Function).name.includes("_set_value_effect");
+}
+
+class ReactiveChildrenContainer {
+	private element: HTMLElement;
+	private currentNodes: Node[] = [];
+
+	constructor(element: HTMLElement) {
+		this.element = element;
+	}
+
+	set children(value: any) {
+		this.currentNodes.forEach(node => {
+			if (node.parentNode === this.element) {
+				this.element.removeChild(node);
+			}
+		});
+		this.currentNodes = [];
+
+		if (value === null || value === undefined || value === false) {
+			return;
+		}
+
+		if (typeof value === "string") {
+			const textNode = document.createTextNode(value);
+			this.element.appendChild(textNode);
+			this.currentNodes.push(textNode);
+		} else if (Array.isArray(value)) {
+			value.forEach((child) => {
+				if (child && typeof child !== "boolean") {
+					if (typeof child === "string") {
+						const textNode = document.createTextNode(child);
+						this.element.appendChild(textNode);
+						this.currentNodes.push(textNode);
+					} else if (child instanceof Node) {
+						this.element.appendChild(child);
+						this.currentNodes.push(child);
+					}
+				}
+			});
+		} else if (value instanceof Node) {
+			this.element.appendChild(value);
+			this.currentNodes.push(value);
+		}
+	}
+
+	get children() {
+		return this.currentNodes;
+	}
+}
+
 export function Base<T extends TBaseTagMap = "div">(
 	{ id, tag, ref, style, children, dataset, className, listeners, onmount, onunmount, ...props }: TBase<T> = { tag: "div" },
 ): HTMLElementTagNameMap[T] {
@@ -28,10 +80,10 @@ export function Base<T extends TBaseTagMap = "div">(
 	base.id = elementId;
 
 	if (className) {
-		if (typeof className === "function" && (className as Function).name.includes("_set_value_effect")) {
-			(className as Function)(base, "className");
+		if (isReactiveValue(className)) {
+			(className as unknown as Function)(base, "className");
 		} else {
-			base.className = className;
+			base.className = className as string;
 		}
 	}
 
@@ -43,17 +95,28 @@ export function Base<T extends TBaseTagMap = "div">(
 	style &&
 		Object.entries(style).forEach(([key, value]: [string, any]) => {
 			if (key === "parentRule" || key === "length") return;
-			base.style[key as keyof TStyle] = value;
+			if (isReactiveValue(value)) {
+				(value as unknown as Function)(base.style, key);
+			} else {
+				base.style[key as keyof TStyle] = value;
+			}
 		});
 
 	dataset &&
 		Object.entries(dataset).forEach(([key, value]) => {
-			base.dataset[key] = value as string;
+			if (isReactiveValue(value)) {
+				(value as unknown as Function)(base.dataset, key);
+			} else {
+				base.dataset[key] = value as string;
+			}
 		});
 
 
 	if (children) {
-		if (children instanceof Promise) {
+		if (isReactiveValue(children)) {
+			const reactiveContainer = new ReactiveChildrenContainer(base);
+			(children as unknown as Function)(reactiveContainer, "children");
+		} else if (children instanceof Promise) {
 			const elementSlot = document.createElement("jayjs-lazy-slot");
 			base.appendChild(elementSlot);
 			children
@@ -84,33 +147,19 @@ export function Base<T extends TBaseTagMap = "div">(
 
 	props &&
 		Object.entries(props).forEach(([key, value]) => {
-			try {
-				(base as any)[key] = value;
-			} catch (error) {
-				if (error instanceof TypeError) {
-					console.warn(`JayJS: Cannot set property "${key}" of type "${typeof value}" to "${value}".`);
-					throw error;
+			if (isReactiveValue(value)) {
+				(value as unknown as Function)(base, key);
+			} else {
+				try {
+					(base as any)[key] = value;
+				} catch (error) {
+					if (error instanceof TypeError) {
+						console.warn(`JayJS: Cannot set property "${key}" of type "${typeof value}" to "${value}".`);
+						throw error;
+					}
 				}
 			}
 		});
-
-	// Development-only: Register element with inspector if available
-	if (process.env.NODE_ENV === "development" && typeof window !== "undefined" && window.__jayjs_debug__) {
-		// Get caller information for better debugging (fallback metadata)
-		const metadata = {
-			component: (tag || "div").charAt(0).toUpperCase() + (tag || "div").slice(1),
-			file: "unknown",
-			line: 0,
-			column: 0,
-		};
-
-		try {
-			window.__jayjs_debug__(base, metadata);
-		} catch (error) {
-			// Silently ignore inspector errors in production-like scenarios
-			console.debug("Inspector registration failed:", error);
-		}
-	}
 
 	return base as HTMLElementTagNameMap[T];
 }

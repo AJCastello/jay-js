@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@jay-js/inspector": "file:../packages/inspector/dist",
+		"@jay-js/vite-plugin-reactive": "file:../packages/vite-plugin-jayjs/dist",
     "typescript": "^5.7.3"
   }
 }
