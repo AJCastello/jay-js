@@ -1,6 +1,7 @@
 import { DemoDatePicker } from "@/pages/demo-date-picker";
 import { ComponentName } from "@/pages/desire-state";
 import { Home } from "@/pages/home";
+import { TodoListExample } from "@/pages/todo-list-example";
 import { Router } from "@jay-js/system";
 
 export function Routes() {
@@ -16,6 +17,10 @@ export function Routes() {
 		{
 			path: "/state",
 			element: ComponentName,
+		},
+		{
+			path: "/todo",
+			element: TodoListExample,
 		}
 	], {
 		target: document.getElementById("app") || undefined

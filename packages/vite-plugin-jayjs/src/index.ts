@@ -22,12 +22,25 @@ export const jayJsReactivePlugin: TVitePluginJayJs = (
 		enforce: "pre",
 
 		transform(code, id) {
-			if (!shouldTransform(id, include, exclude)) {
+			const isTargetFile = id.includes('desire-state') || id.includes('src/pages');
+
+			if (debug && isTargetFile) {
+				console.log(`\n[Plugin] Checking file: ${id}`);
+			}
+
+			if (!shouldTransform(id, include, exclude, debug)) {
 				return null;
 			}
 
 			if (!isJayJsFile(code)) {
+				if (debug && isTargetFile) {
+					console.log(`[Plugin] Not a JayJS file: ${id}`);
+				}
 				return null;
+			}
+
+			if (debug) {
+				console.log(`\n=== [Plugin] Processing JayJS file ===\n${id}\n`);
 			}
 
 			const hash = generateHash(code);
@@ -72,21 +85,49 @@ function shouldTransform(
 	id: string,
 	include: string[],
 	exclude: string[],
+	debug = false,
 ): boolean {
-	if (exclude.some((pattern) => matchPattern(id, pattern))) {
+	const isTargetFile = id.includes('desire-state') || id.includes('src/pages');
+
+	const excludeMatch = exclude.find((pattern) => matchPattern(id, pattern));
+	if (excludeMatch) {
+		if (debug && isTargetFile) {
+			console.log(`[Plugin] Excluded by pattern "${excludeMatch}": ${id}`);
+		}
 		return false;
 	}
 
-	return include.some((pattern) => matchPattern(id, pattern));
+	const includeMatch = include.find((pattern) => matchPattern(id, pattern));
+	if (!includeMatch) {
+		if (debug && isTargetFile) {
+			console.log(`[Plugin] No include pattern matched for: ${id}`);
+			console.log(`[Plugin] Include patterns:`, include);
+		}
+		return false;
+	}
+
+	if (debug && isTargetFile) {
+		console.log(`[Plugin] Matched include pattern "${includeMatch}": ${id}`);
+	}
+	return true;
 }
 
 function matchPattern(path: string, pattern: string): boolean {
+	if (pattern.startsWith('**')) {
+		const suffix = pattern.slice(2);
+		const regexPattern = suffix
+			.replace(/\./g, "\\.")
+			.replace(/\*/g, "[^/]*");
+		const regex = new RegExp(`${regexPattern}$`);
+		return regex.test(path);
+	}
+
 	const regexPattern = pattern
 		.replace(/\./g, "\\.")
 		.replace(/\*\*/g, ".*")
 		.replace(/\*/g, "[^/]*");
 
-	const regex = new RegExp(`^${regexPattern}$`);
+	const regex = new RegExp(`${regexPattern}$`);
 	return regex.test(path);
 }
 
