@@ -1,3 +1,5 @@
+import type { StateType } from "../types.js";
+
 /**
  * Subscriber manager for the state system
  * Isolates the logic of managing the current subscriber and avoids using global variables
@@ -7,6 +9,8 @@ class SubscriberManager {
 	private _current: ((args?: any) => void | Promise<void>) | null = null;
 	// Counter to ensure unique subscription IDs
 	private _counter = 0;
+	// Property access log for granular reactivity
+	private _propertyAccessLog: Map<StateType<any>, Set<string>> = new Map();
 
 	/**
 	 * Sets the current subscriber
@@ -56,6 +60,52 @@ class SubscriberManager {
 
 		const uniqueId = this._counter++;
 		return `${Math.abs(hash).toString(16)}-${uniqueId}`;
+	}
+
+	/**
+	 * Tracks state access during subscriber execution
+	 * @param state State that was accessed
+	 */
+	trackStateAccess(state: StateType<any>): void {
+		if (!this._propertyAccessLog.has(state)) {
+			this._propertyAccessLog.set(state, new Set());
+		}
+	}
+
+	/**
+	 * Tracks property access for a state during subscriber execution
+	 * @param state State whose property was accessed
+	 * @param propertyPath Path to the property that was accessed
+	 */
+	trackPropertyAccess(state: StateType<any>, propertyPath: string): void {
+		if (!this._propertyAccessLog.has(state)) {
+			this._propertyAccessLog.set(state, new Set());
+		}
+		this._propertyAccessLog.get(state)!.add(propertyPath);
+	}
+
+	/**
+	 * Gets all states that were accessed during subscriber execution
+	 * @returns Array of states that were accessed
+	 */
+	getAccessedStates(): StateType<any>[] {
+		return Array.from(this._propertyAccessLog.keys());
+	}
+
+	/**
+	 * Gets all property paths accessed for a given state
+	 * @param state State to get accessed paths for
+	 * @returns Set of property paths that were accessed
+	 */
+	getAccessedPaths(state: StateType<any>): Set<string> {
+		return this._propertyAccessLog.get(state) || new Set();
+	}
+
+	/**
+	 * Clears the property access log
+	 */
+	clearPropertyAccessLog(): void {
+		this._propertyAccessLog.clear();
 	}
 }
 

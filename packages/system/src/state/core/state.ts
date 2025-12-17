@@ -1,6 +1,54 @@
 import type { StateType, TSetOptions } from "../types.js";
-import { SETVALUE_MARKER } from "../utils/helpers.js";
 import { subscriberManager } from "./subscriber.js";
+import { PropertyTracker } from "./property-tracker.js";
+
+/**
+ * Helper function to detect changed properties between old and new objects
+ */
+function detectChanges<T>(
+	oldObj: T,
+	newObj: T,
+	path: string[],
+	changedPaths: Set<string>,
+): void {
+	if (oldObj === newObj) return;
+
+	if (
+		typeof oldObj !== "object" ||
+		oldObj === null ||
+		typeof newObj !== "object" ||
+		newObj === null
+	) {
+		if (oldObj !== newObj) {
+			changedPaths.add(path.join(".") || "*");
+		}
+		return;
+	}
+
+	const oldKeys = Object.keys(oldObj as any);
+	const newKeys = Object.keys(newObj as any);
+	const allKeys = new Set([...oldKeys, ...newKeys]);
+
+	for (const key of allKeys) {
+		const oldVal = (oldObj as any)[key];
+		const newVal = (newObj as any)[key];
+
+		if (oldVal !== newVal) {
+			const currentPath = [...path, key];
+
+			if (
+				typeof oldVal === "object" &&
+				oldVal !== null &&
+				typeof newVal === "object" &&
+				newVal !== null
+			) {
+				detectChanges(oldVal, newVal, currentPath, changedPaths);
+			} else {
+				changedPaths.add(currentPath.join("."));
+			}
+		}
+	}
+}
 
 /**
  * Creates a reactive state container that can be subscribed to for changes
@@ -10,6 +58,8 @@ import { subscriberManager } from "./subscriber.js";
  * @returns A state object with methods to manage the state
  */
 export const State = <T>(data: T): StateType<T> => {
+	const propertyTracker = new PropertyTracker();
+
 	const state: StateType<T> = {
 		/**
 		 * Sets a new value for the state and notifies subscribers
@@ -18,6 +68,8 @@ export const State = <T>(data: T): StateType<T> => {
 		 * @param options Configuration options for the update operation
 		 */
 		set: (newData: T | ((currentState: T) => T), options?: TSetOptions): void => {
+			const changedPaths = new Set<string>();
+			const oldData = data;
 			let newValue: T;
 
 			if (typeof newData === "function") {
@@ -26,8 +78,19 @@ export const State = <T>(data: T): StateType<T> => {
 				newValue = newData;
 			}
 
-			// Update the current data
+			if (state._propertyEffects.size > 0) {
+				detectChanges(oldData, newValue, [], changedPaths);
+			}
+
 			data = newValue;
+
+			if (state._proxiedValue) {
+				if (typeof data === "object" && data !== null) {
+					state._proxiedValue = propertyTracker.createProxy(data as any, state);
+				} else {
+					state._proxiedValue = undefined;
+				}
+			}
 
 			if (options?.silent) {
 				return;
@@ -55,8 +118,34 @@ export const State = <T>(data: T): StateType<T> => {
 				return;
 			}
 
-			for (const [_, effect] of state.effects) {
-				effect(data);
+			if (state._propertyEffects.size > 0 && changedPaths.size > 0) {
+				const subscribersToNotify = new Set<string>();
+
+				for (const changedPath of changedPaths) {
+					if (state._propertyEffects.has(changedPath)) {
+						for (const subId of state._propertyEffects.get(changedPath)!) {
+							subscribersToNotify.add(subId);
+						}
+					}
+
+					for (const [trackedPath, subscribers] of state._propertyEffects) {
+						if (changedPath.startsWith(trackedPath + ".")) {
+							for (const subId of subscribers) {
+								subscribersToNotify.add(subId);
+							}
+						}
+					}
+				}
+
+				for (const [id, effect] of state.effects) {
+					if (subscribersToNotify.has(id) || !state._subscriberPaths.has(id)) {
+						effect(data);
+					}
+				}
+			} else {
+				for (const [_, effect] of state.effects) {
+					effect(data);
+				}
 			}
 		},
 
@@ -83,6 +172,20 @@ export const State = <T>(data: T): StateType<T> => {
 		 */
 		sub: (id: string, effect: (data: T) => any, run = false): any => {
 			state.effects.set(id, effect);
+
+			const accessedPaths = subscriberManager.getAccessedPaths(state);
+
+			if (accessedPaths.size > 0) {
+				state._subscriberPaths.set(id, new Set(accessedPaths));
+
+				for (const path of accessedPaths) {
+					if (!state._propertyEffects.has(path)) {
+						state._propertyEffects.set(path, new Set());
+					}
+					state._propertyEffects.get(path)!.add(id);
+				}
+			}
+
 			if (run) {
 				return effect(data);
 			}
@@ -95,6 +198,17 @@ export const State = <T>(data: T): StateType<T> => {
 		 */
 		unsub: (id: string) => {
 			state.effects.delete(id);
+
+			if (state._subscriberPaths.has(id)) {
+				const paths = state._subscriberPaths.get(id)!;
+				for (const path of paths) {
+					state._propertyEffects.get(path)?.delete(id);
+					if (state._propertyEffects.get(path)?.size === 0) {
+						state._propertyEffects.delete(path);
+					}
+				}
+				state._subscriberPaths.delete(id);
+			}
 		},
 
 		/**
@@ -137,6 +251,9 @@ export const State = <T>(data: T): StateType<T> => {
 			}
 
 			state.effects.clear();
+			state._propertyEffects.clear();
+			state._subscriberPaths.clear();
+			state._proxiedValue = undefined;
 		},
 
 		/**
@@ -145,24 +262,39 @@ export const State = <T>(data: T): StateType<T> => {
 		effects: new Map(),
 
 		/**
+		 * Internal: Map of property paths to subscriber IDs for granular reactivity
+		 */
+		_propertyEffects: new Map(),
+
+		/**
+		 * Internal: Map of subscriber IDs to property paths they access
+		 */
+		_subscriberPaths: new Map(),
+
+		/**
+		 * Internal: Cached proxy wrapper for granular property tracking
+		 */
+		_proxiedValue: undefined,
+
+		/**
 		 * Getter for state value that automatically registers the current subscriber
+		 * Returns a Proxy for objects to enable granular reactivity tracking
 		 */
 		get value() {
 			const currentSubscriber = subscriberManager.getSubscriber();
+
 			if (currentSubscriber) {
-				let hash: string;
-
-				// Check if it's a setValue (from Values function) using Symbol
-				if ((currentSubscriber as any)[SETVALUE_MARKER] && (currentSubscriber as any)._fn) {
-					hash = subscriberManager.generateFunctionHash((currentSubscriber as any)._fn);
-				} else {
-					hash = subscriberManager.generateFunctionHash(currentSubscriber);
-				}
-
-				state.sub(hash, currentSubscriber);
+				subscriberManager.trackStateAccess(state);
 			}
 
-			return this.get();
+			if (typeof data === "object" && data !== null) {
+				if (!state._proxiedValue) {
+					state._proxiedValue = propertyTracker.createProxy(data as any, state);
+				}
+				return state._proxiedValue as T;
+			}
+
+			return data;
 		},
 
 		/**

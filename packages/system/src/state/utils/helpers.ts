@@ -30,7 +30,16 @@ export function Derived<T>(fn: () => T): StateType<T> {
  */
 export function Effect(fn: () => void) {
 	subscriberManager.setSubscriber(fn);
+	subscriberManager.clearPropertyAccessLog();
 	fn();
+
+	const accessedStates = subscriberManager.getAccessedStates();
+	for (const state of accessedStates) {
+		const hash = subscriberManager.generateFunctionHash(fn);
+		state.sub(hash, fn as any);
+	}
+
+	subscriberManager.clearPropertyAccessLog();
 	subscriberManager.clearSubscriber();
 }
 

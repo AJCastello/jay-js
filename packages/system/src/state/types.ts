@@ -66,6 +66,24 @@ export type TState<T> = {
 	 * Accessor property for the state value
 	 */
 	value: T;
+
+	/**
+	 * Internal: Map of property paths to subscriber IDs for granular reactivity
+	 * @internal
+	 */
+	_propertyEffects: Map<string, Set<string>>;
+
+	/**
+	 * Internal: Map of subscriber IDs to property paths they access
+	 * @internal
+	 */
+	_subscriberPaths: Map<string, Set<string>>;
+
+	/**
+	 * Internal: Cached proxy wrapper for granular property tracking
+	 * @internal
+	 */
+	_proxiedValue?: T;
 };
 
 export type StateType<T> = TState<T>;
