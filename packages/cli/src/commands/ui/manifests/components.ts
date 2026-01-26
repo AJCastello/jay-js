@@ -2,13 +2,13 @@ import type { ComponentRegistry } from "./types";
 
 /**
  * Jay.js UI Component Registry
- * 
+ *
  * Complete manifest of all components available in @jay-js/ui
  * with dependency mapping for automatic installation via CLI.
- * 
+ *
  * Version: 1.0.0
  * Last Updated: 2026-01-26
- * 
+ *
  * Based on:
  * - Auditoria completa (71 componentes identificados)
  * - Padrão ShadCN (instalação automática de sub-componentes)

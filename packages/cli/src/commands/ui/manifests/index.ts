@@ -1,6 +1,6 @@
 /**
  * Jay.js UI Component Registry
- * 
+ *
  * Public exports for the component manifest system
  */
 

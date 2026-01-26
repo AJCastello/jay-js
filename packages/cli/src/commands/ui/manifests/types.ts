@@ -1,6 +1,6 @@
 /**
  * Component Manifest Type Definitions
- * 
+ *
  * Defines the structure for component metadata used by the Jay.js CLI
  * to manage automatic dependency installation and component registry.
  */
