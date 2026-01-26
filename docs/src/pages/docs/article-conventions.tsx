@@ -1,5 +1,4 @@
 import { getParams } from "@jay-js/system";
-import { Box, Section } from "@jay-js/elements";
 import { OnThisPage } from "../../components/aside/on-this-page";
 import { DocsScrollBullet } from "../../components/docs/docs-scroll-bullet";
 import { ArticleFooter } from "../../components/footer/article-footer";
@@ -15,30 +14,24 @@ export async function ArticleConventions(slug?: string) {
 	const articleData = await ArticleConventions.content.get(slug);
 	const collectionData = await ArticleConventions.collection.get();
 
-	const articleSection = Section({
-		tag: "article",
-		className: "prose w-full",
-		innerHTML: articleData.content,
-	});
+	const articleSection = document.createElement("article");
+	articleSection.className = "prose w-full";
+	articleSection.innerHTML = articleData.content;
 
 	setTitle(articleData.title);
 	const contentFormatted = contentFormatter(articleSection);
 
-	return Section({
-		className: "grow p-10 flex h-full justify-between gap-6",
-		children: [
-			DocsScrollBullet(),
-			Box({
-				className: "grow w-min",
-				children: [
-					contentFormatted.element,
-					Divider(),
-					ArticleFooter(collectionData, articleData.articleId, articleData.categoryId, "conventions"),
-				],
-			}),
-			OnThisPage(contentFormatted.list),
-		],
-	});
+	return (
+		<section className="grow p-10 flex h-full justify-between gap-6">
+			<DocsScrollBullet />
+			<div className="grow w-min">
+				{contentFormatted.element}
+				<Divider />
+				{ArticleFooter(collectionData, articleData.articleId, articleData.categoryId, "conventions")}
+			</div>
+			{OnThisPage(contentFormatted.list)}
+		</section>
+	);
 }
 
 ArticleConventions.content = useContent<TArticle>({

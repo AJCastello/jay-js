@@ -1,5 +1,4 @@
 import { getParams } from "@jay-js/system";
-import { Box, Section } from "@jay-js/elements";
 import { OnThisPage } from "../../components/aside/on-this-page";
 import { DocsScrollBullet } from "../../components/docs/docs-scroll-bullet";
 import { ArticleFooter } from "../../components/footer/article-footer";
@@ -10,44 +9,38 @@ import { setTitle } from "../../utils/set-title";
 import { useCollection } from "../../utils/use-collection";
 import { useContent } from "../../utils/use-content";
 
-export async function ArticleUi(slug?: string) {
+export async function ArticleSystem(slug?: string) {
 	slug = slug || (getParams().slug as string);
-	const articleData = await ArticleUi.content.get(slug);
-	const collectionData = await ArticleUi.collection.get();
+	const articleData = await ArticleSystem.content.get(slug);
+	const collectionData = await ArticleSystem.collection.get();
 
-	const articleSection = Section({
-		tag: "article",
-		className: "prose w-full",
-		innerHTML: articleData.content,
-	});
+	const articleSection = document.createElement("article");
+	articleSection.className = "prose w-full";
+	articleSection.innerHTML = articleData.content;
 
 	setTitle(articleData.title);
 	const contentFormatted = contentFormatter(articleSection);
 
-	return Section({
-		className: "grow p-10 flex h-full justify-between gap-6",
-		children: [
-			DocsScrollBullet(),
-			Box({
-				className: "grow w-min",
-				children: [
-					contentFormatted.element,
-					Divider(),
-					ArticleFooter(collectionData, articleData.articleId, articleData.categoryId, "ui"),
-				],
-			}),
-			OnThisPage(contentFormatted.list),
-		],
-	});
+	return (
+		<section className="grow p-10 flex h-full justify-between gap-6">
+			<DocsScrollBullet />
+			<div className="grow w-min">
+				{contentFormatted.element}
+				<Divider />
+				{ArticleFooter(collectionData, articleData.articleId, articleData.categoryId, "system")}
+			</div>
+			{OnThisPage(contentFormatted.list)}
+		</section>
+	);
 }
 
-ArticleUi.content = useContent<TArticle>({
+ArticleSystem.content = useContent<TArticle>({
 	fileExt: "md",
-	dir: "ui",
+	dir: "system",
 	param: "slug",
 });
 
-ArticleUi.collection = useCollection<TCollection>({
-	dir: "ui",
+ArticleSystem.collection = useCollection<TCollection>({
+	dir: "system",
 	metadata: ["title", "slug", "category", "articleId", "categoryId"],
 });
