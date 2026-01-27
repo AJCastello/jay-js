@@ -1,4 +1,4 @@
-import type { TBaseTagMap, TList } from "@jay-js/elements";
+import type { TBaseTagMap, TList } from "@jay-js/system";
 
 export type TMenu<T extends TBaseTagMap> = {
 	size?: "menu-xs" | "menu-sm" | "menu-md" | "menu-lg" | "menu-xl";

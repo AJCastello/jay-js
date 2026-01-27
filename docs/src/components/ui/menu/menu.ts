@@ -1,4 +1,4 @@
-import { List, type TBaseTagMap } from "@jay-js/elements";
+import { List, type TBaseTagMap } from "@jay-js/system";
 import { cn } from "../../../utils/cn";
 import type { TMenu } from "./menu.types";
 
