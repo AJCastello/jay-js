@@ -14,8 +14,8 @@ export function NavBar() {
 				{navigationItems.map(NavBarMenuItem)}
 			</div>
 			<div className="hidden mr-3 space-x-4 lg:flex nav__item">
-				{LocaleSelector()}
-				{DarkModeToggle()}
+				<LocaleSelector />
+				<DarkModeToggle />
 				<a
 					className="btn btn-outline btn-sm no-underline"
 					href="https://github.com/jay-js/jay-js"

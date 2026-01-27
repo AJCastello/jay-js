@@ -6,7 +6,7 @@ export function DocsNavBar() {
 	return (
 		<header className="bg-base-300/40 fixed w-full z-50 backdrop-blur-md">
 			<div className="p-4 flex justify-between items-center max-w-screen-2xl mx-auto">
-				{Logo("w-12")}
+				<Logo className="w-12" />
 				<SearchForm />
 				<SelectLocation />
 			</div>

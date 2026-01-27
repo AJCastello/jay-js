@@ -69,10 +69,10 @@ incrementButton.onclick = () => {
 			<div className="grid grid-cols-1 gap-12">
 				{steps.map(({ number, title, description, code }) => (
 					<div className="flex flex-col md:flex-row gap-8 items-start">
-						<div className="flex-shrink-0 flex items-center justify-center bg-primary text-primary-content w-16 h-16 rounded-full font-bold text-xl">
+						<div className="shrink-0 flex items-center justify-center bg-primary text-primary-content w-16 h-16 rounded-full font-bold text-xl">
 							{number}
 						</div>
-						<div className="flex-grow">
+						<div className="grow">
 							<h3 className="text-2xl font-bold mb-2">{title}</h3>
 							<p className="mb-4 opacity-80">{description}</p>
 							<div className="bg-base-200 rounded-lg border border-base-300 overflow-hidden">

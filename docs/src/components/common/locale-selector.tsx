@@ -27,9 +27,7 @@ function LocaleButton(locale: Locale) {
 	return (
 		<div
 			className="btn btn-ghost p-3 flex flex-row gap-2 justify-start items-center text-left cursor-pointer rounded-md"
-			onclick={() => {
-				setLanguage(locale.code);
-			}}
+			onclick={() => setLanguage(locale.code)}
 		>
 			<div
 				data-locale={`${locale.code}-light`}
@@ -48,34 +46,20 @@ function LocaleButton(locale: Locale) {
 
 export function LocaleSelector() {
 	return (
-		<>
-			{Dropdown({
-				children: [
-					DropdownLabel({
-						className: "btn btn-ghost btn-circle btn-sm",
-						children: (
-							<img
-								className="h-8 w-8 rounded-full object-cover"
-								src="" //locales.find((lang) => lang.code === intl("locale"), // FIX:
-								alt="flag icon"
-							/>
-						),
-					}),
-					DropdownContent({
-						className: "menu p-4 gap-2 bg-base-100 rounded-box w-52 shadow-lg border border-solid border-base-200 z-10",
-						children: [
-							Divider({
-								children: intl("Language"),
-								className: "text-sm my-1",
-							}),
-							...locales.map(LocaleButton),
-						],
-					}),
-				],
-				position: "dropdown-bottom",
-				toEnd: true,
-				openOnHover: true,
-			})}
-		</>
+		<Dropdown position="dropdown-bottom" toEnd openOnHover>
+			<DropdownLabel className="btn btn-ghost btn-circle btn-sm">
+				<img
+					className="h-8 w-8 rounded-full object-cover"
+					src="" //locales.find((lang) => lang.code === intl("locale"), // FIX:
+					alt="flag icon"
+				/>
+			</DropdownLabel>
+			<DropdownContent className="menu p-4 gap-2 bg-base-100 rounded-box w-52 shadow-lg border border-solid border-base-200 z-10">
+				<Divider className="text-sm my-1">
+					{intl("Language")}
+				</Divider>
+				{...locales.map(LocaleButton)}
+			</DropdownContent>
+		</Dropdown>
 	);
 }

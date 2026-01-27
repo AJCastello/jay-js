@@ -5,7 +5,7 @@ export function Hero() {
 		<section className="container mx-auto py-24 flex flex-wrap items-center">
 			<div className="flex items-center w-full lg:w-1/2">
 				<div className="max-w-2xl">
-					<p className="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
+					<p className="text-5xl font-bold bg-clip-text text-transparent bg-linear-to-r from-primary to-accent">
 						JayJS
 					</p>
 					<h2 className="text-3xl font-bold mt-2">Lightweight & Intuitive JavaScript Framework</h2>

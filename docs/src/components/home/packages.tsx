@@ -47,12 +47,12 @@ export function Packages() {
 							</div>
 							<h3 className="ml-4 text-xl font-bold">@jay-js/{name}</h3>
 						</div>
-						<div className="p-6 flex-grow">
+						<div className="p-6 grow">
 							<p className="mb-4">{description}</p>
 							<ul className="space-y-2">
 								{features.map((feature) => (
 									<li className="flex items-start">
-										<IconCheckCircleDuotone className="w-5 h-5 mr-2 text-primary flex-shrink-0 mt-0.5" />
+										<IconCheckCircleDuotone className="w-5 h-5 mr-2 text-primary shrink-0 mt-0.5" />
 										<p>{feature}</p>
 									</li>
 								))}

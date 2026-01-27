@@ -3,7 +3,7 @@ import { IconArrowRightDuotone, IconStarDuotone } from "../icons";
 export function CallToAction() {
 	return (
 		<section className="container py-20 mx-auto">
-			<div className="bg-gradient-to-r from-primary to-accent text-primary-content rounded-xl shadow-xl p-12 text-center">
+			<div className="bg-linear-to-r from-primary to-accent text-primary-content rounded-xl shadow-xl p-12 text-center">
 				<h2 className="text-4xl font-bold mb-4">Ready to Build Something Amazing?</h2>
 				<p className="text-xl max-w-2xl mx-auto mb-8 opacity-90">
 					Get started with JayJS today and experience the perfect balance of simplicity, flexibility, and

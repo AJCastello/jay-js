@@ -35,7 +35,7 @@ export function WhyJayJS() {
 					<div className="mt-8 space-y-4">
 						{reasonsList.map(({ title, description }) => (
 							<div className="flex">
-								<div className="flex-shrink-0 mt-1">
+								<div className="shrink-0 mt-1">
 									<IconCheckCircleDuotone className="w-5 h-5 text-primary" />
 								</div>
 								<div className="ml-4">

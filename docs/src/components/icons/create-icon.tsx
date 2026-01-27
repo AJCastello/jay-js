@@ -7,7 +7,7 @@ export function createIcon(svg: string, options: TAppIconOptions = {}) {
 		<div
 			{...options}
 			className={classes}
-			dangerouslySetInnerHTML={{ __html: svg }}
+			innerHTML={svg}
 		/>
 	);
 }

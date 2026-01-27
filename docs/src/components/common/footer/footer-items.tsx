@@ -7,27 +7,27 @@ import { NavigationLink } from "../shared/navigation-link";
 export function FooterLogo() {
 	return (
 		<a className="flex items-center space-x-2 text-2xl font-medium no-underline" href="/">
-			{Logo("w-8")}
+			<Logo className="w-8" />
 		</a>
 	);
 }
 
 export function FooterNavItem(item: MenuItem) {
-	return NavigationLink({
-		...item,
-		className: "w-full px-4 py-2 rounded-md focus:outline-none text-xs",
-	});
+	return <NavigationLink {...item} className="w-full px-4 py-2 rounded-md focus:outline-none text-xs" />
 }
 
 export function FooterLegalItem({ label, href }: MenuItem) {
+
+	function handleClick(e: Event) {
+		e.preventDefault();
+		navigate(href);
+	}
+
 	return (
 		<a
 			className="w-full px-4 py-2 rounded-md focus:outline-none no-underline text-xs"
 			href={href}
-			onclick={(e: MouseEvent) => {
-				e.preventDefault();
-				navigate(href);
-			}}
+			onclick={handleClick}
 		>
 			{label}
 		</a>
@@ -51,7 +51,7 @@ export function FooterSocialItem({ href, icon }: { label: string; href: string; 
 			role="button"
 			className="btn btn-circle btn-ghost no-underline"
 		>
-			{IconComponent({ className: "text-2xl" })}
+			<IconComponent className="text-2xl" />
 		</a>
 	);
 }
