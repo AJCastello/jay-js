@@ -27,9 +27,9 @@ export async function ArticleElements(slug?: string) {
 			<div className="grow w-min">
 				{contentFormatted.element}
 				<Divider />
-				{ArticleFooter(collectionData, articleData.articleId, articleData.categoryId, "elements")}
+				<ArticleFooter collection={collectionData} articleId={articleData.articleId} categoryId={articleData.categoryId} directory="elements" />
 			</div>
-			{OnThisPage(contentFormatted.list)}
+			<OnThisPage list={contentFormatted.list} />
 		</section>
 	);
 }

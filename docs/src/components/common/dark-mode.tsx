@@ -5,9 +5,9 @@ import { IconSunDuotone } from "../icons/duotone/sun";
 export function DarkModeToggle() {
 	const initialIsDark = document.documentElement.dataset.theme === "dark";
 	const currentIcon = initialIsDark
-		? IconMoonDuotone({ className: "text-primary text-xl" })
-		: IconSunDuotone({ className: "text-primary text-xl" });
-	
+		? <IconMoonDuotone className="text-primary text-xl" />
+		: <IconSunDuotone className="text-primary text-xl" />;
+
 	const iconWrapper = document.createElement('div');
 	iconWrapper.appendChild(currentIcon);
 
@@ -17,8 +17,8 @@ export function DarkModeToggle() {
 		// swap icon
 		const newIcon =
 			theme === "dark"
-				? IconMoonDuotone({ className: "text-primary text-xl" })
-				: IconSunDuotone({ className: "text-primary text-xl" });
+				? <IconMoonDuotone className="text-primary text-xl" />
+				: <IconSunDuotone className="text-primary text-xl" />;
 		iconWrapper.replaceChildren(newIcon);
 	}
 

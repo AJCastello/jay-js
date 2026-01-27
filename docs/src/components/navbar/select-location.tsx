@@ -4,7 +4,7 @@ import { Dropdown, DropdownContent, DropdownLabel, Menu, MenuItem } from "../ui"
 export function SelectLocation() {
 	return (
 		<div>
-			<Dropdown toEnd={true}>
+			<Dropdown toEnd>
 				<DropdownLabel className="btn">
 					<IconTranslateDuotone className="text-xl" />
 				</DropdownLabel>

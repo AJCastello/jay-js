@@ -1,7 +1,7 @@
 import { navigate } from "@jay-js/system";
 import type { ICollectionArticle } from "../../types";
 
-export function MenuItem(item: ICollectionArticle, dir: string) {
+export function MenuItem({item, dir}: {item: ICollectionArticle; dir: string}) {
 	return (
 		<div>
 			<a

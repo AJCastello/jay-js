@@ -12,11 +12,12 @@ export function FooterLogo() {
 	);
 }
 
-export function FooterNavItem(item: MenuItem) {
+export function FooterNavItem({item}: {item: MenuItem}) {
 	return <NavigationLink {...item} className="w-full px-4 py-2 rounded-md focus:outline-none text-xs" />
 }
 
-export function FooterLegalItem({ label, href }: MenuItem) {
+export function FooterLegalItem({item}: {item: MenuItem}) {
+	const { label, href } = item;
 
 	function handleClick(e: Event) {
 		e.preventDefault();

@@ -8,7 +8,7 @@ export async function JsxSideMenu() {
 	const menuItems = groupByCategory(data);
 	return (
 		<aside className="p-4 w-64 min-w-64">
-			{menuItems.map((item) => MenuGroup(item, "jsx"))}
+			{menuItems.map((item) => <MenuGroup item={item} dir="jsx" />)}
 		</aside>
 	);
 }

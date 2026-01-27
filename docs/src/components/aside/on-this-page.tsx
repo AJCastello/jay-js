@@ -11,7 +11,7 @@ function TopicsItem(item: TOnThisPageListItem) {
 	);
 }
 
-export function OnThisPage(list: TOnThisPageList) {
+export function OnThisPage({list}: {list: TOnThisPageList}) {
 	return (
 		<aside className="p-4 w-56 min-w-56 sticky top-20 h-full flex flex-col gap-4">
 			<p className="text-lg font-semibold">On this page</p>

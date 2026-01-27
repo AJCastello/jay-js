@@ -27,9 +27,9 @@ export async function ArticleStatic(slug?: string) {
 			<div className="grow w-min">
 				{contentFormatted.element}
 				<Divider />
-				{ArticleFooter(collectionData, articleData.articleId, articleData.categoryId, "static")}
+				<ArticleFooter collection={collectionData} articleId={articleData.articleId} categoryId={articleData.categoryId} directory="static" />
 			</div>
-			{OnThisPage(contentFormatted.list)}
+			<OnThisPage list={contentFormatted.list} />
 		</section>
 	);
 }
