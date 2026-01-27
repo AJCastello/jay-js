@@ -21,8 +21,8 @@ export default [
     "articleId": 7
   },
   {
-    "title": "Hooks",
-    "slug": "hooks",
+    "title": "Handlers",
+    "slug": "handlers",
     "category": "UI",
     "categoryId": 1,
     "articleId": 9
