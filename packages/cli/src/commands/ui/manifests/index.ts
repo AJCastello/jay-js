@@ -11,7 +11,6 @@ export type {
 	ComponentFiles,
 	ComponentManifest,
 	ComponentRegistry,
-	ComponentType,
 	HandlerDependency,
 } from "./types";
 
