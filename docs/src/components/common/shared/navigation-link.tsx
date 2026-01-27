@@ -1,5 +1,4 @@
-import { Navigate, selector } from "@jay-js/system";
-import { Link } from "@jay-js/elements";
+import { navigate } from "@jay-js/system";
 import type { MenuItem } from "./menu-items";
 
 export function NavigationLink({
@@ -15,10 +14,10 @@ export function NavigationLink({
 		if (scrollTo) {
 			e.preventDefault();
 			if (url !== "/") {
-				Navigate(`/${scrollTo || ""}`);
+				navigate(`/${scrollTo || ""}`);
 				return;
 			}
-			const target = selector(scrollTo);
+			const target = document.querySelector(scrollTo);
 			if (target) {
 				target.scrollIntoView({ behavior: "smooth" });
 			}
@@ -27,14 +26,17 @@ export function NavigationLink({
 
 		if (!href.startsWith("http")) {
 			e.preventDefault();
-			Navigate(href);
+			navigate(href);
 		}
 	}
 
-	return Link({
-		className: `no-underline ${className}`,
-		href: href,
-		children: label,
-		onclick: handleNavigate,
-	});
+	return (
+		<a
+			className={`no-underline ${className}`}
+			href={href}
+			onclick={handleNavigate}
+		>
+			{label}
+		</a>
+	);
 }
