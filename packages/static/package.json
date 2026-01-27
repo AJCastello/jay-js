@@ -13,12 +13,17 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./vite-plugin": {
+      "types": "./dist/vite-plugin/index.d.ts",
+      "import": "./dist/vite-plugin/index.js",
+      "default": "./dist/vite-plugin/index.js"
     }
   },
   "scripts": {
     "prebuild": "rimraf ./dist",
     "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
-    "build": "bun build src/index.ts --outdir dist --target node --format esm --external gray-matter --external marked && npm run build:types",
+    "build": "bun build src/index.ts --outdir dist --target node --format esm --external gray-matter --external marked && bun build src/vite-plugin/index.ts --outdir dist/vite-plugin --target node --format esm && npm run build:types",
     "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",
@@ -27,7 +32,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "clean-package": "../../clean-package.config.json",
+  "clean-package": "./clean-package.config.json",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AJCastello/jay-js.git",

@@ -6,7 +6,6 @@
   "remove": [
     "files",
     "scripts",
-
     "publishConfig",
     "clean-package",
     "devDependencies"

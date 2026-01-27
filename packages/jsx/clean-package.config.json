@@ -1,0 +1,30 @@
+{
+  "replace": {
+    "main": "index.js",
+    "types": "index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./index.d.ts",
+        "import": "./index.js",
+        "default": "./index.js"
+      },
+      "./jsx-runtime": {
+        "types": "./jsx-runtime.d.ts",
+        "import": "./jsx-runtime.js",
+        "default": "./jsx-runtime.js"
+      },
+      "./jsx-dev-runtime": {
+        "types": "./jsx-dev-runtime.d.ts",
+        "import": "./jsx-dev-runtime.js",
+        "default": "./jsx-dev-runtime.js"
+      }
+    }
+  },
+  "remove": [
+    "files",
+    "scripts",
+    "publishConfig",
+    "clean-package",
+    "devDependencies"
+  ]
+}

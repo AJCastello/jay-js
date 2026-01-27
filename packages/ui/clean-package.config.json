@@ -1,0 +1,13 @@
+{
+  "replace": {
+    "main": "index.js",
+    "types": "index.d.ts"
+  },
+  "remove": [
+    "files",
+    "scripts",
+    "publishConfig",
+    "clean-package",
+    "devDependencies"
+  ]
+}

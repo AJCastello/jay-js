@@ -1,0 +1,20 @@
+{
+  "replace": {
+    "main": "index.js",
+    "types": "index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./index.d.ts",
+        "import": "./index.js",
+        "default": "./index.js"
+      }
+    }
+  },
+  "remove": [
+    "files",
+    "scripts",
+    "publishConfig",
+    "clean-package",
+    "devDependencies"
+  ]
+}

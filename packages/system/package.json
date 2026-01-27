@@ -97,7 +97,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "clean-package": "../../clean-package.config.json",
+  "clean-package": "./clean-package.config.json",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AJCastello/jay-js.git",
