@@ -28,75 +28,7 @@
 		"package.json5": "package-lock.json, yarn.loc, pnpm-lock.yaml, pnpm-workspace.yaml, .npmrc",
 		"firebase.json": ".firebaserc, firestore.rules, firestore.indexes.json, storage.rules, database.rules.json, hosting.*.json, firestore-debug.log, database-debug.log, firebase-debug.log"
 	},
-	"terminal.integrated.profiles.linux": {
-		"CLAUDE": {
-			"color": "terminal.ansiRed",
-			"icon": "robot",
-			"overrideName": true,
-			"path": "/bin/bash",
-			"args": [
-				"-c",
-				"claude && exec bash"
-			]
-		},
-		"CODEX": {
-			"color": "terminal.ansiMagenta",
-			"icon": "robot",
-			"overrideName": true,
-			"path": "/bin/bash",
-			"args": [
-				"-c",
-				"codex && exec bash"
-			]
-		},
-		"GEMINI": {
-			"color": "terminal.ansiCyan",
-			"icon": "robot",
-			"overrideName": true,
-			"path": "/bin/bash",
-			"args": [
-				"-c",
-				"gemini && exec bash"
-			]
-		},
-		"------------------------": {
-			"overrideName": true,
-			"icon": "dash",
-			"path": "/bin/bash",
-			"args": [
-				"-c",
-				"exec bash"
-			]
-		},
-		"DOCUMENTATION": {
-			"color": "terminal.ansiBlue",
-			"icon": "book",
-			"overrideName": true,
-			"path": "/bin/bash",
-			"args": [
-				"-c",
-				"cd docs && npm run dev; exec bash"
-			]
-		},
-		"CONSOLE: SERVER": {
-			"color": "terminal.ansiMagenta",
-			"icon": "server",
-			"overrideName": true,
-			"path": "/bin/bash",
-			"args": [
-				"-c",
-				"cd console/server && npm run start; exec bash"
-			]
-		},
-		"CONSOLE: WEB": {
-			"color": "terminal.ansiBlue",
-			"icon": "layout",
-			"overrideName": true,
-			"path": "/bin/bash",
-			"args": [
-				"-c",
-				"cd console/web && npm run dev; exec bash"
-			]
-		},
+	"[typescriptreact]": {
+		"editor.defaultFormatter": "vscode.typescript-language-features"
 	}
 }
