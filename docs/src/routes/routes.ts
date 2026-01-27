@@ -5,6 +5,7 @@ import { SiteLayout } from "../layouts/site.layout";
 import { ArticleSystem } from "../pages/docs/article-system";
 import { ArticleUi } from "../pages/docs/article-ui";
 import { DocsIntro } from "../pages/docs/docs-intro";
+import { SystemNavigation } from "../pages/docs/system-navigation";
 import { Home } from "../pages/home";
 
 export function Routes() {
@@ -27,6 +28,10 @@ export function Routes() {
 			},
 			{
 				path: "/docs/system",
+				element: SystemNavigation,
+			},
+			{
+				path: "/docs/system/article",
 				element: DocsSystem,
 				layout: true,
 				children: [
