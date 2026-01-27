@@ -1,7 +1,7 @@
-import { Typography } from "@jay-js/elements";
+import { Base } from "@jay-js/system";
 
 export function Icon(props: any) {
-	return Typography({
+	return Base({
 		tag: "i",
 		...props,
 		children: props.icon,

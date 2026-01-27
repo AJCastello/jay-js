@@ -1,9 +1,9 @@
 import hljs from "highlight.js/lib/core";
 import javascript from "highlight.js/lib/languages/javascript";
 import typescript from "highlight.js/lib/languages/typescript";
-import { Link } from "@jay-js/elements";
 import { IconLinkDuotone } from "../components/icons";
 import type { TContentFormatter, TOnThisPageList } from "../types";
+import { Base } from "@jay-js/system";
 
 hljs.registerLanguage("javascript", javascript);
 hljs.registerLanguage("typescript", typescript);
@@ -21,7 +21,8 @@ export function contentFormatter(element: HTMLElement): TContentFormatter {
 			const id = textContent.replace(/\s/g, "-").toLowerCase();
 			h2.id = id;
 			h2.classList.add("group", "doc-section");
-			const anchor = Link({
+			const anchor = Base({
+				tag: "a",
 				href: `#${id}`,
 				className: "no-underline group-hover:text-primary transition-colors duration-500 ease-in-out",
 				children: IconLinkDuotone({ className: "text-sm ml-2 cursor-pointer" }),

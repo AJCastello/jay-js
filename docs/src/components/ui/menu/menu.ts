@@ -1,4 +1,4 @@
-import { List, type TBaseTagMap } from "@jay-js/system";
+import { Base, type TBaseTagMap } from "@jay-js/system";
 import { cn } from "../../../utils/cn";
 import type { TMenu } from "./menu.types";
 
@@ -7,7 +7,8 @@ export function Menu<T extends TBaseTagMap = "ul">(
 ): HTMLElementTagNameMap[T] {
 	const className = cn("menu", size, position, props.className);
 
-	return List({
+	return Base({
+		tag: "ul",
 		...props,
 		className,
 	}) as HTMLElementTagNameMap[T];
