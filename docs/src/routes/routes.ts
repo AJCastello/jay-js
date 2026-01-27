@@ -1,4 +1,4 @@
-import { navigate, Router, type TRoute } from "@jay-js/system";
+import { navigate, createRouter, type TRoute } from "@jay-js/system";
 import { DocsCli } from "../layouts/docs-cli.layout";
 import { DocsConventions } from "../layouts/docs-conventions.layout";
 import { DocsElements } from "../layouts/docs-elements.layout";
@@ -18,7 +18,7 @@ import { DocsIntro } from "../pages/docs/docs-intro";
 import { Home } from "../pages/home";
 
 export function Routes() {
-	Router(
+	createRouter(
 		[
 			{
 				path: "/",
