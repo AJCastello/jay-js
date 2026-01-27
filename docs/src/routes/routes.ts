@@ -1,4 +1,4 @@
-import { Navigate, Router } from "@jay-js/system";
+import { navigate, Router, type TRoute } from "@jay-js/system";
 import { DocsCli } from "../layouts/docs-cli.layout";
 import { DocsConventions } from "../layouts/docs-conventions.layout";
 import { DocsElements } from "../layouts/docs-elements.layout";
@@ -115,9 +115,9 @@ export function Routes() {
 		],
 		{
 			target: "#app",
-			onError: (error) => {
+			onError: (error: any) => {
 				if (error.cause === "no-match") {
-					Navigate("/");
+					navigate("/");
 				}
 			},
 		},

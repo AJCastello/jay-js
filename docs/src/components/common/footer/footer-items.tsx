@@ -34,7 +34,7 @@ export function FooterLegalItem({ label, href }: MenuItem) {
 	);
 }
 
-const socialIconMap: Record<string, (o?: any) => HTMLElement> = {
+const socialIconMap: Record<string, (o?: any) => any> = {
 	"ph-duotone ph-github-logo": IconGithubLogoDuotone,
 	"ph-duotone ph-twitter-logo": IconTwitterLogoDuotone,
 	"ph-duotone ph-discord-logo": IconDiscordLogoDuotone,
