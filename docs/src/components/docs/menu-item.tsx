@@ -4,7 +4,7 @@ import type { ICollectionArticle } from "../../types";
 export function MenuItem({item, dir}: {item: ICollectionArticle; dir: string}) {
 	// System articles are at /docs/system/article/:slug, UI is at /docs/ui/:slug
 	const basePath = dir === "system" ? `/docs/${dir}/article` : `/docs/${dir}`;
-	
+
 	return (
 		<div>
 			<a

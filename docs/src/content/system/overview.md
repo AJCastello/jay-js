@@ -1,104 +1,67 @@
-# Visão Geral do Pacote System
+---
+title: "@jay-js/system Overview"
+category: "System"
+order: 1
+---
 
-O **@jay-js/system** é o pacote principal do Jay JS framework, fornecendo as funcionalidades fundamentais necessárias para criar aplicações web modernas e robustas. Este pacote oferece uma base sólida para o desenvolvimento de single page applications (SPAs) com TypeScript.
+# @jay-js/system
 
-## O que é o Pacote System?
+> Core framework for Jay JS with JSX runtime, state management, routing, forms, i18n and more.
 
-O pacote System é o núcleo do Jay JS framework que integra várias funcionalidades essenciais em uma biblioteca coesa. Ele foi projetado para simplificar o desenvolvimento de aplicações web modernas, oferecendo ferramentas poderosas e flexíveis para gerenciar estado, roteamento, carregamento lazy, internacionalização e muito mais.
-
-## Principais Funcionalidades
-
-### 🏪 **Gerenciamento de Estado**
-Sistema robusto de gerenciamento de estado que permite:
-- Controle centralizado do estado da aplicação
-- Reatividade automática com atualizações eficientes
-- Padrões previsíveis para mutação de estado
-- Suporte para estados locais e globais
-
-### 🚦 **Roteador**
-Sistema de roteamento avançado que oferece:
-- Navegação client-side suave
-- Roteamento dinâmico com parâmetros
-- Guards de rota para controle de acesso
-- Navegação programática e declarativa
-- Suporte para lazy loading de rotas
-
-### ⚡ **Lazy Loading**
-Carregamento otimizado de módulos que proporciona:
-- Divisão automática de código
-- Carregamento sob demanda de componentes
-- Melhoria significativa na performance inicial
-- Gestão inteligente de dependências
-
-### 🌐 **Internacionalização (i18n)**
-Sistema completo de internacionalização com:
-- Suporte multilíngue
-- Carregamento dinâmico de traduções
-- Interpolação de variáveis
-- Pluralização inteligente
-- Detecção automática de idioma
-
-### 🛡️ **Guards**
-Sistema de proteção para rotas e recursos:
-- Controle de acesso baseado em condições
-- Redirecionamento automático
-- Validação antes da navegação
-- Integração com sistemas de autenticação
-
-### 📋 **Formulários**
-Gestão avançada de formulários que inclui:
-- Validação robusta com suporte para Zod e Yup
-- Gestão automática de estado de formulários
-- Feedback visual de erros
-- Submissão assíncrona
-- Campos dinâmicos
-
-### 🎨 **Sistema de Temas**
-Sistema de temas flexível com:
-- Alternância entre temas claro/escuro
-- Personalização completa de estilos
-- Persistência de preferências
-- Integração com propriedades customizadas de CSS
-
-### 🔧 **Utilitários**
-Conjunto de utilitários essenciais:
-- Seletores DOM otimizados
-- Geração de chaves únicas
-- Renderização eficiente
-- Helpers para desenvolvimento
-
-## Vantagens do Pacote System
-
-- **🚀 Performance**: Otimizado para aplicações de alta performance
-- **📦 Modular**: Arquitetura modular que permite uso seletivo
-- **🔒 Type-Safe**: Desenvolvido completamente em TypeScript
-- **🧪 Testado**: Cobertura completa de testes automatizados
-- **📚 Bem Documentado**: Documentação abrangente e exemplos práticos
-- **🔄 Reativo**: Sistema reativo que atualiza automaticamente a UI
-
-## Compatibilidade
-
-O pacote System é compatível com:
-- **Navegadores modernos** que suportam ES modules
-- **TypeScript** 5.4+
-- **Bundlers** como Vite, Webpack, Rollup
-- **Frameworks de validação** como Zod e Yup (peer dependencies)
-
-## Começando a Usar
-
-Para começar a usar o @jay-js/system no seu projeto:
+## Installation
 
 ```bash
 npm install @jay-js/system
 ```
 
-```typescript
-import { state, router, lazy } from '@jay-js/system';
+## Overview
 
-// Exemplo básico de uso
-const appState = state({ count: 0 });
-const myRouter = router();
-const LazyComponent = lazy(() => import('./MyComponent.js'));
+`@jay-js/system` is the core of Jay JS framework, providing everything you need for modern web applications:
+
+| Module | Description |
+|--------|-------------|
+| [JSX Runtime](./core/jsx-runtime.md) | Native JSX/TSX support with automatic runtime |
+| [State](./state/overview.md) | Reactive state management with subscriptions |
+| [Router](./router/overview.md) | Client-side routing with path parameters |
+| [Forms](./forms/overview.md) | Form handling with Yup/Zod validation |
+| [i18n](./i18n/overview.md) | Internationalization with dynamic locale switching |
+| [Query](./data-fetching/query.md) | Data fetching with caching and automatic revalidation |
+| [Mutation](./data-fetching/mutation.md) | Write operations with optimistic updates |
+| [Each](./utilities/each.md) | Reactive list rendering |
+| [Guard](./utilities/guard.md) | Route protection and navigation guards |
+| [Theme](./theme/overview.md) | Theme management (dark/light modes) |
+| [Lazy](./utilities/lazy.md) | Dynamic module loading |
+| [Utils](./utilities/dom-utils.md) | DOM utilities and helpers |
+
+## Key Features
+
+- **🚀 Reactive by default**: All state management is reactive with automatic dependency tracking
+- **📦 Modular architecture**: Import only what you need for optimal bundle size
+- **🎯 TypeScript-first**: Full type safety with comprehensive type definitions
+- **🔄 JSX/TSX support**: Native JSX support without React dependency
+- **🌐 Complete toolkit**: Everything from routing to i18n in one package
+
+## Subpath Imports
+
+Each module can be imported individually for tree-shaking:
+
+```typescript
+import { state, effect, derived } from "@jay-js/system/state";
+import { createRouter, navigate } from "@jay-js/system/router";
+import { handleForm, zodResolver } from "@jay-js/system/forms";
+import { getI18n, setLanguage } from "@jay-js/system/i18n";
+import { query, mutation } from "@jay-js/system/query";
+import { themeDefineOptions, initTheme } from "@jay-js/system/theme";
+import { render, createRef } from "@jay-js/system/utils";
 ```
 
-O @jay-js/system fornece a base sólida que você precisa para construir aplicações web modernas, eficientes e escaláveis com o Jay JS framework.
+## TypeScript Support
+
+Full TypeScript support with comprehensive type definitions included.
+
+## Next Steps
+
+- [Getting Started](./getting-started.md) - Set up your first Jay JS application
+- [Core Concepts](./core/jsx-runtime.md) - Learn about JSX runtime and components
+- [State Management](./state/overview.md) - Understand reactive state
+- [Routing](./router/overview.md) - Navigate your application
