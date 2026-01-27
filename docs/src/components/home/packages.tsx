@@ -1,6 +1,5 @@
 import {
 	IconArrowRightDuotone,
-	IconBracketsCurlyDuotone,
 	IconCheckCircleDuotone,
 	IconGearDuotone,
 	IconPaletteDuotone,
@@ -10,21 +9,17 @@ export function Packages() {
 	const packagesList = [
 		{
 			name: "system",
-			description: "Core utilities for state management, routing, drag-and-drop, and lazy loading",
-			features: ["State management", "Client-side routing", "Draggable elements", "Lazy-loaded modules"],
+			description: "Core framework with JSX runtime, state management, routing, forms, i18n and data fetching",
+			features: ["JSX Runtime", "State Management", "Client-side Routing", "Form Handling", "i18n Support", "Query & Mutation"],
 			icon: IconGearDuotone,
+			href: "/docs/system",
 		},
 		{
 			name: "ui",
-			description: "Flexible UI components that can be used with or without Tailwind CSS",
-			features: ["Customizable components", "Headless or styled options", "DaisyUI integration", "Responsive design"],
+			description: "60+ pre-built UI components using Tailwind CSS and daisyUI, installed via CLI",
+			features: ["60+ Components", "CLI Installation", "Full Customization", "Tailwind CSS", "daisyUI Integration"],
 			icon: IconPaletteDuotone,
-		},
-		{
-			name: "jsx",
-			description: "JSX runtime for writing declarative components with familiar syntax",
-			features: ["JSX development", "Vite plugin", "TypeScript declarations", "Fragment support"],
-			icon: IconBracketsCurlyDuotone,
+			href: "/docs/ui/overview",
 		},
 	];
 
@@ -34,12 +29,11 @@ export function Packages() {
 				<p className="text-sm font-bold tracking-wider text-primary uppercase">Packages</p>
 				<h2 className="mt-3 text-3xl font-bold tracking-tight lg:text-4xl">Modular By Design</h2>
 				<p className="max-w-2xl mx-auto mt-4 text-lg opacity-80">
-					Choose exactly what you need. JayJS is split into focused packages that can be used independently or
-					together.
+					Two powerful packages working together to accelerate your development.
 				</p>
 			</div>
-			<div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-				{packagesList.map(({ name, description, features, icon: IconComponent }) => (
+			<div className="grid grid-cols-1 gap-8 md:grid-cols-2 max-w-4xl mx-auto">
+				{packagesList.map(({ name, description, features, icon: IconComponent, href }) => (
 					<div className="flex flex-col h-full border border-base-300 rounded-lg shadow-sm transition-all duration-200 hover:shadow-md hover:border-primary/50 overflow-hidden">
 						<div className="p-6 bg-base-200 flex items-center">
 							<div className="flex items-center justify-center w-12 h-12 rounded-md bg-primary text-primary-content">
@@ -59,7 +53,7 @@ export function Packages() {
 							</ul>
 						</div>
 						<div className="p-4 bg-base-200 mt-auto">
-							<a href={`/docs/packages/${name}`} className="text-primary font-medium hover:underline flex items-center">
+							<a href={href} className="text-primary font-medium hover:underline flex items-center">
 								View documentation
 								<IconArrowRightDuotone className="ml-2 w-4 h-4" />
 							</a>

@@ -5,54 +5,48 @@ export function GettingStarted() {
 		{
 			number: "01",
 			title: "Installation",
-			description: "Get started by installing the core packages using your preferred package manager.",
-			code: "npm install @jay-js/system @jay-js/ui",
+			description: "Get started by installing the core package using your preferred package manager.",
+			code: "npm install @jay-js/system",
 		},
 		{
 			number: "02",
 			title: "Create Your First Component",
-			description: "Build a simple component using JayJS's intuitive API.",
-			code: `import { Box, Typography, Button } from "@jay-js/elements";
-
+			description: "Build a simple component using JSX syntax with @jay-js/system.",
+			code: `// HelloWorld.tsx
 function HelloWorld() {
-  return Box({
-    className: "p-4 border rounded",
-    children: [
-      Typography({
-        children: "Hello, World!"
-      }),
-      Button({
-        className: "btn-primary mt-2",
-        onclick: () => alert("Welcome to JayJS!"),
-        children: "Click me"
-      })
-    ]
-  });
+  return (
+    <div className="p-4 border rounded">
+      <p>Hello, World!</p>
+      <button 
+        className="btn btn-primary mt-2"
+        onclick={() => alert("Welcome to Jay JS!")}
+      >
+        Click me
+      </button>
+    </div>
+  );
 }
 
-document.body.appendChild(HelloWorld());`,
+document.body.appendChild(<HelloWorld />);`,
 		},
 		{
 			number: "03",
 			title: "Add State Management",
-			description: "Implement reactive state with JayJS's lightweight state management system.",
-			code: `import { State } from "@jay-js/system";
+			description: "Implement reactive state with @jay-js/system's lightweight state management.",
+			code: `import { state, effect } from "@jay-js/system";
 
-const appState = State({
-  count: 0
-});
+// Create reactive state
+const counter = state({ count: 0 });
 
-appState.sub("counter", (state) => {
-  // React to state changes
-  counterElement.textContent = state.count;
+// React to state changes
+effect(() => {
+  document.getElementById("count").textContent = 
+    String(counter.value.count);
 });
 
 // Update state
-incrementButton.onclick = () => {
-  appState.set(state => ({
-    ...state,
-    count: state.count + 1
-  }));
+document.getElementById("increment").onclick = () => {
+  counter.set(prev => ({ count: prev.count + 1 }));
 };`,
 		},
 	];

@@ -15,10 +15,7 @@ export function DocsFooter() {
 					<p className="font-bold">Explore</p>
 					<a href="/docs">Documentation</a>
 					<a href="/docs/system">@jay-js/system</a>
-					<a href="/docs/ui">@jay-js/ui</a>
-					<a href="/docs/jsx">@jay-js/jsx</a>
-					<a href="/docs/cli">@jay-js/cli</a>
-					<a href="/docs/static">@jay-js/static</a>
+					<a href="/docs/ui/overview">@jay-js/ui</a>
 				</nav>
 				<nav>
 					<p className="font-bold">Community</p>

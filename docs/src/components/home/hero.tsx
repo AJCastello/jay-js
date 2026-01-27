@@ -33,10 +33,10 @@ export function Hero() {
 					<pre className="language-bash">
 						<code className="language-bash font-mono text-sm">
 							{`# Install using your favorite package manager
-npm install @jay-js/system @jay-js/ui
+npm install @jay-js/system
 
-# or with JSX support
-npm install @jay-js/system @jay-js/ui @jay-js/jsx`}
+# Add UI components via CLI
+npx @jay-js/cli add ui button card modal`}
 						</code>
 					</pre>
 				</div>

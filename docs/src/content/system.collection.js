@@ -7,7 +7,7 @@ export default [
     "categoryId": 0,
     "articleId": 1
   },
-  
+
   // Router
   {
     "title": "Router Overview",

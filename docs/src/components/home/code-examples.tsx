@@ -1,84 +1,74 @@
 export function CodeExamples() {
 	const examples = [
 		{
-			title: "Creating UI Components",
-			language: "typescript",
-			code: `import { Button, Typography, Box } from "@jay-js/elements";
-
+			title: "Creating UI Components with JSX",
+			language: "tsx",
+			code: `// Using @jay-js/system JSX runtime
 function Card({ title, content, onAction }) {
-  return Box({
-    className: "p-6 border rounded-lg shadow-md",
-    children: [
-      Typography({
-        tag: "h3",
-        className: "text-xl font-bold mb-4",
-        children: title
-      }),
-      Typography({
-        className: "mb-4",
-        children: content
-      }),
-      Button({
-        className: "btn-primary",
-        onclick: onAction,
-        children: "Learn More"
-      })
-    ]
-  });
-}`,
-		},
-		{
-			title: "State Management",
-			language: "typescript",
-			code: `import { State } from "@jay-js/system";
-
-// Create a state object
-const counter = State({
-  count: 0,
-  lastUpdated: new Date()
-});
-
-// Subscribe to changes
-counter.sub("display", (state) => {
-  document.getElementById("count").textContent = state.count;
-  document.getElementById("updated").textContent =
-    state.lastUpdated.toLocaleString();
-});
-
-// Update the state
-document.getElementById("increment").addEventListener("click", () => {
-  counter.set((state) => ({
-    ...state,
-    count: state.count + 1,
-    lastUpdated: new Date()
-  }));
-});`,
-		},
-		{
-			title: "JSX Syntax (Optional)",
-			language: "typescript",
-			code: `/** @jsx jsx */
-import { jsx } from '@jay-js/jsx';
-
-function Greeting({ name, onGreet }) {
   return (
-    <div className="greeting">
-      <h1>Hello, {name}!</h1>
-      <p>Welcome to JayJS</p>
-      <button onClick={onGreet}>
-        Say Hello
+    <div className="p-6 border rounded-lg shadow-md">
+      <h3 className="text-xl font-bold mb-4">{title}</h3>
+      <p className="mb-4">{content}</p>
+      <button className="btn btn-primary" onclick={onAction}>
+        Learn More
       </button>
     </div>
   );
 }
 
-// Render the component
+// Render to DOM
 document.body.appendChild(
-  <Greeting
-    name="Developer"
-    onGreet={() => alert('Hello!')}
+  <Card 
+    title="Welcome" 
+    content="Get started with Jay JS" 
+    onAction={() => navigate('/docs')} 
   />
 );`,
+		},
+		{
+			title: "Reactive State Management",
+			language: "typescript",
+			code: `import { state, effect } from "@jay-js/system";
+
+// Create reactive state
+const counter = state({ count: 0 });
+
+// React to changes with effect
+effect(() => {
+  console.log("Count changed:", counter.value.count);
+});
+
+// Update the state
+function increment() {
+  counter.set(prev => ({ count: prev.count + 1 }));
+}
+
+// Or use .value directly
+counter.value = { count: counter.value.count + 1 };`,
+		},
+		{
+			title: "Client-Side Routing",
+			language: "typescript",
+			code: `import { createRouter, navigate } from "@jay-js/system";
+
+// Define routes
+createRouter([
+  {
+    path: "/",
+    element: HomePage,
+  },
+  {
+    path: "/docs",
+    element: DocsLayout,
+    layout: true,
+    children: [
+      { path: "/:slug", element: ArticlePage }
+    ]
+  }
+], { target: "#app" });
+
+// Navigate programmatically
+navigate("/docs/getting-started");`,
 		},
 	];
 
