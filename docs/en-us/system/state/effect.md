@@ -35,7 +35,7 @@ effect(() => {
   if (!isTracking.value) return;
 
   const interval = setInterval(() => console.log("tracking..."), 1000);
-  
+
   return () => clearInterval(interval);
 });
 ```

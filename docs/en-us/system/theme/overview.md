@@ -34,12 +34,12 @@ initTheme();
 ## Import
 
 ```typescript
-import { 
-  themeDefineOptions, 
-  initTheme, 
-  setTheme, 
+import {
+  themeDefineOptions,
+  initTheme,
+  setTheme,
   toggleThemeMode,
-  getCurrentTheme 
+  getCurrentTheme
 } from "@jay-js/system/theme";
 ```
 

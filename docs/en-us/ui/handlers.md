@@ -57,7 +57,7 @@ const App = () => (
     <button onclick={() => myModal.open()}>
       Open Modal
     </button>
-    
+
     <Modal id="confirm-modal">
       <ModalBox>
         <h3>Confirm Action</h3>
@@ -105,7 +105,7 @@ const Layout = () => (
     <button onclick={() => sidebar.toggle()}>
       ☰ Menu
     </button>
-    
+
     <Drawer id="main-drawer">
       <DrawerContent>
         <nav>

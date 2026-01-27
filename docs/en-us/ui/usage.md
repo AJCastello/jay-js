@@ -100,8 +100,8 @@ Since components are in your project, you can modify them:
 Add custom Tailwind classes:
 
 ```tsx
-<Alert 
-  severity="alert-warning" 
+<Alert
+  severity="alert-warning"
   className="shadow-lg border-2"
 >
   Custom styled alert

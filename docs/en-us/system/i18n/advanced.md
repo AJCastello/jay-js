@@ -13,15 +13,15 @@ Advanced i18n patterns.
 ```typescript
 i18nDefineOptions({
   languages: [
-    { 
-      code: "en", 
-      data: { 
+    {
+      code: "en",
+      data: {
         user: {
           profile: {
             title: "Profile"
           }
         }
-      } 
+      }
     }
   ]
 });

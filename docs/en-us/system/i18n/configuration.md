@@ -15,19 +15,19 @@ import { i18nDefineOptions, initLanguage } from "@jay-js/system";
 
 i18nDefineOptions({
   languages: [
-    { 
-      code: "en", 
-      data: { 
+    {
+      code: "en",
+      data: {
         greeting: "Hello",
         farewell: "Goodbye"
-      } 
+      }
     },
-    { 
-      code: "pt", 
-      data: { 
+    {
+      code: "pt",
+      data: {
         greeting: "Olá",
         farewell: "Tchau"
-      } 
+      }
     }
   ],
   defaultLocale: "en"
