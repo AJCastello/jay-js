@@ -18,10 +18,10 @@ function Card({ title, content, onAction }) {
 
 // Render to DOM
 document.body.appendChild(
-  <Card 
-    title="Welcome" 
-    content="Get started with Jay JS" 
-    onAction={() => navigate('/docs')} 
+  <Card
+    title="Welcome"
+    content="Get started with Jay JS"
+    onAction={() => navigate('/docs')}
   />
 );`,
 		},

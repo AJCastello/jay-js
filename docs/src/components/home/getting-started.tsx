@@ -17,7 +17,7 @@ function HelloWorld() {
   return (
     <div className="p-4 border rounded">
       <p>Hello, World!</p>
-      <button 
+      <button
         className="btn btn-primary mt-2"
         onclick={() => alert("Welcome to Jay JS!")}
       >
@@ -40,7 +40,7 @@ const counter = state({ count: 0 });
 
 // React to state changes
 effect(() => {
-  document.getElementById("count").textContent = 
+  document.getElementById("count").textContent =
     String(counter.value.count);
 });
 
