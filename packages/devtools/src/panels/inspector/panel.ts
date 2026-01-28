@@ -73,6 +73,8 @@ export class InspectorPanel implements DevtoolsPanel {
 		this.overlay = null;
 		this.tooltip = null;
 		this.isActive = false;
+		// Resetar cursor se estava em modo inspeção
+		document.body.style.cursor = "";
 	}
 
 	/**
