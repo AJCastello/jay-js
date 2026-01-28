@@ -10,10 +10,7 @@ export default defineConfig({
     jayJsDevtools({
 			inspector: true,
       enabled: true,
-      overlay: true,
-      keyboard: true,
-      shortcut: "shift+alt+d",
-      editor: "code"
+      editor: "code-insiders"
     }),
     jayJsViteStatic({
       contentPath: path.resolve(__dirname, "./src/content")
