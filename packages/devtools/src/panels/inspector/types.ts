@@ -85,4 +85,7 @@ export interface TransformerOptions {
 
 	/** Detectar componentes customizados via PascalCase */
 	detectCustomComponents?: boolean;
+
+	/** Detectar elementos HTML nativos (div, h3, span, etc.) - default: true */
+	detectHtmlElements?: boolean;
 }

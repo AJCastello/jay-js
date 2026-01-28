@@ -71,6 +71,7 @@ const DEFAULT_OPTIONS: Required<TransformerOptions> = {
 	detectFactoryFunctions: true,
 	knownComponents: [...JAYJS_KNOWN_COMPONENTS],
 	detectCustomComponents: true,
+	detectHtmlElements: true,
 };
 
 /**
@@ -124,7 +125,7 @@ function generateJsxDataAttributes(metadata: InspectorComponentMetadata): string
 	// Escape aspas duplas no file path e component name
 	const escapedFile = metadata.file.replace(/"/g, '\\"');
 	const escapedComponent = metadata.component.replace(/"/g, '\\"');
-	
+
 	return ` dataset={{ jayjsComponent: "${escapedComponent}", jayjsFile: "${escapedFile}", jayjsLine: "${metadata.line}", jayjsColumn: "${metadata.column}", jayjsJsx: "true" }}`;
 }
 
@@ -192,14 +193,16 @@ export function transformJsxSource(
 				if (t.isJSXIdentifier(node.name)) {
 					componentName = node.name.name;
 
-					// Só instrumentar se for PascalCase (componente customizado)
-					// Elementos HTML nativos são lowercase
-					if (!/^[A-Z]/.test(componentName)) {
+					// Verificar se é elemento HTML nativo (lowercase)
+					const isHtmlElement = /^[a-z]/.test(componentName);
+
+					// Se for elemento HTML e detectHtmlElements está desabilitado, pular
+					if (isHtmlElement && !resolvedOptions.detectHtmlElements) {
 						return;
 					}
 
-					// Verificar se é um componente Jay JS
-					if (!isJayJsComponent(componentName, resolvedOptions)) {
+					// Se for componente (PascalCase), verificar se é Jay JS
+					if (!isHtmlElement && !isJayJsComponent(componentName, resolvedOptions)) {
 						return;
 					}
 				} else {

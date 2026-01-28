@@ -150,12 +150,27 @@ function App() {
 			expect(result.code).toContain('<Typography dataset={{ jayjsComponent: "Typography"');
 		});
 
-		it("deve ignorar elementos HTML nativos", () => {
+		it("deve detectar elementos HTML nativos por default", () => {
 			const source = `
 function App() {
 	return <div><span>Hello</span></div>;
 }`;
 			const result = transformJsxSource(source, "/src/App.tsx");
+
+			expect(result.code).not.toBeNull();
+			expect(result.componentsCount).toBe(2);
+			expect(result.code).toContain('<div dataset={{ jayjsComponent: "div"');
+			expect(result.code).toContain('<span dataset={{ jayjsComponent: "span"');
+		});
+
+		it("deve ignorar elementos HTML nativos quando detectHtmlElements=false", () => {
+			const source = `
+function App() {
+	return <div><span>Hello</span></div>;
+}`;
+			const result = transformJsxSource(source, "/src/App.tsx", {
+				detectHtmlElements: false,
+			});
 
 			expect(result.code).toBeNull();
 			expect(result.componentsCount).toBe(0);
