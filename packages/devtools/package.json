@@ -20,12 +20,16 @@
     "./runtime": {
       "import": "./dist/runtime/index.js",
       "types": "./dist/runtime/index.d.ts"
+    },
+    "./panels/inspector": {
+      "import": "./dist/panels/inspector/index.js",
+      "types": "./dist/panels/inspector/index.d.ts"
     }
   },
   "scripts": {
     "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
     "prebuild": "rimraf ./dist",
-    "build": "bun build src/index.ts src/plugin/index.ts src/runtime/index.ts --outdir dist --target node --format esm --external vite --external '@babel/*' --external magic-string && npm run build:types",
+    "build": "bun build src/index.ts src/plugin/index.ts src/runtime/index.ts src/panels/inspector/index.ts --outdir dist --target node --format esm --external vite --external '@babel/*' --external magic-string && npm run build:types",
     "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",

@@ -1,2 +1,6 @@
-// Painéis serão exportados aqui conforme implementados
-export {};
+/**
+ * Painéis do Jay JS DevTools
+ */
+
+// Inspector Panel - Click-to-Source
+export * from "./inspector/index.js";
