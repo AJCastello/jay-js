@@ -124,9 +124,9 @@ function App() {
 				name: "Box",
 				isJsx: true,
 			});
-			// JSX usa data-attributes, não wrapping
-			expect(result.code).toContain("data-jayjs-component");
-			expect(result.code).toContain("data-jayjs-file");
+			// JSX usa dataset={{ }}, a sintaxe do Jay JS
+			expect(result.code).toContain("dataset={{ jayjsComponent:");
+			expect(result.code).toContain("jayjsFile:");
 		});
 
 		it("deve detectar múltiplos JSX elements", () => {
@@ -144,10 +144,10 @@ function App() {
 			expect(result.code).not.toBeNull();
 			expect(result.componentsCount).toBe(3);
 			expect(result.detectedComponents).toHaveLength(3);
-			// Verificar que todos os componentes têm data-attributes
-			expect(result.code).toContain('<Box data-jayjs-component="Box"');
-			expect(result.code).toContain('<Button data-jayjs-component="Button"');
-			expect(result.code).toContain('<Typography data-jayjs-component="Typography"');
+			// Verificar que todos os componentes têm dataset
+			expect(result.code).toContain('<Box dataset={{ jayjsComponent: "Box"');
+			expect(result.code).toContain('<Button dataset={{ jayjsComponent: "Button"');
+			expect(result.code).toContain('<Typography dataset={{ jayjsComponent: "Typography"');
 		});
 
 		it("deve ignorar elementos HTML nativos", () => {
@@ -171,8 +171,8 @@ function App() {
 			expect(result.code).not.toBeNull();
 			expect(result.componentsCount).toBe(1);
 			expect(result.detectedComponents[0].name).toBe("Button");
-			// Os data-attributes devem estar após o nome do componente
-			expect(result.code).toContain('<Button data-jayjs-component="Button"');
+			// O dataset deve estar após o nome do componente
+			expect(result.code).toContain('<Button dataset={{ jayjsComponent: "Button"');
 		});
 
 		it("deve detectar componentes self-closing", () => {
@@ -185,7 +185,7 @@ function App() {
 			expect(result.code).not.toBeNull();
 			expect(result.componentsCount).toBe(1);
 			expect(result.detectedComponents[0].name).toBe("Input");
-			expect(result.code).toContain('<Input data-jayjs-component="Input"');
+			expect(result.code).toContain('<Input dataset={{ jayjsComponent: "Input"');
 		});
 	});
 
@@ -315,9 +315,9 @@ export default App;`;
 			expect(result.code).not.toBeNull();
 			expect(result.componentsCount).toBe(2);
 
-			// O código transformado deve conter os data-attributes
-			expect(result.code).toContain('data-jayjs-component="Box"');
-			expect(result.code).toContain('data-jayjs-component="Button"');
+			// O código transformado deve conter dataset
+			expect(result.code).toContain('jayjsComponent: "Box"');
+			expect(result.code).toContain('jayjsComponent: "Button"');
 
 			// O código transformado deve ser parseable
 			expect(() => {

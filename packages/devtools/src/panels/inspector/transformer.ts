@@ -117,10 +117,15 @@ function generateDebugCode(originalCall: string, metadata: InspectorComponentMet
 }
 
 /**
- * Gera os data attributes para injeção em JSX
+ * Gera os data attributes para injeção em JSX usando a sintaxe do Jay JS
+ * No Jay JS, dataset é passado como: dataset={{ prop: "value" }}
  */
 function generateJsxDataAttributes(metadata: InspectorComponentMetadata): string {
-	return ` data-jayjs-component="${metadata.component}" data-jayjs-file="${metadata.file}" data-jayjs-line="${metadata.line}" data-jayjs-column="${metadata.column}" data-jayjs-jsx="true"`;
+	// Escape aspas duplas no file path e component name
+	const escapedFile = metadata.file.replace(/"/g, '\\"');
+	const escapedComponent = metadata.component.replace(/"/g, '\\"');
+	
+	return ` dataset={{ jayjsComponent: "${escapedComponent}", jayjsFile: "${escapedFile}", jayjsLine: "${metadata.line}", jayjsColumn: "${metadata.column}", jayjsJsx: "true" }}`;
 }
 
 /**

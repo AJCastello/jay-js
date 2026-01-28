@@ -32,6 +32,8 @@ function getEditorCommand(editor: string): string {
 const editorCommands: Record<string, string> = {
 vscode: "code",
 code: "code",
+"code-insiders": "code-insiders",
+"vscode-insiders": "code-insiders",
 cursor: "cursor",
 webstorm: "webstorm",
 atom: "atom",
@@ -248,16 +250,16 @@ InspectorPanel.prototype.render = function() {
   var self = this;
   var container = document.createElement('div');
   container.style.cssText = 'padding:12px;font-size:12px;';
-  
+
   var title = document.createElement('h3');
   title.textContent = '🔍 Click-to-Source Inspector';
   title.style.cssText = 'margin:0 0 12px 0;color:#41b883;font-size:14px;';
-  
+
   var status = document.createElement('div');
   status.innerHTML = '<p style="margin:0 0 8px 0;color:' + (this.isActive ? '#41b883' : '#888') + '"><strong>Status:</strong> ' + (this.isActive ? '✅ Ativo' : '⏸️ Inativo') + '</p>' +
     '<p style="margin:0 0 8px 0;color:#ccc"><strong>Atalho:</strong> <kbd style="background:#333;padding:2px 6px;border-radius:3px;font-size:11px">Shift+Alt+I</kbd></p>' +
     '<p style="margin:0 0 8px 0;color:#ccc"><strong>Ação:</strong> ' + this.config.activationKey + '</p>';
-  
+
   var btn = document.createElement('button');
   btn.textContent = this.isActive ? 'Desativar Inspector' : 'Ativar Inspector';
   btn.style.cssText = 'background:' + (this.isActive ? '#e74c3c' : '#41b883') + ';color:white;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:12px;margin-top:8px';
@@ -266,7 +268,7 @@ InspectorPanel.prototype.render = function() {
     var devtools = window.__JAYJS_DEVTOOLS__;
     if (devtools && devtools.renderActivePanel) devtools.renderActivePanel();
   };
-  
+
   container.appendChild(title);
   container.appendChild(status);
   container.appendChild(btn);
@@ -282,55 +284,55 @@ InspectorPanel.prototype.toggle = function() {
 
 InspectorPanel.prototype.createOverlay = function() {
   var styles = this.config.overlayStyles || {};
-  
+
   this.overlay = document.createElement('div');
   this.overlay.id = 'jayjs-inspector-overlay';
   this.overlay.style.cssText = 'position:fixed;pointer-events:none;z-index:999999;display:none;' +
     'background:' + (styles.backgroundColor || 'rgba(65,184,131,0.2)') + ';' +
     'border:' + (styles.borderWidth || '2px') + ' ' + (styles.borderStyle || 'solid') + ' ' + (styles.borderColor || '#41b883') + ';' +
     'border-radius:4px;transition:all 0.1s ease-out;box-sizing:border-box;';
-  
+
   this.tooltip = document.createElement('div');
   this.tooltip.className = 'jayjs-inspector-tooltip';
   this.tooltip.style.cssText = 'position:absolute;top:-32px;left:0;background:#1e1e1e;color:#fff;padding:4px 10px;border-radius:4px;font-size:11px;font-family:monospace;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.4);pointer-events:none;';
-  
+
   this.overlay.appendChild(this.tooltip);
   document.body.appendChild(this.overlay);
 };
 
 InspectorPanel.prototype.bindEvents = function() {
   var self = this;
-  
+
   document.addEventListener('keydown', function(e) {
     if (e.shiftKey && e.altKey && e.key.toLowerCase() === 'i') {
       e.preventDefault();
       self.toggle();
     }
   });
-  
+
   document.addEventListener('mouseover', function(e) {
     if (!self.isActive) return;
     var target = e.target;
     var meta = self.findMetadata(target);
     if (meta) self.showOverlay(target, meta);
   });
-  
+
   document.addEventListener('mouseout', function() {
     if (self.isActive) self.hideOverlay();
   });
-  
+
   document.addEventListener('click', function(e) {
     if (!self.isActive) return;
     var target = e.target;
     var meta = self.findMetadata(target);
     if (!meta) return;
-    
+
     var key = self.config.activationKey || 'shift+click';
     var match = key === 'click' ||
       (key === 'shift+click' && e.shiftKey) ||
       (key === 'ctrl+click' && e.ctrlKey) ||
       (key === 'alt+click' && e.altKey);
-    
+
     if (match) {
       e.preventDefault();
       e.stopPropagation();
@@ -358,18 +360,18 @@ InspectorPanel.prototype.findMetadata = function(el) {
 InspectorPanel.prototype.showOverlay = function(el, meta) {
   if (!this.overlay) return;
   var rect = el.getBoundingClientRect();
-  
+
   this.overlay.style.display = 'block';
   this.overlay.style.left = rect.left + 'px';
   this.overlay.style.top = rect.top + 'px';
   this.overlay.style.width = rect.width + 'px';
   this.overlay.style.height = rect.height + 'px';
-  
+
   var fileName = (meta.file || '').split('/').pop() || meta.file;
   this.tooltip.innerHTML = '<span style="color:#41b883;font-weight:bold">&lt;' + meta.component + '&gt;</span> ' +
     '<span style="color:#888">' + fileName + ':' + meta.line + '</span>' +
     (meta.isJsx ? ' <span style="color:#61dafb;font-size:9px">JSX</span>' : '');
-  
+
   // Reposition tooltip if too close to top
   if (rect.top < 40) {
     this.tooltip.style.top = 'auto';
@@ -385,7 +387,7 @@ InspectorPanel.prototype.hideOverlay = function() {
 };
 
 InspectorPanel.prototype.openInEditor = function(meta) {
-  fetch('/__jayjs-devtools/open-in-editor?file=' + encodeURIComponent(meta.file) + 
+  fetch('/__jayjs-devtools/open-in-editor?file=' + encodeURIComponent(meta.file) +
     '&line=' + meta.line + '&column=' + meta.column)
     .catch(function(err) {
       console.error('[Jay JS Inspector] Failed to open in editor:', err);
@@ -456,20 +458,20 @@ console.log("  - Activation Key:", resolvedOptions.activationKey);
 transform(code: string, id: string) {
   // Skip if inspector is disabled
   if (!resolvedOptions.inspector) return null;
-  
+
   // Check if file should be transformed
   if (!shouldTransformFile(id)) return null;
-  
+
   // Transform JSX/Factory functions
   const result = transformJsxSource(code, id, {
     detectJsx: true,
     detectFactoryFunctions: true,
     detectCustomComponents: true,
   });
-  
+
   // If no transformation was needed, return null
   if (!result.code) return null;
-  
+
   return {
     code: result.code,
     // biome-ignore lint/suspicious/noExplicitAny: Sourcemap type from MagicString
