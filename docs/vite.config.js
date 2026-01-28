@@ -8,6 +8,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     jayJsDevtools({
+			inspector: true,
       enabled: true,
       overlay: true,
       keyboard: true,

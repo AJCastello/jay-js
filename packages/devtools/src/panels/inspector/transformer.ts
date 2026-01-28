@@ -8,7 +8,7 @@
  * este transformer detecta AMBOS:
  * - JSX elements: <Box>Hello</Box>
  * - Factory functions: Box({ children: "Hello" })
- * 
+ *
  * Para JSX: Injeta data-attributes diretamente nos elementos
  * Para Factory Functions: Envolve a chamada com a função de instrumentação
  */
@@ -320,7 +320,7 @@ export function transformJsxSource(
 		// Processar factory function calls (envolver com função de debug)
 		// Ordenar por posição (descendente) para processar do final ao início
 		factoryFunctionCalls.sort((a, b) => b.start - a.start);
-		
+
 		// Precisamos atualizar as posições após as injeções JSX
 		// Como processamos de trás para frente, não há problema de offset
 		for (const call of factoryFunctionCalls) {

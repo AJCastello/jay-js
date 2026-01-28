@@ -54,13 +54,13 @@ describe("Inspector Transformer", () => {
 	describe("getLineAndColumn", () => {
 		it("deve calcular linha e coluna corretamente", () => {
 			const source = "linha1\nlinha2\nlinha3";
-			
+
 			// Posição 0 = início do arquivo
 			expect(getLineAndColumn(source, 0)).toEqual({ line: 1, column: 1 });
-			
+
 			// Posição 7 = início da segunda linha
 			expect(getLineAndColumn(source, 7)).toEqual({ line: 2, column: 1 });
-			
+
 			// Posição 14 = início da terceira linha
 			expect(getLineAndColumn(source, 14)).toEqual({ line: 3, column: 1 });
 		});
@@ -224,10 +224,10 @@ function App() {
 
 			expect(result.code).not.toBeNull();
 			expect(result.componentsCount).toBe(2);
-			
+
 			const jsxComponents = result.detectedComponents.filter(c => c.isJsx);
 			const factoryComponents = result.detectedComponents.filter(c => !c.isJsx);
-			
+
 			expect(jsxComponents).toHaveLength(1);
 			expect(factoryComponents).toHaveLength(1);
 		});
@@ -305,11 +305,11 @@ export default App;`;
 
 			expect(result.code).not.toBeNull();
 			expect(result.componentsCount).toBe(2);
-			
+
 			// O código transformado deve conter os data-attributes
 			expect(result.code).toContain('data-jayjs-component="Box"');
 			expect(result.code).toContain('data-jayjs-component="Button"');
-			
+
 			// O código transformado deve ser parseable
 			expect(() => {
 				// Import dinâmico para não falhar se babel não estiver disponível
