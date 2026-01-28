@@ -28,11 +28,11 @@ export default defineConfig({
       // Ativar módulos
       inspector: true,
       statePanel: true,
-      
+
       // Configuração do inspector
       editor: 'code', // 'vscode' | 'code' | 'cursor' | 'webstorm' | 'atom'
       activationKey: 'shift+click', // 'click' | 'shift+click' | 'ctrl+click' | 'alt+click'
-      
+
       // Estilos customizados do overlay
       overlayStyles: {
         backgroundColor: 'rgba(65, 184, 131, 0.2)',
@@ -41,7 +41,7 @@ export default defineConfig({
         borderStyle: 'solid',
         opacity: 0.8,
       },
-      
+
       // Padrões de arquivos
       include: ['src/**/*.{ts,tsx,js,jsx}'],
       exclude: ['**/*.test.*', '**/*.spec.*'],
@@ -82,15 +82,15 @@ import type { DevtoolsPanel } from '@jay-js/devtools/runtime';
 const myPanel: DevtoolsPanel = {
   id: 'my-panel',
   name: 'Meu Painel',
-  
+
   init() {
     console.log('Painel inicializado');
   },
-  
+
   destroy() {
     console.log('Painel destruído');
   },
-  
+
   render() {
     const container = document.createElement('div');
     container.innerHTML = '<h3>Conteúdo do meu painel</h3>';
