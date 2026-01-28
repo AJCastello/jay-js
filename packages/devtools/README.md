@@ -1,14 +1,21 @@
 # 🛠️ Jay JS DevTools
 
-Development tools for Jay JS - inspector, state monitoring, query debugging and more.
+Ferramentas de desenvolvimento para Jay JS - inspeção de componentes, monitoramento de states, queries e mais.
 
-## Installation
+## ✨ Recursos
+
+- 🎯 **Inspector**: Click-to-source para abrir componentes no editor
+- 📊 **State Panel**: Monitorar states em tempo real _(em desenvolvimento)_
+- 🔄 **Query Panel**: Visualizar cache e requests _(em breve)_
+- 🛤️ **Router Panel**: Monitorar navegação _(em breve)_
+
+## 📦 Instalação
 
 ```bash
 npm install @jay-js/devtools --save-dev
 ```
 
-## Usage
+## 🚀 Uso
 
 ```typescript
 // vite.config.ts
@@ -18,15 +25,102 @@ import { jayJsDevtools } from '@jay-js/devtools';
 export default defineConfig({
   plugins: [
     jayJsDevtools({
+      // Ativar módulos
       inspector: true,
       statePanel: true,
-      editor: 'code',
-      activationKey: 'shift+click',
+      
+      // Configuração do inspector
+      editor: 'code', // 'vscode' | 'code' | 'cursor' | 'webstorm' | 'atom'
+      activationKey: 'shift+click', // 'click' | 'shift+click' | 'ctrl+click' | 'alt+click'
+      
+      // Estilos customizados do overlay
+      overlayStyles: {
+        backgroundColor: 'rgba(65, 184, 131, 0.2)',
+        borderColor: '#41b883',
+        borderWidth: '2px',
+        borderStyle: 'solid',
+        opacity: 0.8,
+      },
+      
+      // Padrões de arquivos
+      include: ['src/**/*.{ts,tsx,js,jsx}'],
+      exclude: ['**/*.test.*', '**/*.spec.*'],
     }),
   ],
 });
 ```
 
-## License
+## ⌨️ Atalhos de Teclado
+
+| Atalho | Ação |
+|--------|------|
+| `Shift+Alt+D` | Toggle DevTools panel |
+| `Shift+Click` | Abrir componente no editor (com inspector ativo) |
+
+## 🔧 Opções de Configuração
+
+| Opção | Tipo | Default | Descrição |
+|-------|------|---------|-----------|
+| `enabled` | `boolean` | `true` em dev | Ativar/desativar devtools |
+| `inspector` | `boolean` | `true` | Ativar click-to-source inspector |
+| `statePanel` | `boolean` | `true` | Ativar painel de states |
+| `queryPanel` | `boolean` | `false` | Ativar painel de queries |
+| `routerPanel` | `boolean` | `false` | Ativar painel de rotas |
+| `editor` | `string` | `'code'` | Editor para abrir arquivos |
+| `activationKey` | `string` | `'shift+click'` | Tecla de ativação do inspector |
+| `overlayStyles` | `object` | _veja acima_ | Estilos do overlay |
+| `include` | `string[]` | `['src/**/*.{ts,tsx,js,jsx}']` | Padrões de inclusão |
+| `exclude` | `string[]` | `['**/*.test.*', ...]` | Padrões de exclusão |
+
+## 🧩 Criando Painéis Customizados
+
+Você pode criar painéis customizados para o devtools:
+
+```typescript
+import type { DevtoolsPanel } from '@jay-js/devtools/runtime';
+
+const myPanel: DevtoolsPanel = {
+  id: 'my-panel',
+  name: 'Meu Painel',
+  
+  init() {
+    console.log('Painel inicializado');
+  },
+  
+  destroy() {
+    console.log('Painel destruído');
+  },
+  
+  render() {
+    const container = document.createElement('div');
+    container.innerHTML = '<h3>Conteúdo do meu painel</h3>';
+    return container;
+  },
+};
+
+// Registrar no runtime
+if (window.__JAYJS_DEVTOOLS__) {
+  window.__JAYJS_DEVTOOLS__.registerPanel(myPanel);
+}
+```
+
+## 📝 API do Runtime
+
+```typescript
+// Acessar o runtime globalmente
+const devtools = window.__JAYJS_DEVTOOLS__;
+
+// Métodos disponíveis
+devtools.toggle();           // Alterna visibilidade
+devtools.open();             // Abre o devtools
+devtools.close();            // Fecha o devtools
+devtools.isVisible();        // Verifica se está aberto
+devtools.getConfig();        // Obtém configuração
+devtools.registerPanel(p);   // Registra um painel
+devtools.unregisterPanel(id); // Remove um painel
+devtools.getPanel(id);       // Obtém um painel por ID
+```
+
+## 📄 Licença
 
 MIT
