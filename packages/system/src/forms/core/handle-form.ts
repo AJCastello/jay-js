@@ -34,9 +34,9 @@ import type {
  * const rememberInput = document.querySelector('#remember');
  * Object.assign(rememberInput, form.register('remember', { type: 'checkbox' }));
  *
- * // Show validation errors
+ * // Show validation errors (granular property access)
  * const errorElement = document.querySelector('#email-error');
- * errorElement.appendChild(form.formState.errors('email'));
+ * errorElement.appendChild(form.formState.errors.email);
  *
  * // Handle form submission
  * form.onSubmit((data, event) => {
@@ -86,18 +86,45 @@ export function handleForm<T>({ defaultValues, resolver, debounceMs = 300 }: TUs
 	if (typeof document !== "undefined") {
 		observer.observe(document.body, { childList: true, subtree: true });
 	}
-	const formState: TFormState<T> = {
-		errors: (path: keyof T) => {
-			const errorText = document.createTextNode("");
-			formErrors.sub(path as string, (error) => {
-				const errorFound = error.errors.find((err) => err.path === path);
-				errorText.textContent = "";
-				if (errorFound?.message) {
-					errorText.textContent = errorFound.message;
+
+	// Cache for error Text nodes - lazy created per field
+	const errorTextNodes = new Map<string, Text>();
+
+	/**
+	 * Proxy for granular error access via property syntax.
+	 * Creates and caches reactive Text nodes for each field on first access.
+	 *
+	 * @example
+	 * formState.errors.email // Returns reactive Text node for 'email' field
+	 * formState.errors.password // Returns reactive Text node for 'password' field
+	 */
+	const errorsProxy = new Proxy({} as Record<keyof T, Text>, {
+		get(_target, prop: string | symbol) {
+			if (typeof prop !== "string") return undefined;
+
+			// Return cached Text node if exists
+			let errorText = errorTextNodes.get(prop);
+			if (errorText) {
+				return errorText;
+			}
+
+			// Create new Text node and subscribe to error changes
+			errorText = document.createTextNode("");
+
+			formErrors.sub(`error_${prop}`, (error) => {
+				const errorFound = error.errors.find((err) => err.path === prop);
+				if (errorText) {
+					errorText.textContent = errorFound?.message ?? "";
 				}
 			});
+
+			errorTextNodes.set(prop, errorText);
 			return errorText;
 		},
+	});
+
+	const formState: TFormState<T> = {
+		errors: errorsProxy,
 		setValue: <K extends keyof T>(path: K, value: T[K]) => {
 			formValues.set((prev) => {
 				return {
@@ -460,6 +487,9 @@ export function handleForm<T>({ defaultValues, resolver, debounceMs = 300 }: TUs
 
 		// Clear element cache
 		elementCache.clear();
+
+		// Clear error text nodes cache
+		errorTextNodes.clear();
 
 		// Clear all debounce timers
 		for (const timer of debounceTimers.values()) {

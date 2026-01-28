@@ -44,8 +44,6 @@ describe("useForm", () => {
 		// Clear mocks between tests
 		vi.resetAllMocks();
 
-		// Global settings for the test
-		const mockTextNode = { textContent: "" };
 		querySelectMock = vi.fn().mockImplementation(() => {
 			return new MockElement();
 		});
@@ -63,7 +61,8 @@ describe("useForm", () => {
 			...global.document,
 			querySelector: querySelectMock,
 			querySelectorAll: vi.fn().mockImplementation(() => []),
-			createTextNode: vi.fn().mockImplementation(() => mockTextNode),
+			// Create a new Text node instance for each call
+			createTextNode: vi.fn().mockImplementation((text: string) => ({ textContent: text })),
 			contains: vi.fn().mockReturnValue(false),
 		} as any;
 	});
@@ -422,5 +421,49 @@ describe("useForm", () => {
 		// and would extract the FileList from the input element
 		form.formState.setValue("avatar", mockFileInput.files);
 		expect(form.formState.getValue("avatar")).toEqual(mockFileInput.files);
+	});
+
+	it("should provide granular error access via property syntax", () => {
+		const defaultValues = { email: "", password: "" };
+		const form = handleForm({ defaultValues });
+
+		// Access error Text nodes via property syntax (new granular API)
+		const emailError = form.formState.errors.email;
+		const passwordError = form.formState.errors.password;
+
+		// Should return Text nodes
+		expect(emailError).toBeDefined();
+		expect(passwordError).toBeDefined();
+
+		// Set errors and check if Text nodes are updated
+		form.formState.setErrors({
+			errors: [
+				{ path: "email", message: "Email is required" },
+				{ path: "password", message: "Password too short" },
+			],
+		});
+
+		// Text nodes should have the error messages
+		expect(emailError.textContent).toBe("Email is required");
+		expect(passwordError.textContent).toBe("Password too short");
+
+		// Clear errors
+		form.formState.setErrors({ errors: [] });
+
+		// Text nodes should be cleared
+		expect(emailError.textContent).toBe("");
+		expect(passwordError.textContent).toBe("");
+	});
+
+	it("should cache error Text nodes for same field", () => {
+		const defaultValues = { email: "" };
+		const form = handleForm({ defaultValues });
+
+		// Access same field twice
+		const emailError1 = form.formState.errors.email;
+		const emailError2 = form.formState.errors.email;
+
+		// Should return the same cached Text node
+		expect(emailError1).toBe(emailError2);
 	});
 });

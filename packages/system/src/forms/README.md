@@ -230,7 +230,7 @@ form.formState.setValue("name", "John");   // Set single value
 form.formState.setValues({ name: "John" }); // Set multiple values
 
 // Error handling
-form.formState.errors("email");            // Returns reactive Text node
+form.formState.errors.email;             // Returns reactive Text node
 form.formState.getErrors();                // Get all errors
 form.formState.setError("email", "Invalid"); // Set single error
 form.formState.setErrors({ errors: [...] }); // Set multiple errors
@@ -250,7 +250,7 @@ The form system automatically manages error states and provides tools to handle 
 ```typescript
 // Access field-specific errors for DOM integration
 // Returns a reactive Text node that updates automatically
-const emailErrorElement = form.formState.errors("email");
+const emailErrorElement = form.formState.errors.email;
 document.getElementById("email-error").appendChild(emailErrorElement);
 
 // Set custom errors
@@ -468,8 +468,8 @@ function initLoginForm() {
   Object.assign(elements.rememberMe, form.register("rememberMe"));
 
   // Show errors
-  document.getElementById("email-error").appendChild(form.formState.errors("email"));
-  document.getElementById("password-error").appendChild(form.formState.errors("password"));
+  document.getElementById("email-error").appendChild(form.formState.errors.email);
+  document.getElementById("password-error").appendChild(form.formState.errors.password);
 
   // Form submission
   document.getElementById("login-form").onsubmit = form.onSubmit((data, _) => {
@@ -538,13 +538,13 @@ const LoginForm = () => {
       <div>
         <label for="email">Email</label>
         <input {...form.register("email")} type="email" id="email" />
-        <span class="error">{form.formState.errors("email")}</span>
+        <span class="error">{form.formState.errors.email}</span>
       </div>
 
       <div>
         <label for="password">Password</label>
         <input {...form.register("password")} type="password" id="password" />
-        <span class="error">{form.formState.errors("password")}</span>
+        <span class="error">{form.formState.errors.password}</span>
       </div>
 
       <button type="submit">Login</button>

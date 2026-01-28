@@ -28,8 +28,21 @@ export type TUseForm<T> = {
 	destroy: () => void;
 };
 
+/**
+ * Reactive error messages accessible via property access.
+ * Each property returns a Text node that automatically updates when errors change.
+ *
+ * @example
+ * // Access error for a specific field
+ * formState.errors.email // Returns reactive Text node
+ * formState.errors.password // Returns reactive Text node
+ */
+export type TFormErrors<T> = {
+	readonly [K in keyof T]: Text;
+};
+
 export type TFormState<T> = {
-	errors: (path: keyof T) => HTMLElement | Text;
+	errors: TFormErrors<T>;
 	setValue: <K extends keyof T>(path: K, value: T[K]) => void;
 	setValues: (values: Partial<T>) => void;
 	getValue: <K extends keyof T>(path: K) => T[K];
