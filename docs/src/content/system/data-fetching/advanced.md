@@ -1,7 +1,10 @@
 ---
-title: "Advanced Data Fetching"
-category: "System - Data Fetching"
-order: 3
+articleId: 3
+title: Advanced Data Fetching
+slug: data-fetching-advanced
+category: Data Fetching
+categoryId: 3
+description: Padrões avançados para queries e mutations.
 ---
 
 # Advanced Data Fetching

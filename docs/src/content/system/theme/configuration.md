@@ -1,7 +1,10 @@
 ---
-title: "Theme Configuration"
-category: "System - Theme"
-order: 2
+articleId: 2
+title: Theme Configuration
+slug: theme-configuration
+category: Theme
+categoryId: 8
+description: Configure temas e comportamento.
 ---
 
 # Theme Configuration

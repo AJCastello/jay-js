@@ -1,7 +1,10 @@
 ---
-title: "Components List"
-category: "UI"
-order: 4
+articleId: 4
+title: Components List
+slug: ui-components-list
+category: UI
+categoryId: 10
+description: Lista completa de todos os 60+ componentes disponíveis em @jay-js/ui.
 ---
 
 # Components List

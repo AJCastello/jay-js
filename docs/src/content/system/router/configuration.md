@@ -1,7 +1,10 @@
 ---
-title: "Router Configuration"
-category: "System - Router"
-order: 2
+articleId: 2
+title: Router Configuration
+slug: router-configuration
+category: Router
+categoryId: 5
+description: Configure rotas e opções do router.
 ---
 
 # Router Configuration

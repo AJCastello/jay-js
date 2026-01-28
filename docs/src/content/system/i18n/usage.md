@@ -1,7 +1,10 @@
 ---
-title: "i18n Usage"
-category: "System - i18n"
-order: 3
+articleId: 3
+title: i18n Usage
+slug: i18n-usage
+category: i18n
+categoryId: 7
+description: Use traduções na sua aplicação.
 ---
 
 # i18n Usage

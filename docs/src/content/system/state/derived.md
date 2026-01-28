@@ -1,7 +1,10 @@
 ---
-title: "Derived State"
-category: "System - State"
-order: 3
+articleId: 3
+title: Derived State
+slug: state-derived
+category: State
+categoryId: 6
+description: Crie valores computados que atualizam automaticamente quando as dependências mudam.
 ---
 
 # Derived State

@@ -1,7 +1,10 @@
 ---
-title: "Router Overview"
-category: "System - Router"
-order: 1
+articleId: 1
+title: Router Overview
+slug: router-overview
+category: Router
+categoryId: 5
+description: Roteamento client-side com parâmetros de path, query strings e rotas aninhadas.
 ---
 
 # Router

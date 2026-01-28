@@ -1,7 +1,10 @@
 ---
-title: "Internationalization Overview"
-category: "System - i18n"
-order: 1
+articleId: 1
+title: Internationalization Overview
+slug: i18n-overview
+category: i18n
+categoryId: 7
+description: Internacionalização com troca dinâmica de locale.
 ---
 
 # Internationalization (i18n)

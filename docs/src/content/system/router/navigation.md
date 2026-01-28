@@ -1,7 +1,10 @@
 ---
-title: "Navigation"
-category: "System - Router"
-order: 3
+articleId: 3
+title: Navigation
+slug: router-navigation
+category: Router
+categoryId: 5
+description: Navegue programaticamente e acesse parâmetros de rota.
 ---
 
 # Navigation

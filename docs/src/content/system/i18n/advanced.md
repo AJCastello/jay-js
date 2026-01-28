@@ -1,7 +1,10 @@
 ---
-title: "Advanced i18n"
-category: "System - i18n"
-order: 4
+articleId: 4
+title: Advanced i18n
+slug: i18n-advanced
+category: i18n
+categoryId: 7
+description: Padrões avançados de i18n.
 ---
 
 # Advanced i18n

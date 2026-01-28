@@ -1,7 +1,10 @@
 ---
-title: "Mutation - Data Mutations"
-category: "System - Data Fetching"
-order: 2
+articleId: 2
+title: Mutation
+slug: data-fetching-mutation
+category: Data Fetching
+categoryId: 3
+description: Mutações reativas para operações de escrita (POST/PUT/DELETE) com atualizações otimistas.
 ---
 
 # Mutation

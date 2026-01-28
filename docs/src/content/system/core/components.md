@@ -1,7 +1,10 @@
 ---
-title: "Components"
-category: "System - Core"
-order: 2
+articleId: 2
+title: Components
+slug: core-components
+category: Core
+categoryId: 2
+description: Aprenda a criar componentes reutilizáveis com @jay-js/system.
 ---
 
 # Components

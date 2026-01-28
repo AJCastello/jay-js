@@ -1,7 +1,10 @@
 ---
-title: "Query - Data Fetching"
-category: "System - Data Fetching"
-order: 1
+articleId: 1
+title: Query
+slug: data-fetching-query
+category: Data Fetching
+categoryId: 3
+description: Busca de dados reativa com cache, revalidação automática e suporte a retry.
 ---
 
 # Query

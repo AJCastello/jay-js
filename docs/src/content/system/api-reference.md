@@ -1,7 +1,10 @@
 ---
-title: "API Reference"
-category: "System"
-order: 100
+articleId: 3
+title: API Reference
+slug: system-api-reference
+category: System
+categoryId: 1
+description: Referência completa da API do @jay-js/system.
 ---
 
 # API Reference

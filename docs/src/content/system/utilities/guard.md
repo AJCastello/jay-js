@@ -1,7 +1,10 @@
 ---
-title: "Guard - Permissions"
-category: "System - Utilities"
-order: 3
+articleId: 3
+title: Guard - Permissions
+slug: utilities-guard
+category: Utilities
+categoryId: 9
+description: Sistema de controle de acesso baseado em permissões.
 ---
 
 # Guard - Permissions

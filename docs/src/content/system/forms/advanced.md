@@ -1,7 +1,10 @@
 ---
-title: "Advanced Forms"
-category: "System - Forms"
-order: 4
+articleId: 4
+title: Advanced Forms
+slug: forms-advanced
+category: Forms
+categoryId: 4
+description: Padrões e técnicas avançadas de formulários.
 ---
 
 # Advanced Forms

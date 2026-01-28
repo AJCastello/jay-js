@@ -1,7 +1,10 @@
 ---
-title: "Advanced Routing"
-category: "System - Router"
-order: 5
+articleId: 5
+title: Advanced Routing
+slug: router-advanced
+category: Router
+categoryId: 5
+description: Padrões e técnicas avançadas de roteamento.
 ---
 
 # Advanced Routing

@@ -1,7 +1,10 @@
 ---
-title: "Getting Started with @jay-js/system"
-category: "System"
-order: 2
+articleId: 2
+title: Getting Started
+slug: system-getting-started
+category: System
+categoryId: 1
+description: Guia para configurar e criar sua primeira aplicação com @jay-js/system.
 ---
 
 # Getting Started

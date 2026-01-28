@@ -1,7 +1,10 @@
 ---
-title: "Basic Form Usage"
-category: "System - Forms"
-order: 2
+articleId: 2
+title: Basic Form Usage
+slug: forms-basic
+category: Forms
+categoryId: 4
+description: Crie e gerencie formulários com validação.
 ---
 
 # Basic Form Usage

@@ -1,7 +1,10 @@
 ---
+articleId: 1
 title: "@jay-js/system Overview"
-category: "System"
-order: 1
+slug: system-overview
+category: System
+categoryId: 1
+description: Core framework para Jay JS com JSX runtime, gerenciamento de estado, roteamento, formulários, i18n e mais.
 ---
 
 # @jay-js/system

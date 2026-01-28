@@ -1,7 +1,10 @@
 ---
-title: "Installation"
-category: "UI"
-order: 2
+articleId: 2
+title: Installation
+slug: ui-installation
+category: UI
+categoryId: 10
+description: Aprenda a instalar e configurar componentes @jay-js/ui no seu projeto.
 ---
 
 # Installation

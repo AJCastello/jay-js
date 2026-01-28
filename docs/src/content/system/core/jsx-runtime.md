@@ -1,7 +1,10 @@
 ---
-title: "JSX Runtime"
-category: "System - Core"
-order: 1
+articleId: 1
+title: JSX Runtime
+slug: core-jsx-runtime
+category: Core
+categoryId: 2
+description: Suporte nativo a JSX/TSX com a factory Base e suporte a Fragment.
 ---
 
 # JSX Runtime

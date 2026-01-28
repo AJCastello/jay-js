@@ -1,7 +1,10 @@
 ---
-title: "Handlers"
-category: "UI"
-order: 5
+articleId: 5
+title: Handlers
+slug: ui-handlers
+category: UI
+categoryId: 10
+description: Funções utilitárias para controle imperativo de componentes UI.
 ---
 
 # Handlers

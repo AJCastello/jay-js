@@ -1,7 +1,10 @@
 ---
+articleId: 1
 title: "@jay-js/ui Overview"
-category: "UI"
-order: 1
+slug: ui-overview
+category: UI
+categoryId: 10
+description: Coleção abrangente de componentes UI reutilizáveis para o framework Jay-JS.
 ---
 
 # @jay-js/ui

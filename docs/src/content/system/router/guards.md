@@ -1,7 +1,10 @@
 ---
-title: "Route Guards"
-category: "System - Router"
-order: 4
+articleId: 4
+title: Route Guards
+slug: router-guards
+category: Router
+categoryId: 5
+description: Proteja rotas com verificações de autenticação e autorização.
 ---
 
 # Route Guards

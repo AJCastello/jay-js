@@ -1,7 +1,10 @@
 ---
-title: "Lifecycle Hooks"
-category: "System - Core"
-order: 3
+articleId: 3
+title: Lifecycle Hooks
+slug: core-lifecycle
+category: Core
+categoryId: 2
+description: Gerencie o ciclo de vida dos componentes com onmount e onunmount.
 ---
 
 # Lifecycle Hooks
@@ -59,7 +62,7 @@ const Timer = () => {
     <div
       onmount={(el) => {
         interval = setInterval(() => console.log("tick"), 1000);
-        
+
         // Return cleanup function
         return () => clearInterval(interval);
       }}

@@ -1,7 +1,10 @@
 ---
-title: "State Management Overview"
-category: "System - State"
-order: 1
+articleId: 1
+title: State Management Overview
+slug: state-overview
+category: State
+categoryId: 6
+description: Gerenciamento de estado reativo com rastreamento automático de dependências e subscriptions.
 ---
 
 # State Management

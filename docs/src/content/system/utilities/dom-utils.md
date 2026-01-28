@@ -1,7 +1,10 @@
 ---
-title: "DOM Utilities"
-category: "System - Utilities"
-order: 4
+articleId: 4
+title: DOM Utilities
+slug: utilities-dom-utils
+category: Utilities
+categoryId: 9
+description: Utilitários DOM para renderização e referências de elementos.
 ---
 
 # DOM Utilities

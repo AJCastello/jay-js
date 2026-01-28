@@ -1,7 +1,10 @@
 ---
-title: "Lazy Loading"
-category: "System - Utilities"
-order: 2
+articleId: 2
+title: Lazy Loading
+slug: utilities-lazy
+category: Utilities
+categoryId: 9
+description: Carregamento dinâmico de módulos com cache automático e garbage collection.
 ---
 
 # Lazy Loading

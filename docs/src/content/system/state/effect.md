@@ -1,7 +1,10 @@
 ---
-title: "Effects"
-category: "System - State"
-order: 4
+articleId: 4
+title: Effects
+slug: state-effect
+category: State
+categoryId: 6
+description: Execute efeitos colaterais que re-executam automaticamente quando as dependências mudam.
 ---
 
 # Effects

@@ -1,7 +1,10 @@
 ---
-title: "Usage"
-category: "UI"
-order: 3
+articleId: 3
+title: Usage
+slug: ui-usage
+category: UI
+categoryId: 10
+description: Aprenda a usar componentes @jay-js/ui após a instalação.
 ---
 
 # Usage

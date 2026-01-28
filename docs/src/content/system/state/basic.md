@@ -1,7 +1,10 @@
 ---
-title: "Basic State"
-category: "System - State"
-order: 2
+articleId: 2
+title: Basic State
+slug: state-basic
+category: State
+categoryId: 6
+description: Crie e gerencie estado reativo com state().
 ---
 
 # Basic State

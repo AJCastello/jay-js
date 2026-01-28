@@ -1,7 +1,10 @@
 ---
-title: "i18n Configuration"
-category: "System - i18n"
-order: 2
+articleId: 2
+title: i18n Configuration
+slug: i18n-configuration
+category: i18n
+categoryId: 7
+description: Configure idiomas e locale padrão.
 ---
 
 # i18n Configuration

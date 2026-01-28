@@ -1,7 +1,10 @@
 ---
-title: "Theme Management Overview"
-category: "System - Theme"
-order: 1
+articleId: 1
+title: Theme Management Overview
+slug: theme-overview
+category: Theme
+categoryId: 8
+description: Gerenciamento de temas com suporte a modo dark/light e múltiplas definições de tema.
 ---
 
 # Theme Management

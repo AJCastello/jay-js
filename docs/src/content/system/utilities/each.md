@@ -1,7 +1,10 @@
 ---
-title: "Each - List Rendering"
-category: "System - Utilities"
-order: 1
+articleId: 1
+title: Each - List Rendering
+slug: utilities-each
+category: Utilities
+categoryId: 9
+description: Renderização de listas reativa com atualizações eficientes baseadas em chave.
 ---
 
 # Each - List Rendering
