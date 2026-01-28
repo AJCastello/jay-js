@@ -24,6 +24,7 @@
 		"@tailwindcss/cli": "^4.1.16",
 		"@biomejs/biome": "^2.2.3",
 		"@jay-js/cli": "file:../packages/cli/dist",
+		"@jay-js/devtools": "file:../packages/devtools/dist",
 		"@tailwindcss/typography": "^0.5.13",
 		"@tailwindcss/vite": "^4.0.16",
 		"daisyui": "^5.0.0",
