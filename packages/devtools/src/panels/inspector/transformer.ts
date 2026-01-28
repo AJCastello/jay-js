@@ -380,7 +380,9 @@ export function transformJsxSource(
  */
 export function shouldTransformFile(filename: string): boolean {
 	// Processar apenas arquivos TypeScript/JavaScript com JSX
-	const validExtensions = [".tsx", ".jsx", ".ts", ".js"];
+	// IMPORTANTE: .js e .ts são ignorados pois geralmente não contêm JSX
+	// Apenas .tsx e .jsx são processados
+	const validExtensions = [".tsx", ".jsx"];
 	const hasValidExtension = validExtensions.some((ext) => filename.endsWith(ext));
 
 	if (!hasValidExtension) {
@@ -394,6 +396,11 @@ export function shouldTransformFile(filename: string): boolean {
 
 	// Ignorar node_modules
 	if (filename.includes("node_modules")) {
+		return false;
+	}
+
+	// Ignorar arquivos compilados (dist, build, out)
+	if (/[/\\](dist|build|out)[/\\]/.test(filename)) {
 		return false;
 	}
 

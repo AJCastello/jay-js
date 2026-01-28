@@ -75,8 +75,11 @@ describe("Inspector Transformer", () => {
 		it("deve aceitar arquivos TSX/JSX", () => {
 			expect(shouldTransformFile("/src/App.tsx")).toBe(true);
 			expect(shouldTransformFile("/src/Component.jsx")).toBe(true);
-			expect(shouldTransformFile("/src/utils.ts")).toBe(true);
-			expect(shouldTransformFile("/src/helpers.js")).toBe(true);
+		});
+
+		it("deve rejeitar arquivos TS/JS puros (sem JSX)", () => {
+			expect(shouldTransformFile("/src/utils.ts")).toBe(false);
+			expect(shouldTransformFile("/src/helpers.js")).toBe(false);
 		});
 
 		it("deve rejeitar arquivos de teste", () => {
@@ -85,12 +88,18 @@ describe("Inspector Transformer", () => {
 		});
 
 		it("deve rejeitar node_modules", () => {
-			expect(shouldTransformFile("/node_modules/package/index.js")).toBe(false);
+			expect(shouldTransformFile("/node_modules/package/index.jsx")).toBe(false);
 		});
 
 		it("deve rejeitar arquivos do devtools", () => {
-			expect(shouldTransformFile("/@jay-js/devtools/runtime.js")).toBe(false);
-			expect(shouldTransformFile("/packages/devtools/src/index.ts")).toBe(false);
+			expect(shouldTransformFile("/@jay-js/devtools/runtime.jsx")).toBe(false);
+			expect(shouldTransformFile("/packages/devtools/src/index.tsx")).toBe(false);
+		});
+
+		it("deve rejeitar arquivos compilados (dist/build/out)", () => {
+			expect(shouldTransformFile("/packages/system/dist/core/base.js")).toBe(false);
+			expect(shouldTransformFile("/build/App.js")).toBe(false);
+			expect(shouldTransformFile("/out/Component.js")).toBe(false);
 		});
 
 		it("deve rejeitar outros tipos de arquivo", () => {
