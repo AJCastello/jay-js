@@ -24,3 +24,6 @@ export {
 	getDebugImportStatement,
 	JAYJS_KNOWN_COMPONENTS,
 } from "./transformer.js";
+
+// Panel
+export { InspectorPanel } from "./panel.js";
