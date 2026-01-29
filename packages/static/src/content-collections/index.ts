@@ -36,8 +36,33 @@
 // Re-export Zod for convenience
 export { z } from "zod";
 
-// Schema utilities
-export { reference, commonContentFields } from "./types/schema.js";
+// Schema - defineCollection and validation
+export {
+	defineCollection,
+	validateEntryData,
+	preprocessFrontmatter,
+	CollectionValidationError,
+} from "./schema/define-collection.js";
+
+export type {
+	ValidationOptions,
+	FormattedIssue,
+} from "./schema/define-collection.js";
+
+// Schema validators and helpers
+export {
+	reference,
+	fields,
+	createBlogSchema,
+	createDocsSchema,
+	createAuthorSchema,
+	withComputed,
+	partial,
+	pick,
+	omit,
+} from "./schema/validators.js";
+
+export type { Reference } from "./schema/validators.js";
 
 // Public types
 export type {
@@ -72,28 +97,9 @@ export type { ContentLoader, LoaderConfig, LoadResult, WatchEvent } from "./load
 export { BaseLoader } from "./loaders/base-loader.js";
 
 // Note: The following functions will be implemented in subsequent tasks:
-// - defineCollection() - Task 2
 // - getCollection() - Task 4
 // - getEntry() - Task 4
 // - render() - Task 4
-
-/**
- * Placeholder for defineCollection - will be implemented in Task 2
- *
- * Defines a content collection with a Zod schema for validation.
- *
- * @param config - Collection configuration
- * @returns Collection configuration object
- */
-export function defineCollection<TSchema extends import("zod").ZodType>(config: {
-	type?: "content" | "data";
-	schema: TSchema;
-}): import("./types/collection.js").CollectionConfig<TSchema> {
-	return {
-		type: config.type ?? "content",
-		schema: config.schema,
-	};
-}
 
 /**
  * Placeholder for getCollection - will be implemented in Task 4

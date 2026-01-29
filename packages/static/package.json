@@ -23,11 +23,15 @@
   "scripts": {
     "prebuild": "rimraf ./dist",
     "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
-    "build": "bun build src/index.ts --outdir dist --target node --format esm --external gray-matter --external marked && bun build src/vite-plugin/index.ts --outdir dist/vite-plugin --target node --format esm && npm run build:types",
+    "build": "bun build src/index.ts --outdir dist --target node --format esm --external gray-matter --external marked --external zod && bun build src/vite-plugin/index.ts --outdir dist/vite-plugin --target node --format esm && npm run build:types",
     "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check --write ./src"
+    "lint": "biome check --write ./src",
+    "test": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:watch": "vitest",
+    "test:cover": "vitest run --coverage"
   },
   "publishConfig": {
     "access": "public"
@@ -62,10 +66,14 @@
   "devDependencies": {
     "@biomejs/biome": "^2.2.3",
     "@types/jsdom": "^21.1.6",
-    "typescript": "^5.4.5"
+    "@vitest/ui": "^4.0.0",
+    "jsdom": "^27.0.0",
+    "typescript": "^5.4.5",
+    "vitest": "^4.0.0"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
-    "marked": "^12.0.2"
+    "marked": "^12.0.2",
+    "zod": "^3.22.0"
   }
 }
