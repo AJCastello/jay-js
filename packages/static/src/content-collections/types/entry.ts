@@ -90,13 +90,17 @@ export interface ContentCollectionEntry<TData = Record<string, unknown>>
  * ```ts
  * const author: DataCollectionEntry<AuthorSchema> = {
  *   id: 'john-doe',
+ *   slug: 'john-doe',
  *   collection: 'authors',
  *   data: { name: 'John Doe', email: 'john@example.com' },
  * };
  * ```
  */
 export interface DataCollectionEntry<TData = Record<string, unknown>>
-	extends BaseCollectionEntry<TData> {}
+	extends BaseCollectionEntry<TData> {
+	/** URL-friendly slug derived from filename */
+	slug: string;
+}
 
 /**
  * Union type for any collection entry
