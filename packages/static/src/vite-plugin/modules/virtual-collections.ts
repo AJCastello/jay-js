@@ -87,7 +87,21 @@ export default entries;
 	}
 
 	const { entries, config } = collection;
-	const entriesJson = JSON.stringify(entries, null, 2);
+
+	// Pre-render markdown content to HTML for serialization
+	// The 'render' function is not serializable, so we render the content eagerly
+	const { marked } = require("marked");
+	const serializedEntries = entries.map((entry) => {
+		const { render, ...rest } = entry as any;
+		// Render markdown body to HTML content
+		const content = rest.body ? marked(rest.body) : "";
+		return {
+			...rest,
+			content, // Add pre-rendered HTML content
+		};
+	});
+
+	const entriesJson = JSON.stringify(serializedEntries, null, 2);
 
 	return `
 // Virtual module: virtual:collections/${name}

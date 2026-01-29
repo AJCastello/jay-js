@@ -1,7 +1,8 @@
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "vite";
-import { contentConfigPlugin } from "@jay-js/static/vite-plugin";
-import { jayJsDevtools } from "@jay-js/devtools/plugin";
+// Workaround: import direto do arquivo para evitar problemas com ESM exports + bun symlinks
+import { contentConfigPlugin } from "../packages/static/dist/vite-plugin/index.js";
+import { jayJsDevtools } from "../packages/devtools/dist/plugin/index.js";
 import path from "path";
 
 export default defineConfig({
