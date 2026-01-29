@@ -161,7 +161,7 @@ declare module 'virtual:collections/${name}' {
     data: unknown;
     body: string;
   }
-  
+
   export const entries: Entry[];
   export function getCollection(filter?: (entry: Entry) => boolean): Entry[];
   export function getEntry(slug: string): Entry | undefined;

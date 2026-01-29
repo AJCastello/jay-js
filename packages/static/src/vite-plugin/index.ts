@@ -7,6 +7,12 @@ export {
 	type ContentCollectionsPluginOptions,
 } from "./modules/content-collections-plugin.js";
 
+// Content Config Plugin (auto-loads content.config.ts)
+export {
+	contentConfigPlugin,
+	type ContentConfigPluginOptions,
+} from "./modules/content-config-plugin.js";
+
 // Virtual Collections plugin (virtual:collections/*)
 export {
 	virtualCollectionsPlugin,
@@ -26,6 +32,27 @@ export {
 	CollectionsStore,
 	type StoredCollection,
 } from "./services/collections-store.js";
+
+// Content Config Loader (for loading content.config.ts)
+export {
+	loadContentConfig,
+	findContentConfig,
+	isContentConfigFile,
+	getDefaultConfigPath,
+	ContentConfigError,
+	type ContentConfigResult,
+	type LoadContentConfigOptions,
+} from "./services/load-content-config.js";
+
+// Config Validation
+export {
+	validateCollectionsConfig,
+	formatValidationErrors,
+	assertValidConfig,
+	type ValidationResult,
+	type ConfigValidationError,
+	type ValidateConfigOptions,
+} from "./services/validate-config.js";
 
 // Plugin types
 export * from "./types/index.js";
