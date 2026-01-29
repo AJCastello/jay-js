@@ -18,6 +18,10 @@ find . -name ".nx" -type d -prune -exec rm -rf '{}' +
 echo "🔒 Removendo arquivos bun.lock..."
 find . -name "bun.lock" -type f -delete
 
+# Localizar e remover arquivos .collection.js na pasta docs/src/content
+echo "📄 Removendo arquivos .collection.js..."
+find ./docs/src/content -name "*.collection.js" -type f -delete
+
 echo "✅ Limpeza concluída!"
 
 # Instalar dependências na raiz
