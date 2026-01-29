@@ -22,7 +22,7 @@
  */
 
 import { existsSync } from "node:fs";
-import { resolve, relative } from "node:path";
+import { resolve, relative, basename } from "node:path";
 import type { Plugin, ViteDevServer, ResolvedConfig } from "vite";
 import {
 	loadContentConfig,
@@ -39,6 +39,11 @@ import {
 	generateTypesSummary,
 	getTsconfigRecommendation,
 } from "../services/generate-types.js";
+import {
+	hmrService,
+	HMR_EVENTS,
+	type HMRChangeType,
+} from "../services/hmr-service.js";
 import type { ProcessedCollectionConfig } from "../../collections/types.js";
 
 /**
@@ -184,6 +189,104 @@ async function processCollections(
 }
 
 /**
+ * Handle content file change (add, change, unlink)
+ */
+async function handleContentFileChange(
+	state: PluginState,
+	name: string,
+	config: ProcessedCollectionConfig,
+	file: string,
+	changeType: HMRChangeType,
+): Promise<void> {
+	const { root } = state;
+
+	try {
+		// Rescan the collection
+		const result = await loadCollectionEntries(name, config, root);
+		collectionsStore.setEntries(name, result.entries);
+
+		// Use HMR service for update
+		hmrService.handleContentChange(
+			name,
+			file,
+			changeType,
+			result.entries.length,
+		);
+	} catch (error) {
+		log(
+			state,
+			`Failed to update collection '${name}': ${error instanceof Error ? error.message : String(error)}`,
+			"warn",
+		);
+	}
+}
+
+/**
+ * Handle config file change
+ */
+async function handleConfigChange(state: PluginState): Promise<void> {
+	const { root, server } = state;
+	if (!server) return;
+
+	log(state, "Config file changed, reloading...");
+
+	try {
+		// Clear store
+		collectionsStore.clear();
+
+		// Reload config with cache busting
+		state.config = await loadContentConfig({
+			root,
+			configPath: state.options.configPath || undefined,
+			bustCache: true,
+		});
+
+		if (state.config) {
+			// Validate
+			const validation = validateCollectionsConfig(
+				state.config.collections,
+				{ root, checkDirectories: state.options.checkDirectories },
+			);
+
+			if (!validation.valid) {
+				log(state, formatValidationErrors(validation), "error");
+				return;
+			}
+
+			// Reprocess
+			await processCollections(state);
+
+			// Regenerate types
+			if (state.options.generateTypes && state.config) {
+				try {
+					const result = await writeGeneratedTypes(
+						state.config.collections,
+						{
+							root,
+							outputDir: state.options.typesOutput,
+						},
+					);
+					hmrService.notifyTypesRegenerated(result.typesPath);
+				} catch (error) {
+					const message =
+						error instanceof Error ? error.message : String(error);
+					log(state, `Failed to regenerate types: ${message}`, "error");
+				}
+			}
+
+			// Use HMR service for config reload
+			hmrService.handleConfigChange();
+		}
+	} catch (error) {
+		log(
+			state,
+			`Failed to reload config: ${error instanceof Error ? error.message : String(error)}`,
+			"error",
+		);
+	}
+}
+
+/**
  * Watch directories for collection content files
  */
 function setupWatchers(state: PluginState): void {
@@ -192,146 +295,55 @@ function setupWatchers(state: PluginState): void {
 	const { server, config, root } = state;
 	const configPath = config.configPath;
 
+	// Initialize HMR service
+	hmrService.initialize(server, root);
+
 	// Watch content.config.ts for changes
 	if (configPath) {
 		collectionsStore.setConfigPath(configPath);
-
-		server.watcher.add(configPath);
+		hmrService.watchConfigFile(configPath);
 
 		server.watcher.on("change", async (file) => {
 			if (file === configPath) {
-				log(state, "Config file changed, reloading...");
-
-				try {
-					// Clear store
-					collectionsStore.clear();
-
-					// Reload config with cache busting
-					state.config = await loadContentConfig({
-						root,
-						configPath: state.options.configPath || undefined,
-						bustCache: true,
-					});
-
-					if (state.config) {
-						// Validate
-						const validation = validateCollectionsConfig(
-							state.config.collections,
-							{ root, checkDirectories: state.options.checkDirectories },
-						);
-
-						if (!validation.valid) {
-							log(state, formatValidationErrors(validation), "error");
-							return;
-						}
-
-						// Reprocess
-						await processCollections(state);
-
-						// Regenerate types
-						if (state.options.generateTypes && state.config) {
-							try {
-								const result = await writeGeneratedTypes(
-									state.config.collections,
-									{
-										root,
-										outputDir: state.options.typesOutput,
-									},
-								);
-								log(state, `Types regenerated: ${result.typesPath}`);
-							} catch (error) {
-								const message =
-									error instanceof Error ? error.message : String(error);
-								log(state, `Failed to regenerate types: ${message}`, "error");
-							}
-						}
-
-						// Trigger full reload
-						server.ws.send({ type: "full-reload" });
-
-						log(state, "Config reloaded successfully");
-					}
-				} catch (error) {
-					log(
-						state,
-						`Failed to reload config: ${error instanceof Error ? error.message : String(error)}`,
-						"error",
-					);
-				}
+				await handleConfigChange(state);
 			}
 		});
 	}
 
 	// Watch collection directories for content changes
-	for (const [name, config] of Object.entries(state.config.collections)) {
-		const absoluteDir = resolve(root, config.directory);
+	const watchedCollections: string[] = [];
+
+	for (const [name, collectionConfig] of Object.entries(config.collections)) {
+		const absoluteDir = resolve(root, collectionConfig.directory);
 
 		if (existsSync(absoluteDir)) {
-			server.watcher.add(absoluteDir);
+			hmrService.watchDirectory(absoluteDir, name);
+			watchedCollections.push(name);
 
+			// Handle file changes
 			server.watcher.on("change", async (file) => {
-				if (file.startsWith(absoluteDir)) {
-					const relativePath = relative(absoluteDir, file);
-					log(state, `Content changed: ${name}/${relativePath}`);
-
-					try {
-						// Rescan just this collection
-						const result = await loadCollectionEntries(name, config, root);
-						collectionsStore.setEntries(name, result.entries);
-
-						// Trigger HMR
-						server.ws.send({
-							type: "custom",
-							event: "jay-js:collection-update",
-							data: { collection: name },
-						});
-					} catch (error) {
-						log(
-							state,
-							`Failed to update collection '${name}': ${error instanceof Error ? error.message : String(error)}`,
-							"warn",
-						);
-					}
+				if (file.startsWith(absoluteDir) && hmrService.isContentFile(file)) {
+					await handleContentFileChange(state, name, collectionConfig, file, "change");
 				}
 			});
 
-			// Also watch for new files
+			// Handle new files
 			server.watcher.on("add", async (file) => {
-				if (file.startsWith(absoluteDir)) {
-					const relativePath = relative(absoluteDir, file);
-					log(state, `New file: ${name}/${relativePath}`);
-
-					const result = await loadCollectionEntries(name, config, root);
-					collectionsStore.setEntries(name, result.entries);
-
-					server.ws.send({
-						type: "custom",
-						event: "jay-js:collection-update",
-						data: { collection: name },
-					});
+				if (file.startsWith(absoluteDir) && hmrService.isContentFile(file)) {
+					await handleContentFileChange(state, name, collectionConfig, file, "add");
 				}
 			});
 
-			// Watch for file deletions
+			// Handle file deletions
 			server.watcher.on("unlink", async (file) => {
-				if (file.startsWith(absoluteDir)) {
-					const relativePath = relative(absoluteDir, file);
-					log(state, `File deleted: ${name}/${relativePath}`);
-
-					const result = await loadCollectionEntries(name, config, root);
-					collectionsStore.setEntries(name, result.entries);
-
-					server.ws.send({
-						type: "custom",
-						event: "jay-js:collection-update",
-						data: { collection: name },
-					});
+				if (file.startsWith(absoluteDir) && hmrService.isContentFile(file)) {
+					await handleContentFileChange(state, name, collectionConfig, file, "unlink");
 				}
 			});
 		}
 	}
 
-	log(state, "Watching for content changes...");
+	log(state, `Watching ${watchedCollections.length} collection(s) for changes`);
 }
 
 /**

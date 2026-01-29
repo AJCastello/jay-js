@@ -71,6 +71,17 @@ export {
 	canSerializeSchema,
 } from "./services/zod-to-ts.js";
 
+// HMR Service for Content Collections
+export {
+	hmrService,
+	createHMRService,
+	HMRService,
+	HMR_EVENTS,
+	type HMRChangeType,
+	type HMRUpdatePayload,
+	type HMRStats,
+} from "./services/hmr-service.js";
+
 // Plugin types
 export * from "./types/index.js";
 

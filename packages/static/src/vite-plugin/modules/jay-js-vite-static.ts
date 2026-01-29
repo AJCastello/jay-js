@@ -16,6 +16,7 @@ import {
 	generateCollectionModuleCode,
 } from "./virtual-collections.js";
 import { collectionsStore } from "../services/collections-store.js";
+import { hmrService } from "../services/hmr-service.js";
 
 export function jayJsViteStatic(options: IJayJsViteOptions) {
 	if (options) {
@@ -50,6 +51,12 @@ export function jayJsViteStatic(options: IJayJsViteOptions) {
 
 		configureServer(server: any) {
 			hmrManager.setServer(server);
+
+			// Initialize HMR service if not already initialized
+			if (!hmrService.isAvailable()) {
+				hmrService.initialize(server, options?.contentPath || process.cwd());
+			}
+
 			hmrLogger.success("HMR enabled for Markdown files and collections");
 		},
 		transform(src: string, id: string) {
@@ -96,12 +103,17 @@ export function jayJsViteStatic(options: IJayJsViteOptions) {
 						buildCollection(useCollectionData);
 						hmrLogger.collectionRebuilt(collectionName);
 
-						// Invalidate virtual:collections module for HMR
-						const virtualId = `${VIRTUAL_COLLECTIONS_PREFIX}${collectionName}`;
-						const resolvedId = getResolvedCollectionId(virtualId);
-						const mod = server.moduleGraph.getModuleById(resolvedId);
-						if (mod) {
-							server.moduleGraph.invalidateModule(mod);
+						// Use HMR service to invalidate virtual module
+						if (hmrService.isAvailable()) {
+							hmrService.invalidateVirtualModule(collectionName);
+						} else {
+							// Fallback to direct invalidation
+							const virtualId = `${VIRTUAL_COLLECTIONS_PREFIX}${collectionName}`;
+							const resolvedId = getResolvedCollectionId(virtualId);
+							const mod = server.moduleGraph.getModuleById(resolvedId);
+							if (mod) {
+								server.moduleGraph.invalidateModule(mod);
+							}
 						}
 
 						return hmrManager.handleMarkdownChange(file);
@@ -110,7 +122,17 @@ export function jayJsViteStatic(options: IJayJsViteOptions) {
 					}
 				}
 
-				// Check if file is in a registered collection directory
+				// Check if file is in a registered collection directory (Content Collections API)
+				const foundCollection = hmrService.isAvailable()
+					? hmrService.findCollectionForFile(file)
+					: null;
+
+				if (foundCollection) {
+					hmrService.invalidateVirtualModule(foundCollection);
+					return [];
+				}
+
+				// Fallback: check collectionsStore directly
 				for (const name of collectionsStore.getNames()) {
 					const config = collectionsStore.getConfig(name);
 					if (config && file.includes(config.directory)) {
@@ -135,6 +157,7 @@ export function jayJsViteStatic(options: IJayJsViteOptions) {
 		},
 		buildStart() {
 			hmrManager.clearCache();
+			hmrService.cleanup();
 		},
 	};
 }
