@@ -24,6 +24,25 @@
 // Core functions
 export { defineCollection, defineCollections } from "./define-collection";
 
+// Query functions
+export {
+	getCollection,
+	getCollectionCount,
+	getCollectionValues,
+	type GetCollectionOptions,
+	type GetCollectionGroupedOptions,
+	type GroupedCollection,
+} from "./get-collection";
+
+export {
+	getEntry,
+	getEntries,
+	hasEntry,
+	getAllSlugs,
+	resolveReferences,
+	type EntryReference,
+} from "./get-entry";
+
 // Types
 export type {
 	CollectionConfig,
