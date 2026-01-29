@@ -1,3 +1,33 @@
+/**
+ * @AJCastello/jay-js-static
+ *
+ * Content Collections API for static site generation with Vite.
+ *
+ * @example
+ * // content.config.ts
+ * import { defineCollection, z } from '@AJCastello/jay-js-static';
+ *
+ * const blog = defineCollection({
+ *   directory: './src/content/blog',
+ *   schema: z.object({
+ *     title: z.string(),
+ *     date: z.coerce.date(),
+ *   })
+ * });
+ *
+ * export default { collections: { blog } };
+ *
+ * @example
+ * // Using collections
+ * import { getCollection, getEntry } from 'virtual:collections/blog';
+ *
+ * const posts = getCollection();
+ * const post = getEntry('my-post');
+ */
+
+// Re-export Zod for schema definitions
+export { z } from "zod";
+
 // Vite Plugin exports (for backward compatibility)
 export * from "./vite-plugin/index.js";
 

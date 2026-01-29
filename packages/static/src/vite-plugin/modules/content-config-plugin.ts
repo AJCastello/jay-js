@@ -44,6 +44,14 @@ import {
 	HMR_EVENTS,
 	type HMRChangeType,
 } from "../services/hmr-service.js";
+import {
+	isVirtualCollectionsModule,
+	isResolvedCollectionsModule,
+	getResolvedCollectionId,
+	extractCollectionNameFromId,
+	generateCollectionModuleCode,
+	VIRTUAL_COLLECTIONS_PREFIX,
+} from "./virtual-collections.js";
 import type { ProcessedCollectionConfig } from "../../collections/types.js";
 
 /**
@@ -365,6 +373,54 @@ export function contentConfigPlugin(
 	return {
 		name: "jay-js-content-config",
 		enforce: "pre",
+
+		/**
+		 * Resolve virtual module IDs (from virtualCollectionsPlugin)
+		 */
+		resolveId(id: string) {
+			if (isVirtualCollectionsModule(id)) {
+				return getResolvedCollectionId(id);
+			}
+			return null;
+		},
+
+		/**
+		 * Load virtual module content (from virtualCollectionsPlugin)
+		 */
+		load(id: string) {
+			if (isResolvedCollectionsModule(id)) {
+				const name = extractCollectionNameFromId(id);
+				if (name) {
+					return generateCollectionModuleCode(name);
+				}
+			}
+			return null;
+		},
+
+		/**
+		 * Configure HMR for virtual modules
+		 */
+		handleHotUpdate(ctx) {
+			const { file, server } = ctx;
+
+			// Check if a content file changed
+			for (const name of collectionsStore.getNames()) {
+				const config = collectionsStore.getConfig(name);
+				if (config && file.includes(config.directory)) {
+					// Invalidate the virtual module for this collection
+					const virtualId = `${VIRTUAL_COLLECTIONS_PREFIX}${name}`;
+					const resolvedId = getResolvedCollectionId(virtualId);
+
+					const mod = server.moduleGraph.getModuleById(resolvedId);
+					if (mod) {
+						server.moduleGraph.invalidateModule(mod);
+						return [mod];
+					}
+				}
+			}
+
+			return undefined;
+		},
 
 		/**
 		 * Store resolved config

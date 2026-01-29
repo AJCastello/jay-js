@@ -6,6 +6,8 @@ import { reduceMetadata } from "../utils/reduce-metadata.js";
 import { getParsedFileContent } from "./get-parsed-file-content.js";
 import { writeCollection } from "./write-collection.js";
 
+let hasShownDeprecationWarning = false;
+
 /**
  * Recursively get all files from a directory
  */
@@ -27,6 +29,35 @@ function getFilesRecursively(dirPath: string, basePath: string): string[] {
 	return files;
 }
 
+/**
+ * Build a collection from markdown files in a directory.
+ *
+ * @deprecated Use the Content Collections API with `defineCollection` and `getCollection` instead.
+ * This function generates static `.collection.js` files which is no longer recommended.
+ * The new API uses virtual modules for better performance and type safety.
+ *
+ * @example
+ * // Old way (deprecated):
+ * buildCollection({ dir: 'blog', metadata: ['title', 'date'] });
+ *
+ * // New way (recommended):
+ * // 1. Create content.config.ts:
+ * import { defineCollection } from '@AJCastello/jay-js-static';
+ * import { z } from 'zod';
+ *
+ * const blog = defineCollection({
+ *   directory: './src/content/blog',
+ *   schema: z.object({ title: z.string(), date: z.coerce.date() })
+ * });
+ *
+ * export default { collections: { blog } };
+ *
+ * // 2. Use in your code:
+ * import { getCollection } from 'virtual:collections/blog';
+ * const posts = getCollection();
+ *
+ * @see https://github.com/AJCastello/jay-js/blob/main/packages/static/docs/MIGRATION-GUIDE.md
+ */
 export function buildCollection({
 	contentPath: _contentPath,
 	suffix = "collection",
@@ -34,6 +65,15 @@ export function buildCollection({
 	metadata,
 	dir,
 }: IBuildCollection) {
+	// Show deprecation warning only once per session
+	if (!hasShownDeprecationWarning) {
+		console.warn(
+			"\x1b[33m[jay-js/static]\x1b[0m \x1b[1mbuildCollection\x1b[0m is \x1b[33mdeprecated\x1b[0m. " +
+				"Use the Content Collections API instead.\n" +
+				"  → See: https://github.com/AJCastello/jay-js/blob/main/packages/static/docs/MIGRATION-GUIDE.md\n"
+		);
+		hasShownDeprecationWarning = true;
+	}
 	const collectionPath = join(jayJsViteOptions.contentPath, dir);
 	const collectionFile = join(jayJsViteOptions.contentPath, `${dir}.${suffix}.${format}`);
 	const files = getFilesRecursively(collectionPath, collectionPath);
