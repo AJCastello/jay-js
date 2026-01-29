@@ -1,9 +1,22 @@
 import { navigate } from "@jay-js/system";
 import type { ICollectionArticle } from "../../types";
 
+// Subcoleções do system que usam a rota /docs/system/:collection/article/:slug
+const systemSubcollections = ["core", "state", "router", "forms", "i18n", "theme", "dataFetching", "utilities"];
+
 export function MenuItem({item, dir}: {item: ICollectionArticle; dir: string}) {
-	// System articles are at /docs/system/article/:slug, UI is at /docs/ui/:slug
-	const basePath = dir === "system" ? `/docs/${dir}/article` : `/docs/${dir}`;
+	let basePath: string;
+
+	if (dir === "ui") {
+		// UI: /docs/ui/:slug
+		basePath = `/docs/ui`;
+	} else if (systemSubcollections.includes(dir)) {
+		// Subcoleções do system: /docs/system/:collection/article/:slug
+		basePath = `/docs/system/${dir}/article`;
+	} else {
+		// System root ou outros: /docs/system/article/:slug (fallback)
+		basePath = `/docs/system/article`;
+	}
 
 	return (
 		<div>

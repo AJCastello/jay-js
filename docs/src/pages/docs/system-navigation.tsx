@@ -6,74 +6,80 @@ interface ModuleCard {
 	title: string;
 	description: string;
 	icon: string;
-	path: string;
+	collection: string; // Nome da coleção (usado na rota)
 	color: string;
 }
 
 const modules: ModuleCard[] = [
 	{
-		title: "Getting Started",
-		description: "Introduction to @jay-js/system, installation, and quick start guide.",
-		icon: "🚀",
-		path: "/docs/system/article/overview",
+		title: "Core",
+		description: "Fundamentos do Jay-JS: JSX runtime, lifecycle e componentes base.",
+		icon: "🏗️",
+		collection: "core",
 		color: "from-blue-500 to-cyan-500"
 	},
 	{
 		title: "State Management",
 		description: "Reactive state with automatic dependency tracking, derived values, and effects.",
 		icon: "🔄",
-		path: "/docs/system/article/state-overview",
+		collection: "state",
 		color: "from-purple-500 to-pink-500"
 	},
 	{
 		title: "Router",
 		description: "Client-side routing with path parameters, nested routes, and guards.",
 		icon: "🧭",
-		path: "/docs/system/article/router-overview",
+		collection: "router",
 		color: "from-green-500 to-emerald-500"
 	},
 	{
 		title: "Forms",
 		description: "Form handling with Zod/Yup validation, field registration, and error tracking.",
 		icon: "📝",
-		path: "/docs/system/article/useform-overview",
+		collection: "forms",
 		color: "from-orange-500 to-amber-500"
 	},
 	{
 		title: "i18n",
 		description: "Internationalization with dynamic locale switching and nested translations.",
 		icon: "🌍",
-		path: "/docs/system/article/i18n-overview",
+		collection: "i18n",
 		color: "from-teal-500 to-cyan-500"
 	},
 	{
-		title: "Guards",
-		description: "Route guards and authentication utilities for protecting routes.",
-		icon: "🛡️",
-		path: "/docs/system/article/guard-overview",
+		title: "Theme",
+		description: "Theme management with dark mode support and dynamic theme switching.",
+		icon: "🎨",
+		collection: "theme",
 		color: "from-red-500 to-rose-500"
 	},
 	{
-		title: "Lazy Loading",
-		description: "Dynamic module loading and code splitting for improved performance.",
-		icon: "⚡",
-		path: "/docs/system/article/lazy-overview",
+		title: "Data Fetching",
+		description: "Query and mutation utilities for data fetching with caching and invalidation.",
+		icon: "📡",
+		collection: "dataFetching",
 		color: "from-indigo-500 to-violet-500"
 	},
 	{
 		title: "Utilities",
 		description: "DOM utilities, render helpers, and core utility functions.",
 		icon: "🛠️",
-		path: "/docs/system/article/utils-overview",
+		collection: "utilities",
 		color: "from-gray-500 to-slate-500"
 	}
 ];
 
 function ModuleCardComponent({ module }: { module: ModuleCard }) {
+	// Navega para a primeira página da coleção ou para um overview
+	const handleClick = () => {
+		// Navega para o primeiro artigo da coleção (geralmente overview)
+		navigate(`/docs/system/${module.collection}/article/overview`);
+	};
+
 	return (
 		<div
 			className="group relative overflow-hidden rounded-xl bg-base-200 border border-base-300 p-6 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:border-primary/50"
-			onclick={() => navigate(module.path)}
+			onclick={handleClick}
 		>
 			{/* Gradient overlay on hover */}
 			<div className={`absolute inset-0 bg-linear-to-br ${module.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />

@@ -6,8 +6,22 @@ interface BreadcrumbItem {
 }
 
 interface BreadcrumbsProps {
-	section: "system" | "ui";
+	section: string;
 }
+
+// Mapa de nomes amigáveis para as coleções
+const collectionLabels: Record<string, string> = {
+	system: "System",
+	core: "Core",
+	state: "State Management",
+	router: "Router",
+	forms: "Forms",
+	i18n: "i18n",
+	theme: "Theme",
+	dataFetching: "Data Fetching",
+	utilities: "Utilities",
+	ui: "UI Components",
+};
 
 export function Breadcrumbs({ section }: BreadcrumbsProps) {
 	const params = getParams();
@@ -18,19 +32,29 @@ export function Breadcrumbs({ section }: BreadcrumbsProps) {
 		{ label: "Docs", href: "/docs" },
 	];
 
-	if (section === "system") {
-		items.push({ label: "System", href: "/docs/system" });
-		if (slug) {
-			// Convert slug to title (e.g., "state-overview" -> "State Overview")
+	if (section === "ui") {
+		items.push({ label: "UI Components", href: "/docs/ui/overview" });
+		if (slug && slug !== "overview") {
 			const title = slug
 				.split("-")
 				.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 				.join(" ");
 			items.push({ label: title });
 		}
-	} else if (section === "ui") {
-		items.push({ label: "UI Components", href: "/docs/ui/overview" });
-		if (slug && slug !== "overview") {
+	} else {
+		// System ou subcoleções
+		items.push({ label: "System", href: "/docs/system" });
+
+		// Se é uma subcoleção, adiciona ela também
+		if (section !== "system" && collectionLabels[section]) {
+			items.push({
+				label: collectionLabels[section],
+				href: `/docs/system/${section}/article/overview`
+			});
+		}
+
+		if (slug) {
+			// Convert slug to title (e.g., "state-overview" -> "State Overview")
 			const title = slug
 				.split("-")
 				.map((word) => word.charAt(0).toUpperCase() + word.slice(1))

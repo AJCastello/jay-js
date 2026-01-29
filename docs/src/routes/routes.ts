@@ -1,8 +1,8 @@
 import { navigate, createRouter, type TRoute } from "@jay-js/system";
-import { DocsSystem } from "../layouts/docs-system.layout";
+import { DocsCollection } from "../layouts/docs-collection.layout";
 import { DocsUi } from "../layouts/docs-ui.layout";
 import { SiteLayout } from "../layouts/site.layout";
-import { ArticleSystem } from "../pages/docs/article-system";
+import { ArticleCollection } from "../pages/docs/article-collection";
 import { ArticleUi } from "../pages/docs/article-ui";
 import { DocsIntro } from "../pages/docs/docs-intro";
 import { SystemNavigation } from "../pages/docs/system-navigation";
@@ -30,14 +30,16 @@ export function Routes() {
 				path: "/docs/system",
 				element: SystemNavigation,
 			},
+			// Rota dinâmica para qualquer subcoleção do system
+			// Ex: /docs/system/state/article/state-overview
 			{
-				path: "/docs/system/article",
-				element: DocsSystem,
+				path: "/docs/system/:collection/article",
+				element: DocsCollection,
 				layout: true,
 				children: [
 					{
 						path: "/:slug",
-						element: ArticleSystem,
+						element: ArticleCollection,
 					},
 				],
 			},
