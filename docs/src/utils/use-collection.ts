@@ -30,10 +30,11 @@ export function useCollection<T>({ dir }: { dir: string; metadata?: Array<string
 			const entries = module.getCollection();
 
 			// Transforma CollectionEntry[] no formato antigo TCollection
+			// O campo content é adicionado em runtime pelo virtual module
 			const data = entries.map((entry) => ({
 				title: entry.data.title,
 				slug: entry.slug,
-				content: entry.content || "",
+				content: (entry as typeof entry & { content: string }).content || "",
 				category: entry.data.category,
 				categoryId: entry.data.categoryId ?? 0,
 				articleId: entry.data.articleId ?? 0,

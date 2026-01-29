@@ -1,6 +1,17 @@
-import type { ICollectionGrouped, TCollection } from "../types";
+import type { ICollectionGrouped } from "../types";
 
-export function groupByCategory(data: TCollection): Array<ICollectionGrouped> {
+/**
+ * Item mínimo necessário para agrupamento por categoria
+ */
+interface GroupableItem {
+	title: string;
+	slug: string;
+	category: string;
+	categoryId: number;
+	articleId: number;
+}
+
+export function groupByCategory(data: GroupableItem[]): Array<ICollectionGrouped> {
 	const groupedData: Record<string, ICollectionGrouped> = {};
 	data.forEach((item) => {
 		if (!groupedData[item.categoryId]) {

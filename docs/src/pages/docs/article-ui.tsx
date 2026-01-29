@@ -28,7 +28,8 @@ export function ArticleUi(slug?: string) {
 
 	const articleSection = document.createElement("article");
 	articleSection.className = "prose w-full";
-	articleSection.innerHTML = entry.content || "";
+	// O campo content é adicionado em runtime pelo virtual module
+	articleSection.innerHTML = (entry as typeof entry & { content: string }).content || "";
 
 	setTitle(entry.data.title);
 	const contentFormatted = contentFormatter(articleSection);

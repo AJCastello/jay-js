@@ -1,7 +1,17 @@
-import type { TArticleFooter, TCollection } from "../types";
+import type { TArticleFooter } from "../types";
+
+/**
+ * Item mínimo necessário para buscar artigos adjacentes
+ */
+interface ArticleItem {
+	title: string;
+	slug: string;
+	categoryId: number;
+	articleId: number;
+}
 
 export function getAdjacentArticles(
-	articles: TCollection,
+	articles: ArticleItem[],
 	currentArticleId: number,
 	currentCategoryId?: number,
 ): Array<TArticleFooter> {

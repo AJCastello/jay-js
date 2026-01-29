@@ -13,7 +13,7 @@
       "DOM",
       "ESNext"
     ],
-		"rootDir": "./src",
+		"rootDir": ".",
     "outDir": "dist",
     "allowJs": true
   },

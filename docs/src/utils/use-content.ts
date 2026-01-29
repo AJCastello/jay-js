@@ -34,10 +34,11 @@ export function useContent<T>({ dir }: { dir: string; fileExt?: "md" | "mdx" | "
 			}
 
 			// Transforma CollectionEntry no formato antigo TArticle
+			// O campo content é adicionado em runtime pelo virtual module
 			const data = {
 				title: entry.data.title,
 				slug: entry.slug,
-				content: entry.content || "",
+				content: (entry as typeof entry & { content: string }).content || "",
 				category: entry.data.category,
 				categoryId: entry.data.categoryId ?? 0,
 				articleId: entry.data.articleId ?? 0,
