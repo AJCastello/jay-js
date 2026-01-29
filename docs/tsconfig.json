@@ -18,6 +18,8 @@
     "allowJs": true
   },
   "include": [
-    "src"
+    "src",
+    "content.config.ts",
+    ".jay-js/*.d.ts"
   ]
 }

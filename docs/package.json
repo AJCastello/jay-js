@@ -18,7 +18,8 @@
 		"@jay-js/system": "file:../packages/system/dist",
 		"clsx": "^2.1.1",
 		"highlight.js": "^11.9.0",
-		"tailwind-merge": "^3.4.0"
+		"tailwind-merge": "^3.4.0",
+		"zod": "^3.25.0"
 	},
 	"devDependencies": {
 		"@tailwindcss/cli": "^4.1.16",

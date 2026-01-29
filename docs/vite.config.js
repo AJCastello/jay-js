@@ -1,6 +1,6 @@
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "vite";
-import { jayJsViteStatic } from "@jay-js/static/vite-plugin";
+import { contentConfigPlugin } from "@jay-js/static/vite-plugin";
 import { jayJsDevtools } from "@jay-js/devtools/plugin";
 import path from "path";
 
@@ -12,8 +12,12 @@ export default defineConfig({
       enabled: true,
       editor: "code-insiders"
     }),
-    jayJsViteStatic({
-      contentPath: path.resolve(__dirname, "./src/content")
+    // Novo plugin que carrega automaticamente content.config.ts
+    // e disponibiliza as coleções via virtual modules
+    contentConfigPlugin({
+      contentPath: path.resolve(__dirname, "./src/content"),
+      configPath: path.resolve(__dirname, "./content.config.ts"),
+      generateTypes: true,
     })
   ],
   server: {
