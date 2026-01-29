@@ -83,7 +83,7 @@ sequenceDiagram
 
     Vite->>Plugin: load('\0virtual:content/blog')
     Plugin->>Cache: Check cache
-    
+
     alt Cache Hit
         Cache-->>Plugin: Return cached entries
     else Cache Miss
@@ -120,7 +120,7 @@ flowchart LR
 
     RAW --> PARSE
     ZOD --> PARSE
-    
+
     PARSE -->|success: true| SUCCESS
     PARSE -->|success: false| ERROR
 
@@ -142,12 +142,12 @@ sequenceDiagram
 
     FS->>Watcher: File changed (post.md)
     Watcher->>Plugin: handleHotUpdate()
-    
+
     Plugin->>Plugin: Detect collection
     Plugin->>Cache: Invalidate entry
     Plugin->>Plugin: Re-parse file
     Plugin->>Plugin: Re-validate schema
-    
+
     alt Validation Success
         Plugin->>Cache: Update cache
         Plugin->>Client: HMR update

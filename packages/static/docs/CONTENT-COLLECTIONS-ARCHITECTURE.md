@@ -44,10 +44,10 @@ packages/static/src/
 
 #### `jay-js-vite-static.ts` - Hooks do Vite Utilizados
 1. **`configureServer`**: Configura HMR manager
-2. **`transform`**: 
+2. **`transform`**:
    - Transforma `.md/.mdx` em módulos ES exportando JSON
    - Detecta `useCollection()` em arquivos TS/JS e dispara build
-3. **`handleHotUpdate`**: 
+3. **`handleHotUpdate`**:
    - Reconstrói coleções quando arquivos MD são alterados
    - Propaga mudanças para módulos dependentes
 4. **`buildStart`**: Limpa cache do HMR
@@ -262,12 +262,12 @@ export interface CollectionConfig<TSchema extends z.ZodType = z.ZodType> {
    * - 'data': Arquivos JSON/YAML
    */
   type: 'content' | 'data';
-  
+
   /**
    * Schema Zod para validação do frontmatter/data
    */
   schema: TSchema;
-  
+
   /**
    * Loader customizado (opcional)
    */
@@ -280,19 +280,19 @@ export interface CollectionConfig<TSchema extends z.ZodType = z.ZodType> {
 export interface ContentCollectionEntry<TData = Record<string, unknown>> {
   /** ID único baseado no caminho do arquivo */
   id: string;
-  
+
   /** Slug URL-friendly derivado do filename */
   slug: string;
-  
+
   /** Conteúdo raw do arquivo (sem frontmatter) */
   body: string;
-  
+
   /** Nome da coleção */
   collection: string;
-  
+
   /** Dados do frontmatter validados pelo schema */
   data: TData;
-  
+
   /** Renderiza o conteúdo MD para JSX */
   render(): Promise<RenderedContent>;
 }
@@ -303,10 +303,10 @@ export interface ContentCollectionEntry<TData = Record<string, unknown>> {
 export interface DataCollectionEntry<TData = Record<string, unknown>> {
   /** ID único baseado no caminho do arquivo */
   id: string;
-  
+
   /** Nome da coleção */
   collection: string;
-  
+
   /** Dados validados pelo schema */
   data: TData;
 }
@@ -317,10 +317,10 @@ export interface DataCollectionEntry<TData = Record<string, unknown>> {
 export interface RenderedContent {
   /** Conteúdo renderizado como HTML string */
   html: string;
-  
+
   /** Lista de headings extraídos */
   headings: Heading[];
-  
+
   /** Metadados de renderização */
   remarkPluginFrontmatter?: Record<string, unknown>;
 }
@@ -358,10 +358,10 @@ import type { z } from 'zod';
 export interface JayJsStaticPluginOptions {
   /** Caminho para o diretório de conteúdo */
   contentPath?: string;
-  
+
   /** Habilita geração de tipos */
   generateTypes?: boolean;
-  
+
   /** Caminho para output dos tipos gerados */
   typesOutput?: string;
 }
@@ -434,7 +434,7 @@ export interface EntryReference {
 /**
  * Schema helper para references
  */
-export const reference = (collection: string) => 
+export const reference = (collection: string) =>
   z.object({
     collection: z.literal(collection),
     id: z.string(),

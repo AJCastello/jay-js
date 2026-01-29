@@ -243,7 +243,7 @@ ${Object.keys(collections)
 		(name) => `
 declare module "virtual:content/${name}" {
   import type { ${toPascalCase(name)}Entry } from "virtual:content/types";
-  
+
   export const entries: ${toPascalCase(name)}Entry[];
   export function getCollection(filter?: (entry: ${toPascalCase(name)}Entry) => boolean): ${toPascalCase(name)}Entry[];
   export function getEntry(slug: string): ${toPascalCase(name)}Entry | undefined;

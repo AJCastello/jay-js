@@ -96,6 +96,25 @@ export type {
 export type { ContentLoader, LoaderConfig, LoadResult, WatchEvent } from "./loaders/base-loader.js";
 export { BaseLoader } from "./loaders/base-loader.js";
 
+// Built-in loaders
+export {
+	MarkdownLoader,
+	createMarkdownLoader,
+	markdownLoader,
+	JsonLoader,
+	createJsonLoader,
+	createDataLoader,
+	jsonLoader,
+	dataLoader,
+} from "./loaders/index.js";
+
+export type {
+	MarkdownLoaderConfig,
+	MarkdownHeading,
+	ParsedMarkdown,
+	JsonLoaderConfig,
+} from "./loaders/index.js";
+
 // Note: The following functions will be implemented in subsequent tasks:
 // - getCollection() - Task 4
 // - getEntry() - Task 4

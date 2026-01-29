@@ -47,20 +47,31 @@ export interface RawCollectionEntry {
 	/** URL-friendly slug */
 	slug: string;
 
+	/** Collection name */
+	collection: string;
+
 	/** Absolute file path */
 	filePath: string;
 
-	/** Raw content body (without frontmatter) */
-	body: string;
+	/** Raw content body (without frontmatter), undefined for data collections */
+	body?: string;
 
 	/** Raw frontmatter data before validation */
 	rawData: Record<string, unknown>;
 
-	/** File extension */
-	extension: string;
+	/** File extension (optional, derived from filePath if not provided) */
+	extension?: string;
 
-	/** Last modified timestamp */
-	modifiedTime: number;
+	/** Last modified timestamp (optional) */
+	modifiedTime?: number;
+
+	/** Internal metadata */
+	_internal?: {
+		/** Extracted headings from markdown */
+		headings?: Array<{ depth: number; slug: string; text: string }>;
+		/** Raw file content for reference */
+		rawContent?: string;
+	};
 }
 
 /**

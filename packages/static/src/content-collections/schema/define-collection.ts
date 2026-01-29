@@ -98,7 +98,7 @@ export function defineCollection<TSchema extends z.ZodType>(
 	// Validate type if provided
 	const validTypes: CollectionType[] = ["content", "data"];
 	const type = config.type ?? "content";
-	
+
 	if (!validTypes.includes(type)) {
 		throw new Error(
 			`[defineCollection] Invalid collection type: '${type}'. ` +
