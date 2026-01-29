@@ -6,6 +6,16 @@ import { extractUseCollectionData } from "../utils/extract-use-collection-data.j
 import { hmrLogger } from "../utils/hmr-logger.js";
 import { hmrManager } from "../utils/hmr-manager.js";
 import { parseMarkdown } from "../utils/parse-markdown.js";
+import {
+	VIRTUAL_COLLECTIONS_PREFIX,
+	RESOLVED_COLLECTIONS_PREFIX,
+	isVirtualCollectionsModule,
+	isResolvedCollectionsModule,
+	extractCollectionNameFromId,
+	getResolvedCollectionId,
+	generateCollectionModuleCode,
+} from "./virtual-collections.js";
+import { collectionsStore } from "../services/collections-store.js";
 
 export function jayJsViteStatic(options: IJayJsViteOptions) {
 	if (options) {
@@ -14,6 +24,30 @@ export function jayJsViteStatic(options: IJayJsViteOptions) {
 
 	return {
 		name: "jay-js-vite",
+
+		/**
+		 * Resolve virtual:collections/* module IDs
+		 */
+		resolveId(id: string) {
+			if (isVirtualCollectionsModule(id)) {
+				return getResolvedCollectionId(id);
+			}
+			return null;
+		},
+
+		/**
+		 * Load virtual:collections/* module content
+		 */
+		load(id: string) {
+			if (isResolvedCollectionsModule(id)) {
+				const name = extractCollectionNameFromId(id);
+				if (name) {
+					return generateCollectionModuleCode(name);
+				}
+			}
+			return null;
+		},
+
 		configureServer(server: any) {
 			hmrManager.setServer(server);
 			hmrLogger.success("HMR enabled for Markdown files and collections");
@@ -45,7 +79,7 @@ export function jayJsViteStatic(options: IJayJsViteOptions) {
 			}
 		},
 		handleHotUpdate(ctx: any) {
-			const { file } = ctx;
+			const { file, server } = ctx;
 
 			if ([".md", ".mdx"].includes(extname(file))) {
 				const collectionName = hmrManager.getCollectionNameFromPath(file);
@@ -62,9 +96,31 @@ export function jayJsViteStatic(options: IJayJsViteOptions) {
 						buildCollection(useCollectionData);
 						hmrLogger.collectionRebuilt(collectionName);
 
+						// Invalidate virtual:collections module for HMR
+						const virtualId = `${VIRTUAL_COLLECTIONS_PREFIX}${collectionName}`;
+						const resolvedId = getResolvedCollectionId(virtualId);
+						const mod = server.moduleGraph.getModuleById(resolvedId);
+						if (mod) {
+							server.moduleGraph.invalidateModule(mod);
+						}
+
 						return hmrManager.handleMarkdownChange(file);
 					} catch (error) {
 						hmrLogger.error("Error rebuilding collection on HMR:", error);
+					}
+				}
+
+				// Check if file is in a registered collection directory
+				for (const name of collectionsStore.getNames()) {
+					const config = collectionsStore.getConfig(name);
+					if (config && file.includes(config.directory)) {
+						const virtualId = `${VIRTUAL_COLLECTIONS_PREFIX}${name}`;
+						const resolvedId = getResolvedCollectionId(virtualId);
+						const mod = server.moduleGraph.getModuleById(resolvedId);
+						if (mod) {
+							server.moduleGraph.invalidateModule(mod);
+							hmrLogger.info(`Virtual module invalidated: ${virtualId}`);
+						}
 					}
 				}
 
