@@ -54,6 +54,32 @@ export {
 	type ValidateConfigOptions,
 } from "./services/validate-config.js";
 
+// Entry Validation Service
+export {
+	validateEntry,
+	validateCollection,
+	validateOrDefault,
+	createValidator,
+	ContentValidationError,
+	isStrictMode,
+	shouldLogWarnings,
+	isSilentMode,
+	type ValidationMode,
+	type EntryValidationOptions,
+	type EntryValidationResult,
+	type CollectionValidationResult,
+} from "./services/validate-entry.js";
+
+// Error Formatting Utilities
+export {
+	formatZodError,
+	formatScanError,
+	formatErrorSummary,
+	createValidationMessage,
+	createSuccessMessage,
+	createWarningMessage,
+} from "./utils/format-error.js";
+
 // TypeScript Type Generation
 export {
 	writeGeneratedTypes,

@@ -83,7 +83,7 @@ export interface ContentConfigPluginOptions {
 
 	/**
 	 * Output path for generated types
-	 * @default '.jay-js/collections.d.ts'
+	 * @default '.jay-js'
 	 */
 	typesOutput?: string;
 }
@@ -113,7 +113,7 @@ const DEFAULT_OPTIONS: Required<ContentConfigPluginOptions> = {
 	checkDirectories: true,
 	verbose: false,
 	generateTypes: true,
-	typesOutput: ".jay-js/collections.d.ts",
+	typesOutput: ".jay-js",
 };
 
 /**

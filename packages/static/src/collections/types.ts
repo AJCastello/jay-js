@@ -42,6 +42,17 @@ export interface CollectionConfig<T = unknown> {
 	 * All entries must conform to this schema.
 	 */
 	schema: z.ZodType<T>;
+
+	/**
+	 * Validation mode for this collection.
+	 *
+	 * - 'strict': Throw error and fail build on validation errors
+	 * - 'lenient': Log warnings but continue with invalid entries (default)
+	 * - 'silent': Continue without logging validation errors
+	 *
+	 * @default 'lenient'
+	 */
+	strict?: boolean | "strict" | "lenient" | "silent";
 }
 
 /**
@@ -60,6 +71,12 @@ export interface ProcessedCollectionConfig<T = unknown> {
 
 	/** Whether this is a content or data collection (inferred from include pattern) */
 	type: "content" | "data";
+
+	/**
+	 * Validation mode for this collection.
+	 * @default 'lenient'
+	 */
+	validationMode?: "strict" | "lenient" | "silent";
 }
 
 /**

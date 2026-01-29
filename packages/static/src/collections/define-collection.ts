@@ -125,6 +125,16 @@ function validateConfig<T>(config: CollectionConfig<T>): void {
  *     avatar: z.string().url(),
  *   }),
  * });
+ *
+ * // Strict validation mode (fails build on validation errors)
+ * const strictBlog = defineCollection({
+ *   directory: 'content/blog',
+ *   strict: true, // or 'strict'
+ *   schema: z.object({
+ *     title: z.string(),
+ *     date: z.coerce.date(),
+ *   }),
+ * });
  * ```
  */
 export function defineCollection<T>(
@@ -142,12 +152,31 @@ export function defineCollection<T>(
 	// Normalize directory path
 	const directory = normalizeDirectory(config.directory);
 
+	// Resolve validation mode
+	const validationMode = resolveValidationMode(config.strict);
+
 	return {
 		directory,
 		include,
 		schema: config.schema,
 		type,
+		validationMode,
 	};
+}
+
+/**
+ * Resolve the validation mode from the strict option.
+ */
+function resolveValidationMode(
+	strict?: boolean | "strict" | "lenient" | "silent",
+): "strict" | "lenient" | "silent" {
+	if (strict === true || strict === "strict") {
+		return "strict";
+	}
+	if (strict === "silent") {
+		return "silent";
+	}
+	return "lenient";
 }
 
 /**

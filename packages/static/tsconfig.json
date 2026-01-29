@@ -19,6 +19,8 @@
   "include": ["./src/**/*","./src/index.ts"],
   "exclude": [
     "./node_modules",
-    "./dist"
+    "./dist",
+    "./src/**/*.test.ts",
+    "./src/**/__tests__/**"
   ]
 }

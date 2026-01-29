@@ -73,6 +73,8 @@ export interface ScanError {
 	type: "parse" | "validation" | "read" | "unknown";
 	/** Original error */
 	cause?: Error;
+	/** Zod validation error details (for validation errors) */
+	zodError?: z.ZodError;
 }
 
 /**
@@ -273,35 +275,71 @@ export function parseFrontmatter(
 }
 
 /**
- * Validate data against a Zod schema.
+ * Validate data against a Zod schema with enhanced error formatting.
  *
  * @param data - Data to validate
  * @param schema - Zod schema
  * @param filePath - File path for error reporting
+ * @param options - Validation options
  * @returns Validated data or error
  */
 export function validateData<T>(
 	data: Record<string, unknown>,
 	schema: z.ZodType<T>,
 	filePath: string,
-): { data: T } | { error: ScanError } {
+	options: ValidationDataOptions = {},
+): { data: T } | { error: ScanError; zodError?: z.ZodError } {
+	const { showDetailedErrors = true } = options;
+
 	const result = schema.safeParse(data);
 
 	if (result.success) {
 		return { data: result.data };
 	}
 
+	// Format issues with detailed context
 	const issues = result.error.issues
-		.map((issue) => `${issue.path.join(".")}: ${issue.message}`)
-		.join("; ");
+		.map((issue) => {
+			const path = issue.path.length > 0 ? issue.path.join(".") : "(root)";
+
+			// Provide more detailed messages based on error type
+			switch (issue.code) {
+				case "invalid_type":
+					return `Field "${path}": expected ${issue.expected}, received ${issue.received}`;
+				case "too_small":
+					if (issue.type === "string" && issue.minimum === 1) {
+						return `Field "${path}": is required (cannot be empty)`;
+					}
+					return `Field "${path}": ${issue.message}`;
+				case "invalid_enum_value":
+					const options = (issue.options as string[]).join(", ");
+					return `Field "${path}": must be one of [${options}], received "${issue.received}"`;
+				default:
+					return `Field "${path}": ${issue.message}`;
+			}
+		})
+		.join("\n   ");
+
+	const errorMessage = showDetailedErrors
+		? `Validation failed:\n   ${issues}`
+		: `Validation failed: ${result.error.issues.length} issue(s)`;
 
 	return {
 		error: {
 			filePath,
-			message: `Validation failed: ${issues}`,
+			message: errorMessage,
 			type: "validation",
 		},
+		zodError: result.error,
 	};
+}
+
+/**
+ * Options for data validation
+ */
+export interface ValidationDataOptions {
+	/** Show detailed error messages */
+	showDetailedErrors?: boolean;
 }
 
 /**
@@ -395,7 +433,13 @@ function processMarkdownFile<T>(
 	if (schema) {
 		const validated = validateData(parsed.data, schema, fileInfo.absolutePath);
 		if ("error" in validated) {
-			return validated;
+			// Include zodError for detailed error formatting
+			return {
+				error: {
+					...validated.error,
+					zodError: validated.zodError,
+				},
+			};
 		}
 		data = validated.data;
 	} else {
@@ -440,7 +484,12 @@ function processJsonFile<T>(
 	if (schema) {
 		const validated = validateData(data, schema, fileInfo.absolutePath);
 		if ("error" in validated) {
-			return validated;
+			return {
+				error: {
+					...validated.error,
+					zodError: validated.zodError,
+				},
+			};
 		}
 		validatedData = validated.data;
 	} else {
@@ -488,7 +537,12 @@ function processYamlFile<T>(
 	if (schema) {
 		const validated = validateData(data, schema, fileInfo.absolutePath);
 		if ("error" in validated) {
-			return validated;
+			return {
+				error: {
+					...validated.error,
+					zodError: validated.zodError,
+				},
+			};
 		}
 		validatedData = validated.data;
 	} else {
@@ -520,6 +574,9 @@ export function scanCollection<T>(
 ): ScanResult<T> {
 	const collectionPath = join(rootPath, config.directory);
 
+	// Get validation mode from config
+	const validationMode = config.validationMode || "lenient";
+
 	// Determine extensions based on collection type
 	const extensions =
 		config.type === "content"
@@ -547,12 +604,77 @@ export function scanCollection<T>(
 		}
 	}
 
+	// Handle errors based on validation mode
+	if (errors.length > 0) {
+		handleValidationErrors(errors, collectionName, config.schema, validationMode);
+	} else if (validationMode !== "silent" && entries.length > 0) {
+		// Log success
+		console.log(
+			`✅ [jay-js/static] Collection "${collectionName}": ${entries.length} entries validated successfully`,
+		);
+	}
+
 	return {
 		entries,
 		errors,
 		totalFiles: files.length,
 		processedCount: entries.length,
 	};
+}
+
+/**
+ * Handle validation errors based on mode
+ */
+function handleValidationErrors(
+	errors: ScanError[],
+	collectionName: string,
+	schema: z.ZodType,
+	mode: "strict" | "lenient" | "silent",
+): void {
+	if (mode === "silent") {
+		return;
+	}
+
+	const validationErrors = errors.filter((e) => e.type === "validation");
+	const otherErrors = errors.filter((e) => e.type !== "validation");
+
+	// Log summary header
+	console.error("");
+	console.error("\x1b[31m━".repeat(60) + "\x1b[0m");
+	console.error(
+		`\x1b[31m\x1b[1m ❌ Content Collection Errors: ${collectionName}\x1b[0m`,
+	);
+	console.error("\x1b[31m━".repeat(60) + "\x1b[0m");
+
+	// Log each error (max 10)
+	const displayErrors = errors.slice(0, 10);
+	for (const error of displayErrors) {
+		console.error("");
+		console.error(`\x1b[33m📄 ${error.filePath}\x1b[0m`);
+		console.error(`   ${error.message}`);
+	}
+
+	if (errors.length > 10) {
+		console.error("");
+		console.error(
+			`\x1b[33m   ... and ${errors.length - 10} more error(s)\x1b[0m`,
+		);
+	}
+
+	// Show summary
+	console.error("");
+	console.error(
+		`   \x1b[1mTotal:\x1b[0m ${errors.length} error(s) (${validationErrors.length} validation, ${otherErrors.length} other)`,
+	);
+	console.error("");
+
+	// In strict mode, throw error
+	if (mode === "strict") {
+		throw new Error(
+			`[jay-js/static] Validation failed for collection "${collectionName}": ${errors.length} error(s). ` +
+				`Use 'strict: false' or 'strict: "lenient"' in defineCollection to allow invalid entries.`,
+		);
+	}
 }
 
 /**

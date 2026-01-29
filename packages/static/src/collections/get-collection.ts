@@ -330,7 +330,7 @@ export async function getCollectionValues<
 
 		// Handle arrays (e.g., tags)
 		if (Array.isArray(value)) {
-			for (const item of value) {
+			for (const item of value as unknown[]) {
 				values.add(item as Collections[K][F]);
 			}
 		} else if (value !== undefined && value !== null) {
