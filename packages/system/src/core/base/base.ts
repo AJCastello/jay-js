@@ -226,7 +226,14 @@ export function Base<T extends TBaseTagMap = "div">(
 				(wrappedValue as unknown as ReactiveEffect)(base, key);
 			} else {
 				try {
-					(base as any)[key] = wrappedValue;
+					// Handle data-* attributes - use setAttribute instead of property assignment
+					if (key.startsWith("data-")) {
+						base.setAttribute(key, String(wrappedValue));
+					} else if (key.startsWith("aria-")) {
+						base.setAttribute(key, String(wrappedValue));
+					} else {
+						(base as any)[key] = wrappedValue;
+					}
 				} catch (error) {
 					if (error instanceof TypeError) {
 						console.warn(`JayJS: Cannot set property "${key}" of type "${typeof value}" to "${value}".`);
