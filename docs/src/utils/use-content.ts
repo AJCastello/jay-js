@@ -1,21 +1,33 @@
-import { getEntry } from "@jay-js/static";
+// Imports estáticos dos virtual modules
+// Adicionados ao top-level para evitar problemas com imports dinâmicos
+import * as systemModule from "virtual:collections/system";
+import * as uiModule from "virtual:collections/ui";
+
+const collectionModules: Record<string, typeof systemModule> = {
+	system: systemModule,
+	ui: uiModule,
+};
 
 /**
  * Hook para obter o conteúdo de um artigo específico.
  *
  * MIGRADO: Este utilitário agora usa a nova Content Collections API
- * (getEntry) em vez de imports dinâmicos de arquivos .md.
+ * via virtual modules.
  *
- * @deprecated Considere usar getEntry() diretamente para novos componentes.
+ * @deprecated Considere usar os virtual modules diretamente para novos componentes:
+ * import { getEntry } from 'virtual:collections/system';
  */
-export function useContent<T>({ dir, param, fileExt }: { dir: string; fileExt: "md" | "mdx" | "js"; param: string }) {
+export function useContent<T>({ dir }: { dir: string; fileExt?: "md" | "mdx" | "js"; param?: string }) {
 	return {
 		dir,
-		fileExt,
-		param,
 		async get(slug: string): Promise<T> {
-			// Usa a nova API de Content Collections
-			const entry = await getEntry(dir as "system" | "ui", slug);
+			const module = collectionModules[dir];
+
+			if (!module) {
+				throw new Error(`Unknown collection: ${dir}`);
+			}
+
+			const entry = module.getEntry(slug);
 
 			if (!entry) {
 				throw new Error(`Entry not found: ${dir}/${slug}`);

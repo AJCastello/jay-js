@@ -18,6 +18,11 @@
       "types": "./dist/vite-plugin/index.d.ts",
       "import": "./dist/vite-plugin/index.js",
       "default": "./dist/vite-plugin/index.js"
+    },
+    "./vite-plugin/index.js": {
+      "types": "./dist/vite-plugin/index.d.ts",
+      "import": "./dist/vite-plugin/index.js",
+      "default": "./dist/vite-plugin/index.js"
     }
   },
   "scripts": {

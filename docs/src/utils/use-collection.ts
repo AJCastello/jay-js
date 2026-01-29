@@ -1,23 +1,36 @@
-import { getCollection } from "@jay-js/static";
+// Imports estáticos dos virtual modules
+// Adicionados ao top-level para evitar problemas com imports dinâmicos
+import * as systemModule from "virtual:collections/system";
+import * as uiModule from "virtual:collections/ui";
+
+const collectionModules: Record<string, typeof systemModule> = {
+	system: systemModule,
+	ui: uiModule,
+};
 
 /**
  * Hook para obter dados de uma coleção.
  *
  * MIGRADO: Este utilitário agora usa a nova Content Collections API
- * em vez dos arquivos .collection.js gerados.
+ * via virtual modules.
  *
- * @deprecated Considere usar getCollection() diretamente para novos componentes.
+ * @deprecated Considere usar os virtual modules diretamente para novos componentes:
+ * import { getCollection } from 'virtual:collections/system';
  */
-export function useCollection<T>({ dir, metadata }: { dir: string; metadata: Array<string> }) {
+export function useCollection<T>({ dir }: { dir: string; metadata?: Array<string> }) {
 	return {
 		dir,
-		metadata,
 		async get(): Promise<T> {
-			// Usa a nova API de Content Collections
-			const entries = await getCollection(dir as "system" | "ui");
+			const module = collectionModules[dir];
+
+			if (!module) {
+				throw new Error(`Unknown collection: ${dir}`);
+			}
+
+			const entries = module.getCollection();
 
 			// Transforma CollectionEntry[] no formato antigo TCollection
-			const data = entries.map(entry => ({
+			const data = entries.map((entry) => ({
 				title: entry.data.title,
 				slug: entry.slug,
 				content: entry.content || "",
