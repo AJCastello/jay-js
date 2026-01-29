@@ -34,6 +34,11 @@ import {
 } from "../services/validate-config.js";
 import { collectionsStore } from "../services/collections-store.js";
 import { scanCollection, type ScanResult } from "../services/collection-scanner.js";
+import {
+	writeGeneratedTypes,
+	generateTypesSummary,
+	getTsconfigRecommendation,
+} from "../services/generate-types.js";
 import type { ProcessedCollectionConfig } from "../../collections/types.js";
 
 /**
@@ -223,6 +228,24 @@ function setupWatchers(state: PluginState): void {
 						// Reprocess
 						await processCollections(state);
 
+						// Regenerate types
+						if (state.options.generateTypes && state.config) {
+							try {
+								const result = await writeGeneratedTypes(
+									state.config.collections,
+									{
+										root,
+										outputDir: state.options.typesOutput,
+									},
+								);
+								log(state, `Types regenerated: ${result.typesPath}`);
+							} catch (error) {
+								const message =
+									error instanceof Error ? error.message : String(error);
+								log(state, `Failed to regenerate types: ${message}`, "error");
+							}
+						}
+
 						// Trigger full reload
 						server.ws.send({ type: "full-reload" });
 
@@ -389,6 +412,34 @@ export function contentConfigPlugin(
 
 			// Process collections
 			await processCollections(state);
+
+			// Generate TypeScript declarations if enabled
+			if (state.options.generateTypes && state.config) {
+				try {
+					const result = await writeGeneratedTypes(
+						state.config.collections,
+						{
+							root: state.root,
+							outputDir: state.options.typesOutput,
+						},
+					);
+					const summary = generateTypesSummary(state.config.collections);
+					log(state, `Types generated: ${result.typesPath}`);
+					log(state, summary);
+
+					// Log tsconfig recommendation on first generation
+					if (state.isDev) {
+						const recommendation = getTsconfigRecommendation(state.root);
+						if (recommendation) {
+							log(state, recommendation, "warn");
+						}
+					}
+				} catch (error) {
+					const message =
+						error instanceof Error ? error.message : String(error);
+					log(state, `Failed to generate types: ${message}`, "error");
+				}
+			}
 		},
 
 		/**

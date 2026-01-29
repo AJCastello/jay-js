@@ -54,6 +54,23 @@ export {
 	type ValidateConfigOptions,
 } from "./services/validate-config.js";
 
+// TypeScript Type Generation
+export {
+	writeGeneratedTypes,
+	generateTypesContent,
+	generateVirtualModulesContent,
+	generateTypesSummary,
+	getTsconfigRecommendation,
+	type GenerateTypesOptions,
+} from "./services/generate-types.js";
+
+// Zod to TypeScript Converter
+export {
+	zodToTs,
+	zodToTsFormatted,
+	canSerializeSchema,
+} from "./services/zod-to-ts.js";
+
 // Plugin types
 export * from "./types/index.js";
 
