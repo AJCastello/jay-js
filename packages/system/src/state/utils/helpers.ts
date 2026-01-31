@@ -1,6 +1,6 @@
 import { state } from "../core/state.js";
 import { subscriberManager } from "../core/subscriber.js";
-import type { ISetValue, TState } from "../types.js";
+import type { ISetValue, TDerivedState, TState } from "../types.js";
 
 export const REACTIVE_MARKER = Symbol("reactive");
 export const SETVALUE_MARKER = Symbol("setValue");
@@ -10,26 +10,97 @@ export const DERIVED_MARKER = Symbol("derived");
 let derivedIdCounter = 0;
 
 /**
+ * FinalizationRegistry for automatic cleanup of derived states
+ * when they are garbage collected without explicit dispose()
+ */
+const derivedRegistry = new FinalizationRegistry<() => void>((cleanup) => {
+	cleanup();
+});
+
+/**
+ * Map to track source cleanups for each derived state
+ * Key is derivedId, Value is array of cleanup functions
+ */
+const derivedSourceCleanups = new Map<number, Array<() => void>>();
+
+/**
  * Creates a derived state that automatically recalculates whenever states
- * accessed within the function change
+ * accessed within the function change.
+ * 
+ * The derived state includes a dispose() method for manual cleanup and
+ * automatic cleanup via FinalizationRegistry when garbage collected.
  *
  * @template T Type of derived value
  * @param fn Function that calculates the derived value
- * @returns A state that updates when any dependency changes
+ * @returns A derived state that updates when any dependency changes
+ * 
+ * @example
+ * ```typescript
+ * const firstName = state("John");
+ * const lastName = state("Doe");
+ * const fullName = derived(() => `${firstName.value} ${lastName.value}`);
+ * 
+ * // When no longer needed:
+ * fullName.dispose();
+ * ```
  */
-export function derived<T>(fn: () => T): TState<T> {
-	const derivedState = state(fn());
+export function derived<T>(fn: () => T): TDerivedState<T> {
+	const derivedState = state(fn()) as TDerivedState<T>;
 	const derivedId = ++derivedIdCounter;
+	let disposed = false;
+
+	// Initialize cleanup tracking for this derived
+	derivedSourceCleanups.set(derivedId, []);
 
 	const effectFn = () => {
+		if (disposed) return;
 		derivedState.set(fn());
 	};
 
-	// Adiciona metadados à função para gerar hash único
+	// Add metadata for unique hash generation
 	(effectFn as any)[DERIVED_MARKER] = true;
 	(effectFn as any)._derivedId = derivedId;
+	
+	// Add method to register source cleanup (called by state.subscribeEffect)
+	(effectFn as any)._registerSourceCleanup = (cleanup: () => void) => {
+		const cleanups = derivedSourceCleanups.get(derivedId);
+		if (cleanups) {
+			cleanups.push(cleanup);
+		}
+	};
 
 	effect(effectFn);
+
+	// Create cleanup function
+	const performCleanup = () => {
+		if (disposed) return;
+		disposed = true;
+		
+		// Clean up listeners of the derived state
+		derivedState.clear();
+		
+		// Clean up subscriptions in source states
+		const cleanups = derivedSourceCleanups.get(derivedId);
+		if (cleanups) {
+			for (const cleanup of cleanups) {
+				cleanup();
+			}
+			derivedSourceCleanups.delete(derivedId);
+		}
+	};
+
+	// Add dispose method
+	derivedState.dispose = performCleanup;
+	
+	// Add disposed getter
+	Object.defineProperty(derivedState, "disposed", {
+		get: () => disposed,
+		enumerable: true,
+	});
+
+	// Register for automatic cleanup when garbage collected
+	derivedRegistry.register(derivedState, performCleanup);
+
 	return derivedState;
 }
 

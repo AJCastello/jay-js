@@ -64,6 +64,22 @@ export type TState<T> = {
 };
 
 /**
+ * Derived state interface - extends TState with dispose capability
+ */
+export type TDerivedState<T> = TState<T> & {
+	/**
+	 * Disposes the derived state, cleaning up all subscriptions
+	 * both from listeners and from source states
+	 */
+	dispose: () => void;
+
+	/**
+	 * Whether this derived state has been disposed
+	 */
+	readonly disposed: boolean;
+};
+
+/**
  * Interface for setValue function used by Values helper
  */
 export interface ISetValue {

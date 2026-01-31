@@ -61,6 +61,12 @@ export const state = <T>(data: T): TState<T> => {
 			subscriptionRegistry.registerSubscription(element, hash, state, cleanupFn);
 		}
 
+		// Register cleanup for derived states
+		const registerSourceCleanup = (currentSubscriber as any)._registerSourceCleanup;
+		if (typeof registerSourceCleanup === "function") {
+			registerSourceCleanup(() => state.unsub(hash));
+		}
+
 		state.sub(hash, Object.assign(currentSubscriber, { _target: path }));
 		_effects_ids.add(hash);
 	}
