@@ -8,18 +8,19 @@ import type {
 	ComponentOptions,
 	ComponentRegistrationData,
 	HMRRegistry,
-	HMRUpdateResult,
 	ViteHotContext,
 } from "./types.js";
 import {
 	createRegistry,
 	getComponent as getComponentFromRegistry,
-	getComponentInstances,
 	registerComponent,
-	REGISTRY_KEY,
-	REGISTRY_PREV_KEY,
 } from "./registry.js";
-import { createProxy, updateInstances } from "./proxy.js";
+
+/** Global map of component ID to current implementation */
+const componentVersions = new Map<string, ComponentFunction>();
+
+/** Global map of component ID to its proxy */
+const componentProxies = new Map<string, ComponentFunction>();
 
 /**
  * Creates a new component registry for a module
@@ -43,49 +44,39 @@ export function $$component<P>(
 	component: ComponentFunction<P>,
 	options: ComponentOptions = {},
 ): ComponentFunction<P> {
-	// Check if component already exists in global registry
-	const existing = getComponentFromRegistry(id);
+	// Always update the current version
+	componentVersions.set(id, component as ComponentFunction);
 
-	if (existing) {
-		// Update existing component
-		existing.update(() => component as ComponentFunction);
-		existing.signature = options.signature;
-		existing.dependencies = options.dependencies;
-		existing.location = options.location;
+	// Check if we already have a proxy for this component
+	let proxy = componentProxies.get(id) as ComponentFunction<P> | undefined;
 
-		// Store in module registry for patching
-		registry.components.set(id, existing);
+	if (!proxy) {
+		// Create a new proxy that always calls the latest version
+		proxy = function HMRProxy(props: P): HTMLElement | Promise<HTMLElement> {
+			const currentVersion = componentVersions.get(id);
+			if (!currentVersion) {
+				throw new Error(`[Jay JS HMR] Component ${id} not found in registry`);
+			}
+			return currentVersion(props);
+		} as ComponentFunction<P>;
 
-		return existing.proxy as ComponentFunction<P>;
+		// Name the proxy for debugging
+		Object.defineProperty(proxy, "name", {
+			value: `HMR(${id})`,
+			configurable: true,
+		});
+
+		componentProxies.set(id, proxy as ComponentFunction);
 	}
-
-	// Create signal-like update mechanism
-	let currentComponent = component;
-	const listeners = new Set<() => void>();
-
-	const getCurrentComponent = () => currentComponent;
-	const setCurrentComponent = (factory: () => ComponentFunction<P>) => {
-		currentComponent = factory();
-		// Notify all listeners
-		for (const listener of listeners) {
-			listener();
-		}
-		// Update DOM instances
-		const instances = getComponentInstances(id);
-		if (instances.length > 0) {
-			updateInstances(id, currentComponent, instances);
-		}
-	};
-
-	// Create proxy for the component
-	const proxy = createProxy(getCurrentComponent, id, options.location);
 
 	// Create registration data
 	const registrationData: ComponentRegistrationData<P> = {
 		id,
 		component,
 		proxy,
-		update: setCurrentComponent as unknown as (fn: () => ComponentFunction) => void,
+		update: (fn) => {
+			componentVersions.set(id, fn());
+		},
 		instances: new Set(),
 		...options,
 	};
@@ -98,146 +89,31 @@ export function $$component<P>(
 }
 
 /**
- * Compares component signatures to determine if update is needed
- */
-function hasSignatureChanged<P>(
-	oldData: ComponentRegistrationData<P>,
-	newData: ComponentRegistrationData<P>,
-): boolean {
-	// If no signatures, always update
-	if (!oldData.signature || !newData.signature) {
-		return true;
-	}
-
-	// Compare signatures
-	if (oldData.signature !== newData.signature) {
-		return true;
-	}
-
-	// Compare dependencies
-	const oldDeps = oldData.dependencies?.() || {};
-	const newDeps = newData.dependencies?.() || {};
-
-	const oldKeys = Object.keys(oldDeps);
-	const newKeys = Object.keys(newDeps);
-
-	if (oldKeys.length !== newKeys.length) {
-		return true;
-	}
-
-	for (const key of oldKeys) {
-		if (oldDeps[key] !== newDeps[key]) {
-			return true;
-		}
-	}
-
-	return false;
-}
-
-/**
- * Patches a component with new version
- */
-function patchComponent<P>(
-	oldData: ComponentRegistrationData<P>,
-	newData: ComponentRegistrationData<P>,
-): boolean {
-	if (hasSignatureChanged(oldData, newData)) {
-		// Update component reference
-		oldData.signature = newData.signature;
-		oldData.dependencies = newData.dependencies;
-		oldData.update(() => newData.component as ComponentFunction);
-		return true;
-	}
-
-	// Make new data use old proxy
-	newData.update(() => oldData.proxy as ComponentFunction);
-	return false;
-}
-
-/**
- * Patches all components between registries
- */
-function patchRegistry(oldRegistry: HMRRegistry, newRegistry: HMRRegistry): HMRUpdateResult {
-	const result: HMRUpdateResult = {
-		success: true,
-		invalidated: false,
-		componentsUpdated: [],
-	};
-
-	const allIds = new Set([...oldRegistry.components.keys(), ...newRegistry.components.keys()]);
-
-	for (const id of allIds) {
-		const oldComponent = oldRegistry.components.get(id);
-		const newComponent = newRegistry.components.get(id);
-
-		if (oldComponent && newComponent) {
-			// Both exist - patch
-			const updated = patchComponent(oldComponent, newComponent);
-			if (updated) {
-				result.componentsUpdated.push(id);
-			}
-		} else if (oldComponent && !newComponent) {
-			// Component removed - need full reload
-			result.invalidated = true;
-			result.success = false;
-		} else if (!oldComponent && newComponent) {
-			// New component - add to old registry
-			oldRegistry.components.set(id, newComponent);
-		}
-	}
-
-	return result;
-}
-
-/**
  * Handles HMR refresh from Vite
  */
 export function $$refresh(hot: ViteHotContext, registry: HMRRegistry): void {
-	if (!hot.data) {
-		// First load - just store registry
+	// Get component IDs from this module
+	const componentIds = Array.from(registry.components.keys());
+
+	if (componentIds.length === 0) {
+		// No components in this module, accept anyway to prevent reload
 		hot.accept();
 		return;
 	}
 
-	const hotData = hot.data as Record<string, HMRRegistry>;
-
-	// Initialize registries in hot data if needed
-	if (!hotData[REGISTRY_KEY]) {
-		hotData[REGISTRY_KEY] = registry;
+	// Log registration on first load
+	const hotData = hot.data as { initialized?: boolean } | undefined;
+	if (!hotData?.initialized) {
+		console.log(`[Jay JS HMR] Registered: ${componentIds.join(", ")}`);
+		(hot.data as { initialized: boolean }).initialized = true;
 	}
 
-	// Store previous for comparison
-	hotData[REGISTRY_PREV_KEY] = registry;
-
-	hot.accept((mod) => {
-		if (!mod) {
-			// Module error - invalidate
-			hot.invalidate();
-			return;
-		}
-
-		const storedRegistry = hotData[REGISTRY_KEY];
-		const prevRegistry = hotData[REGISTRY_PREV_KEY];
-
-		if (storedRegistry && prevRegistry) {
-			const result = patchRegistry(storedRegistry, prevRegistry);
-
-			if (result.invalidated) {
-				console.log("[Jay JS HMR] Component structure changed, reloading page...");
-				hot.invalidate();
-				return;
-			}
-
-			if (result.componentsUpdated.length > 0) {
-				console.log(`[Jay JS HMR] Updated ${result.componentsUpdated.length} component(s):`, result.componentsUpdated);
-			}
-		}
-	});
-
-	// Store registry on dispose for next update
-	hot.dispose((data) => {
-		const d = data as Record<string, HMRRegistry>;
-		d[REGISTRY_KEY] = hotData[REGISTRY_KEY] || registry;
+	// Accept the update - the key insight is that when this module re-executes,
+	// $$component will be called again with the new component implementations,
+	// and since the proxy looks up from componentVersions, all calls will use
+	// the new implementation automatically
+	hot.accept(() => {
+		console.log(`[Jay JS HMR] ✓ Updated: ${componentIds.join(", ")}`);
 	});
 }
 
@@ -245,9 +121,7 @@ export function $$refresh(hot: ViteHotContext, registry: HMRRegistry): void {
  * Declines HMR and forces full page reload
  */
 export function $$decline(hot: ViteHotContext): void {
-	hot.accept(() => {
-		hot.invalidate();
-	});
+	hot.invalidate();
 }
 
 /**

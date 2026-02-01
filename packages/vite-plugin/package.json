@@ -16,12 +16,16 @@
     "./hmr": {
       "import": "./dist/hmr/index.js",
       "types": "./dist/hmr/index.d.ts"
+    },
+    "./hmr/client": {
+      "import": "./dist/hmr/client.js",
+      "types": "./dist/hmr/client.d.ts"
     }
   },
   "scripts": {
     "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
     "prebuild": "rimraf ./dist",
-    "build": "bun build src/index.ts src/hmr/index.ts --outdir dist --target node --format esm --external vite --external '@babel/*' --external magic-string && npm run build:types",
+    "build": "bun build src/index.ts src/hmr/index.ts src/hmr/client.ts --outdir dist --target node --format esm --external vite --external '@babel/*' --external magic-string && npm run build:types",
     "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",

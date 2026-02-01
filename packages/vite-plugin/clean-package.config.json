@@ -1,3 +1,21 @@
 {
-  "remove": ["scripts", "devDependencies", "clean-package"]
+  "remove": ["scripts", "devDependencies", "clean-package"],
+  "replace": {
+    "main": "./index.js",
+    "types": "./index.d.ts",
+    "exports": {
+      ".": {
+        "import": "./index.js",
+        "types": "./index.d.ts"
+      },
+      "./hmr": {
+        "import": "./hmr/index.js",
+        "types": "./hmr/index.d.ts"
+      },
+      "./hmr/client": {
+        "import": "./hmr/client.js",
+        "types": "./hmr/client.d.ts"
+      }
+    }
+  }
 }

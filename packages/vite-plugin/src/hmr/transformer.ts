@@ -54,8 +54,25 @@ function isComponentName(name: string): boolean {
 function hasJSXInBody(node: t.Node): boolean {
 	let found = false;
 
+	// Build a valid program based on the node type
+	let statements: t.Statement[];
+
+	if (t.isBlockStatement(node)) {
+		// BlockStatement (function body) - use its statements directly
+		statements = node.body;
+	} else if (t.isExpression(node)) {
+		// Expression (arrow function with expression body)
+		statements = [t.expressionStatement(node)];
+	} else if (t.isStatement(node)) {
+		// Any other statement
+		statements = [node];
+	} else {
+		// Unknown node type, return false
+		return false;
+	}
+
 	traverse(
-		t.file(t.program([t.expressionStatement(node as t.Expression)])),
+		t.file(t.program(statements)),
 		{
 			JSXElement() {
 				found = true;
@@ -132,6 +149,9 @@ export function transformHMR(
 		start: number;
 		end: number;
 		type: "function" | "variable";
+		isExported: boolean;
+		isDefaultExport: boolean;
+		exportStart?: number;
 	}> = [];
 
 	traverse(ast, {
@@ -140,8 +160,13 @@ export function transformHMR(
 			const { node } = path;
 			if (!node.id || !isComponentName(node.id.name)) return;
 
-			// Check if it's at program level
-			if (!path.parentPath?.isProgram() && !path.parentPath?.isExportNamedDeclaration()) return;
+			// Check if it's at program level or exported
+			const parent = path.parentPath;
+			const isExportNamed = parent?.isExportNamedDeclaration();
+			const isExportDefault = parent?.isExportDefaultDeclaration();
+			const isTopLevel = parent?.isProgram();
+
+			if (!isTopLevel && !isExportNamed && !isExportDefault) return;
 
 			// Check if body contains JSX
 			if (!hasJSXInBody(node.body)) return;
@@ -149,9 +174,12 @@ export function transformHMR(
 			componentDeclarations.push({
 				name: node.id.name,
 				node,
-				start: node.start!,
+				start: isExportNamed || isExportDefault ? (parent.node as t.Node).start! : node.start!,
 				end: node.end!,
 				type: "function",
+				isExported: isExportNamed === true,
+				isDefaultExport: isExportDefault === true,
+				exportStart: isExportNamed || isExportDefault ? (parent.node as t.Node).start! : undefined,
 			});
 		},
 
@@ -159,8 +187,12 @@ export function transformHMR(
 		VariableDeclaration(path: NodePath<t.VariableDeclaration>) {
 			const { node } = path;
 
-			// Check if it's at program level
-			if (!path.parentPath?.isProgram() && !path.parentPath?.isExportNamedDeclaration()) return;
+			// Check if it's at program level or exported
+			const parent = path.parentPath;
+			const isExportNamed = parent?.isExportNamedDeclaration();
+			const isTopLevel = parent?.isProgram();
+
+			if (!isTopLevel && !isExportNamed) return;
 
 			for (const declarator of node.declarations) {
 				if (!t.isIdentifier(declarator.id)) continue;
@@ -179,9 +211,12 @@ export function transformHMR(
 				componentDeclarations.push({
 					name: declarator.id.name,
 					node: init,
-					start: declarator.start!,
-					end: declarator.end!,
+					start: isExportNamed ? (parent.node as t.Node).start! : node.start!,
+					end: node.end!,
 					type: "variable",
+					isExported: isExportNamed === true,
+					isDefaultExport: false,
+					exportStart: isExportNamed ? (parent.node as t.Node).start! : undefined,
 				});
 			}
 		},
@@ -199,8 +234,8 @@ export function transformHMR(
 	const filePath = id.replace(/\\/g, "/");
 	const fileName = filePath.split("/").pop() || id;
 
-	// Add HMR runtime import at the top - use @jay-js/vite-plugin/hmr
-	const hmrImport = `import { $$registry, $$component, $$refresh } from "@jay-js/vite-plugin/hmr";\n`;
+	// Add HMR runtime import at the top - use client-only bundle (no Babel)
+	const hmrImport = `import { $$registry, $$component, $$refresh } from "@jay-js/vite-plugin/hmr/client";\n`;
 	s.prepend(hmrImport);
 
 	// Add registry creation
@@ -228,31 +263,53 @@ export function transformHMR(
 
 		const optionsStr = optionsParts.length > 0 ? `, { ${optionsParts.join(", ")} }` : "";
 
-		if (comp.type === "function") {
-			// For function declarations, we need to wrap them
-			// function MyComponent() { ... }
-			// becomes:
-			// function _MyComponent() { ... }
-			// const MyComponent = $$component(__HMR_REGISTRY__, "file:MyComponent", _MyComponent, options);
+		// Determine the export keyword to preserve
+		const exportKeyword = comp.isDefaultExport ? "export default " : comp.isExported ? "export " : "";
 
-			const originalCode = code.slice(comp.start, comp.end);
-			const renamedCode = originalCode.replace(`function ${comp.name}`, `function _${comp.name}_Original`);
-			const wrapperCode = `${renamedCode}\nconst ${comp.name} = $$component(__HMR_REGISTRY__, "${componentId}", _${comp.name}_Original${optionsStr})`;
+		if (comp.type === "function") {
+			// For function declarations:
+			// export function MyComponent() { ... }
+			// becomes:
+			// function _MyComponent_Original() { ... }
+			// export const MyComponent = $$component(__HMR_REGISTRY__, "file:MyComponent", _MyComponent_Original, options);
+
+			// Find the actual function start (after export keyword if present)
+			const fullCode = code.slice(comp.start, comp.end);
+			const functionKeywordIdx = fullCode.indexOf("function ");
+			const functionStart = comp.start + (functionKeywordIdx >= 0 ? functionKeywordIdx : 0);
+			const functionCode = code.slice(functionStart, comp.end);
+
+			const renamedCode = functionCode.replace(`function ${comp.name}`, `function _${comp.name}_Original`);
+			const wrapperCode = `${renamedCode}\n${exportKeyword}const ${comp.name} = $$component(__HMR_REGISTRY__, "${componentId}", _${comp.name}_Original${optionsStr})`;
 
 			s.overwrite(comp.start, comp.end, wrapperCode);
 		} else {
-			// For variable declarations: const MyComponent = () => { ... }
+			// For variable declarations:
+			// export const MyComponent = () => { ... }
 			// becomes:
-			// const _MyComponent_Original = () => { ... }
-			// const MyComponent = $$component(__HMR_REGISTRY__, "file:MyComponent", _MyComponent_Original, options);
+			// const _MyComponent_Original = () => { ... };
+			// export const MyComponent = $$component(__HMR_REGISTRY__, "file:MyComponent", _MyComponent_Original, options);
 
 			const fullCode = code.slice(comp.start, comp.end);
-			const equalIdx = fullCode.indexOf("=");
-			const funcPart = fullCode.slice(equalIdx + 1).trim();
 
-			const wrapperCode = `_${comp.name}_Original = ${funcPart};\nconst ${comp.name} = $$component(__HMR_REGISTRY__, "${componentId}", _${comp.name}_Original${optionsStr})`;
+			// Find where the variable declaration starts (after export keyword if present)
+			const constIdx = fullCode.indexOf("const ");
+			const letIdx = fullCode.indexOf("let ");
+			const varIdx = fullCode.indexOf("var ");
+			const declStart = Math.min(
+				constIdx >= 0 ? constIdx : Infinity,
+				letIdx >= 0 ? letIdx : Infinity,
+				varIdx >= 0 ? varIdx : Infinity,
+			);
 
-			s.overwrite(comp.start, comp.end, `const ${wrapperCode}`);
+			// Get the function part (after the =)
+			const codeAfterDecl = fullCode.slice(declStart);
+			const equalIdx = codeAfterDecl.indexOf("=");
+			const funcPart = codeAfterDecl.slice(equalIdx + 1).trim();
+
+			const wrapperCode = `const _${comp.name}_Original = ${funcPart};\n${exportKeyword}const ${comp.name} = $$component(__HMR_REGISTRY__, "${componentId}", _${comp.name}_Original${optionsStr})`;
+
+			s.overwrite(comp.start, comp.end, wrapperCode);
 		}
 	}
 
