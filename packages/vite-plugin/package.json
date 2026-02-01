@@ -1,0 +1,79 @@
+{
+  "name": "@jay-js/vite-plugin",
+  "version": "1.0.0",
+  "description": "Official Vite plugin for Jay JS - JSX transformation, HMR support, and development optimizations",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./hmr": {
+      "import": "./dist/hmr/index.js",
+      "types": "./dist/hmr/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
+    "prebuild": "rimraf ./dist",
+    "build": "bun build src/index.ts src/hmr/index.ts --outdir dist --target node --format esm --external vite --external '@babel/*' --external magic-string && npm run build:types",
+    "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
+    "pub": "cd ./dist && npm publish --access public",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check --write ./src",
+    "test": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:cover": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "clean-package": "./clean-package.config.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AJCastello/jay-js.git",
+    "directory": "packages/vite-plugin"
+  },
+  "keywords": [
+    "jay-js",
+    "vite",
+    "vite-plugin",
+    "hmr",
+    "hot-module-replacement",
+    "jsx",
+    "tsx",
+    "build-tools"
+  ],
+  "author": "AJ Castello",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/AJCastello/jay-js/issues"
+  },
+  "homepage": "https://github.com/AJCastello/jay-js#readme",
+  "peerDependencies": {
+    "vite": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.23.0",
+    "@babel/traverse": "^7.23.0",
+    "@babel/types": "^7.23.0",
+    "magic-string": "^0.30.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.3",
+    "@types/babel__traverse": "^7.20.4",
+    "@vitest/ui": "^4.0.4",
+    "clean-package": "^2.2.0",
+    "cpy-cli": "^5.0.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.0.0",
+    "vitest": "^4.0.4"
+  }
+}

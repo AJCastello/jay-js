@@ -1,0 +1,3 @@
+{
+  "remove": ["scripts", "devDependencies", "clean-package"]
+}
