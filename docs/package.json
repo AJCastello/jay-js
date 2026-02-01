@@ -26,6 +26,7 @@
 		"@biomejs/biome": "^2.2.3",
 		"@jay-js/cli": "file:../packages/cli/dist",
 		"@jay-js/devtools": "file:../packages/devtools/dist",
+		"@jay-js/vite-plugin": "file:../packages/vite-plugin/dist",
 		"@tailwindcss/typography": "^0.5.13",
 		"@tailwindcss/vite": "^4.0.16",
 		"daisyui": "^5.0.0",
