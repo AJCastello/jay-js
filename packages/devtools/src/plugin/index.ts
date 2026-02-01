@@ -6,4 +6,6 @@ export {
 	type ComponentMetadata,
 	type OverlayStyles,
 	type PanelConfig,
+	type InspectorClickData,
+	type InspectorClickCallback,
 } from "./types.js";

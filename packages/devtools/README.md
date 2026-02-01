@@ -33,6 +33,16 @@ export default defineConfig({
       editor: 'code', // 'vscode' | 'code' | 'cursor' | 'webstorm' | 'atom'
       activationKey: 'shift+click', // 'click' | 'shift+click' | 'ctrl+click' | 'alt+click'
 
+      // Callback customizado ao clicar em um elemento inspecionado
+      onInspectorClick: (data) => {
+        console.log('Clicked:', data.file, data.line, data.column);
+        // Retorne true para bloquear a abertura no editor
+        // return true;
+      },
+
+      // Se true, nunca abre o editor automaticamente
+      preventOpenEditor: false,
+
       // Estilos customizados do overlay
       overlayStyles: {
         backgroundColor: 'rgba(65, 184, 131, 0.2)',
@@ -68,9 +78,47 @@ export default defineConfig({
 | `routerPanel` | `boolean` | `false` | Ativar painel de rotas |
 | `editor` | `string` | `'code'` | Editor para abrir arquivos |
 | `activationKey` | `string` | `'shift+click'` | Tecla de ativação do inspector |
+| `onInspectorClick` | `function` | `undefined` | Callback ao clicar em elemento (veja abaixo) |
+| `preventOpenEditor` | `boolean` | `false` | Bloquear abertura automática no editor |
 | `overlayStyles` | `object` | _veja acima_ | Estilos do overlay |
 | `include` | `string[]` | `['src/**/*.{ts,tsx,js,jsx}']` | Padrões de inclusão |
 | `exclude` | `string[]` | `['**/*.test.*', ...]` | Padrões de exclusão |
+
+## 🎯 Callback `onInspectorClick`
+
+O callback `onInspectorClick` permite interceptar cliques no inspector e executar lógica customizada:
+
+```typescript
+interface InspectorClickData {
+  component: string;  // Nome do componente
+  file: string;       // Caminho absoluto do arquivo
+  line: number;       // Número da linha
+  column: number;     // Número da coluna
+  isJsx: boolean;     // Se é um elemento JSX
+}
+
+// Exemplo: Log simples
+onInspectorClick: (data) => {
+  console.log(`Component: ${data.component}`);
+  console.log(`File: ${data.file}:${data.line}:${data.column}`);
+}
+
+// Exemplo: Bloquear abertura no editor
+onInspectorClick: (data) => {
+  myCustomHandler(data);
+  return true; // Retornar true bloqueia a abertura no editor
+}
+
+// Exemplo: Integração customizada
+onInspectorClick: (data) => {
+  // Enviar para ferramenta externa, API, etc.
+  fetch('/my-api/track-click', {
+    method: 'POST',
+    body: JSON.stringify(data)
+  });
+  // Não retorna true, então abre no editor normalmente
+}
+```
 
 ## 🧩 Criando Painéis Customizados
 

@@ -15,6 +15,45 @@ export interface OverlayStyles {
 }
 
 /**
+ * Dados passados para o callback onInspectorClick
+ */
+export interface InspectorClickData {
+	/** Nome do componente clicado */
+	component: string;
+	/** Caminho absoluto do arquivo fonte */
+	file: string;
+	/** Número da linha no arquivo */
+	line: number;
+	/** Número da coluna no arquivo */
+	column: number;
+	/** Se é um elemento JSX */
+	isJsx: boolean;
+}
+
+/**
+ * Callback executado quando o usuário clica em um elemento inspecionado.
+ *
+ * @param data - Dados do elemento clicado (component, file, line, column, isJsx)
+ * @returns Se retornar `true`, impede a abertura automática no editor.
+ *          Se retornar `void` ou `false`, continua com a abertura normal.
+ *
+ * @example
+ * ```ts
+ * // Log simples
+ * onInspectorClick: (data) => {
+ *   console.log(`Clicked: ${data.file}:${data.line}`);
+ * }
+ *
+ * // Bloquear abertura no editor
+ * onInspectorClick: (data) => {
+ *   myCustomHandler(data);
+ *   return true; // Bloqueia abertura no editor
+ * }
+ * ```
+ */
+export type InspectorClickCallback = (data: InspectorClickData) => void | boolean;
+
+/**
  * Opções de configuração do devtools
  */
 export interface JayJsDevtoolsOptions {
@@ -30,6 +69,27 @@ export interface JayJsDevtoolsOptions {
 	activationKey?: "click" | "shift+click" | "ctrl+click" | "alt+click";
 	/** Estilos customizados do overlay */
 	overlayStyles?: OverlayStyles;
+
+	/**
+	 * Callback executado quando o usuário clica em um elemento inspecionado.
+	 * Retorne `true` para bloquear a abertura automática no editor.
+	 *
+	 * @example
+	 * ```ts
+	 * onInspectorClick: (data) => {
+	 *   console.log(data.file, data.line, data.column);
+	 *   return true; // Bloqueia abertura no editor
+	 * }
+	 * ```
+	 */
+	onInspectorClick?: InspectorClickCallback;
+
+	/**
+	 * Se true, sempre bloqueia a abertura automática no editor.
+	 * Útil quando você quer apenas executar o onInspectorClick.
+	 * (default: false)
+	 */
+	preventOpenEditor?: boolean;
 
 	// === State Panel ===
 	/** Ativar painel de monitoramento de states (default: true) */
@@ -88,7 +148,7 @@ export interface PanelConfig {
 /**
  * Opções padrão do devtools
  */
-export const DEFAULT_DEVTOOLS_OPTIONS: Required<Omit<JayJsDevtoolsOptions, "overlayStyles">> & {
+export const DEFAULT_DEVTOOLS_OPTIONS: Required<Omit<JayJsDevtoolsOptions, "overlayStyles" | "onInspectorClick">> & {
 	overlayStyles: Required<OverlayStyles>;
 } = {
 	enabled: true,
@@ -98,6 +158,7 @@ export const DEFAULT_DEVTOOLS_OPTIONS: Required<Omit<JayJsDevtoolsOptions, "over
 	routerPanel: false,
 	editor: "code",
 	activationKey: "shift+click",
+	preventOpenEditor: false,
 	overlayStyles: {
 		backgroundColor: "rgba(65, 184, 131, 0.2)",
 		borderColor: "#41b883",
@@ -112,6 +173,7 @@ export const DEFAULT_DEVTOOLS_OPTIONS: Required<Omit<JayJsDevtoolsOptions, "over
 /**
  * Configuração resolvida (com defaults aplicados)
  */
-export type ResolvedDevtoolsOptions = Required<Omit<JayJsDevtoolsOptions, "overlayStyles">> & {
+export type ResolvedDevtoolsOptions = Required<Omit<JayJsDevtoolsOptions, "overlayStyles" | "onInspectorClick">> & {
 	overlayStyles: Required<OverlayStyles>;
+	onInspectorClick?: InspectorClickCallback;
 };

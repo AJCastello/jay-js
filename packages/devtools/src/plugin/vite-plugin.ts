@@ -16,6 +16,8 @@ queryPanel: options.queryPanel ?? DEFAULT_DEVTOOLS_OPTIONS.queryPanel,
 routerPanel: options.routerPanel ?? DEFAULT_DEVTOOLS_OPTIONS.routerPanel,
 editor: options.editor ?? DEFAULT_DEVTOOLS_OPTIONS.editor,
 activationKey: options.activationKey ?? DEFAULT_DEVTOOLS_OPTIONS.activationKey,
+preventOpenEditor: options.preventOpenEditor ?? DEFAULT_DEVTOOLS_OPTIONS.preventOpenEditor,
+onInspectorClick: options.onInspectorClick,
 overlayStyles: {
 ...DEFAULT_DEVTOOLS_OPTIONS.overlayStyles,
 ...options.overlayStyles,
@@ -387,6 +389,45 @@ InspectorPanel.prototype.hideOverlay = function() {
 };
 
 InspectorPanel.prototype.openInEditor = function(meta) {
+  var self = this;
+  var shouldOpenEditor = !this.config.preventOpenEditor;
+
+  // Se há um callback onInspectorClick configurado, notificar via servidor
+  if (this.config.hasInspectorClickCallback) {
+    fetch('/__jayjs-devtools/inspector-click', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        component: meta.component,
+        file: meta.file,
+        line: meta.line,
+        column: meta.column,
+        isJsx: meta.isJsx
+      })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      // Se o callback retornou true, bloquear abertura no editor
+      if (data.preventOpen) return;
+      // Abrir no editor se permitido
+      if (shouldOpenEditor) {
+        self.doOpenInEditor(meta);
+      }
+    })
+    .catch(function(err) {
+      console.error('[Jay JS Inspector] Callback error:', err);
+      // Em caso de erro, abrir no editor normalmente se permitido
+      if (shouldOpenEditor) {
+        self.doOpenInEditor(meta);
+      }
+    });
+  } else if (shouldOpenEditor) {
+    // Sem callback, abrir diretamente no editor
+    this.doOpenInEditor(meta);
+  }
+};
+
+InspectorPanel.prototype.doOpenInEditor = function(meta) {
   fetch('/__jayjs-devtools/open-in-editor?file=' + encodeURIComponent(meta.file) +
     '&line=' + meta.line + '&column=' + meta.column)
     .catch(function(err) {
@@ -448,6 +489,45 @@ res.end(JSON.stringify({ error: "Missing file parameter" }));
 }
 });
 
+// Endpoint para processar o callback onInspectorClick
+server.middlewares.use("/__jayjs-devtools/inspector-click", (req, res) => {
+if (req.method !== "POST") {
+res.writeHead(405, { "Content-Type": "application/json" });
+res.end(JSON.stringify({ error: "Method not allowed" }));
+return;
+}
+
+let body = "";
+req.on("data", (chunk) => {
+body += chunk.toString();
+});
+
+req.on("end", () => {
+try {
+const data = JSON.parse(body);
+let preventOpen = false;
+
+if (resolvedOptions.onInspectorClick) {
+const result = resolvedOptions.onInspectorClick({
+component: data.component,
+file: data.file,
+line: data.line,
+column: data.column,
+isJsx: data.isJsx,
+});
+// Se o callback retornar true, bloquear abertura no editor
+preventOpen = result === true;
+}
+
+res.writeHead(200, { "Content-Type": "application/json" });
+res.end(JSON.stringify({ success: true, preventOpen }));
+} catch (error) {
+res.writeHead(400, { "Content-Type": "application/json" });
+res.end(JSON.stringify({ error: "Invalid JSON body" }));
+}
+});
+});
+
 console.log("[Jay JS DevTools] Plugin initialized");
 console.log("  - Inspector:", resolvedOptions.inspector ? "enabled" : "disabled");
 console.log("  - State Panel:", resolvedOptions.statePanel ? "enabled" : "disabled");
@@ -476,7 +556,13 @@ transform(code: string, id: string) {
 },
 
 transformIndexHtml() {
-const configJson = JSON.stringify(resolvedOptions);
+// Criar config para o runtime (sem a função, apenas flag indicando que existe)
+const runtimeConfig = {
+...resolvedOptions,
+hasInspectorClickCallback: !!resolvedOptions.onInspectorClick,
+onInspectorClick: undefined, // Não enviar a função para o client
+};
+const configJson = JSON.stringify(runtimeConfig);
 
 return [
 {
