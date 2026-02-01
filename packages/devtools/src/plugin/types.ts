@@ -25,7 +25,7 @@ export interface JayJsDevtoolsOptions {
 	/** Ativar click-to-source inspector (default: true) */
 	inspector?: boolean;
 	/** Editor para abrir arquivos (default: 'code') */
-	editor?: "vscode" | "code" | "cursor" | "webstorm" | "atom";
+	editor?: "vscode" | "code" | "code-insiders" | "cursor" | "webstorm" | "atom";
 	/** Combinação de teclas para ativar inspeção (default: 'shift+click') */
 	activationKey?: "click" | "shift+click" | "ctrl+click" | "alt+click";
 	/** Estilos customizados do overlay */

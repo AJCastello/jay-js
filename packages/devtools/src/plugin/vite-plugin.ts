@@ -456,27 +456,23 @@ console.log("  - Activation Key:", resolvedOptions.activationKey);
 },
 
 transform(code: string, id: string) {
-  // Skip if inspector is disabled
-  if (!resolvedOptions.inspector) return null;
+  // === Inspector Transform ===
+  if (resolvedOptions.inspector && shouldTransformFile(id)) {
+    const inspectorResult = transformJsxSource(code, id, {
+      detectJsx: true,
+      detectFactoryFunctions: true,
+      detectCustomComponents: true,
+    });
 
-  // Check if file should be transformed
-  if (!shouldTransformFile(id)) return null;
+    if (inspectorResult.code) {
+      return {
+        code: inspectorResult.code,
+        map: inspectorResult.map,
+      } as { code: string; map: null };
+    }
+  }
 
-  // Transform JSX/Factory functions
-  const result = transformJsxSource(code, id, {
-    detectJsx: true,
-    detectFactoryFunctions: true,
-    detectCustomComponents: true,
-  });
-
-  // If no transformation was needed, return null
-  if (!result.code) return null;
-
-  return {
-    code: result.code,
-    // biome-ignore lint/suspicious/noExplicitAny: Sourcemap type from MagicString
-    map: result.map as any,
-  };
+  return null;
 },
 
 transformIndexHtml() {
