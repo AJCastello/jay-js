@@ -101,20 +101,25 @@ export function $$refresh(hot: ViteHotContext, registry: HMRRegistry): void {
 		return;
 	}
 
-	// Log registration on first load
-	const hotData = hot.data as { initialized?: boolean } | undefined;
+	// Check if this is the first time we're setting up HMR for this module
+	const hotData = hot.data as { initialized?: boolean; componentIds?: string[] } | undefined;
+
 	if (!hotData?.initialized) {
+		// First time - setup HMR acceptance
 		console.log(`[Jay JS HMR] Registered: ${componentIds.join(", ")}`);
-		(hot.data as { initialized: boolean }).initialized = true;
+
+		// Mark as initialized and store component IDs
+		(hot.data as { initialized: boolean; componentIds: string[] }).initialized = true;
+		(hot.data as { componentIds: string[] }).componentIds = componentIds;
+
+		// Accept updates - no callback needed because the module re-executes
+		// and $$component() will update componentVersions automatically
+		hot.accept();
+		return;
 	}
 
-	// Accept the update - the key insight is that when this module re-executes,
-	// $$component will be called again with the new component implementations,
-	// and since the proxy looks up from componentVersions, all calls will use
-	// the new implementation automatically
-	hot.accept(() => {
-		console.log(`[Jay JS HMR] ✓ Updated: ${componentIds.join(", ")}`);
-	});
+	// This is a re-execution after an update
+	console.log(`[Jay JS HMR] ✓ Updated: ${componentIds.join(", ")}`);
 }
 
 /**

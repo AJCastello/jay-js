@@ -234,13 +234,12 @@ export function transformHMR(
 	const filePath = id.replace(/\\/g, "/");
 	const fileName = filePath.split("/").pop() || id;
 
-	// Add HMR runtime import at the top - use client-only bundle (no Babel)
-	const hmrImport = `import { $$registry, $$component, $$refresh } from "@jay-js/vite-plugin/hmr/client";\n`;
-	s.prepend(hmrImport);
-
-	// Add registry creation
-	const registryDecl = `const __HMR_REGISTRY__ = $$registry();\n`;
-	s.prepend(registryDecl);
+	// Add HMR runtime import and registry at the top - use client-only bundle (no Babel)
+	// IMPORTANTE: Adicionar tudo de uma vez para manter a ordem correta
+	const hmrPreamble = `import { $$registry, $$component, $$refresh } from "@jay-js/vite-plugin/hmr/client";
+const __HMR_REGISTRY__ = $$registry();
+`;
+	s.prepend(hmrPreamble);
 
 	// Transform each component
 	for (const comp of componentDeclarations) {
