@@ -23,6 +23,7 @@ export const state = <T>(data: T): TState<T> => {
 
 	const _effects_by_target = new Map<string, Set<string>>();
 	const _effects_global = new Set<string>();
+	const _effects_internal = new Set<string>();
 
 	const _proxy_cache = new WeakMap<object, Map<string, any>>();
 
@@ -193,6 +194,9 @@ export const state = <T>(data: T): TState<T> => {
 			for (const id of _effects_global) {
 				effectsToRun.add(id);
 			}
+			for (const id of _effects_internal) {
+				effectsToRun.add(id);
+			}
 		}
 
 		if (targets) {
@@ -205,12 +209,6 @@ export const state = <T>(data: T): TState<T> => {
 				for (const target of targetArray) {
 					effectsToRun.add(target);
 				}
-			}
-		}
-
-		if (effectsToRun.size === 0 && !targetKey && !targets) {
-			for (const [id] of _effects) {
-				effectsToRun.add(id);
 			}
 		}
 
@@ -319,6 +317,8 @@ export const state = <T>(data: T): TState<T> => {
 				_effects_by_target.get(target)?.add(id);
 			} else if (!(effect as any)[SETVALUE_MARKER] && !(effect as any)[SETCHILD_MARKER]) {
 				_effects_global.add(id);
+			} else {
+				_effects_internal.add(id);
 			}
 
 			if (run) {
@@ -338,6 +338,7 @@ export const state = <T>(data: T): TState<T> => {
 			_effects.delete(id);
 			_effects_ids.delete(id);
 			_effects_global.delete(id);
+			_effects_internal.delete(id);
 
 			const target = (effect as any)._target;
 			if (target) {
@@ -382,6 +383,7 @@ export const state = <T>(data: T): TState<T> => {
 			_effects_ids.clear();
 			_effects_by_target.clear();
 			_effects_global.clear();
+			_effects_internal.clear();
 		},
 
 		/**
