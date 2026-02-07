@@ -16,7 +16,7 @@ export interface JSXProps {
 /**
  * Type definition for JSX component function
  */
-export type JSXComponent = (props: JSXProps) => HTMLElement | Promise<HTMLElement>;
+export type JSXComponent = (props: JSXProps) => HTMLElement | DocumentFragment | Promise<HTMLElement | DocumentFragment>;
 
 /**
  * JSX Development transformation function
@@ -28,7 +28,7 @@ export type JSXComponent = (props: JSXProps) => HTMLElement | Promise<HTMLElemen
  * @param isStaticChildren - Whether children are static
  * @param source - Source information for development tools
  * @param self - Self reference for development tools
- * @returns HTMLElement or Promise<HTMLElement>
+ * @returns HTMLElement, DocumentFragment, or a Promise of either
  */
 function jayJSXDEV(
 	tag: any,
@@ -37,7 +37,7 @@ function jayJSXDEV(
 	_isStaticChildren: boolean,
 	_source: any,
 	_self: any,
-): HTMLElement | Promise<HTMLElement> {
+): HTMLElement | DocumentFragment | Promise<HTMLElement | DocumentFragment> {
 	if (typeof tag === "function") {
 		return tag({ ...props });
 		// Uncomment if async handling needs improvement

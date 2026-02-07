@@ -16,16 +16,16 @@ export interface JSXProps {
 /**
  * Type definition for JSX component function
  */
-export type JSXComponent = (props: JSXProps) => HTMLElement | Promise<HTMLElement>;
+export type JSXComponent = (props: JSXProps) => HTMLElement | DocumentFragment | Promise<HTMLElement | DocumentFragment>;
 
 /**
  * JSX transformation function for production use
  *
  * @param tag - String tag name or component function
  * @param props - Element properties and attributes
- * @returns HTMLElement or Promise<HTMLElement>
+ * @returns HTMLElement, DocumentFragment, or a Promise of either
  */
-function jsx(tag: any, props: JSXProps): HTMLElement | Promise<HTMLElement> {
+function jsx(tag: any, props: JSXProps): HTMLElement | DocumentFragment | Promise<HTMLElement | DocumentFragment> {
 	if (typeof tag === "function") {
 		return tag({ ...props });
 	}

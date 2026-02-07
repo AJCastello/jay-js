@@ -71,7 +71,7 @@ function normalizeToNode(value: unknown): Node {
  * </Each>
  * ```
  */
-export function Each<T extends object>(props: EachProps<T>): Node {
+export function Each<T extends object>(props: EachProps<T>): DocumentFragment {
 	const { data, key, fallback, children } = props;
 
 	const start = document.createComment("jayjs-each-wrapper-start");
@@ -147,7 +147,7 @@ export function Each<T extends object>(props: EachProps<T>): Node {
 		effect(update);
 	});
 
-	const fragment = document.createDocumentFragment();
+	const fragment: DocumentFragment = document.createDocumentFragment();
 	fragment.appendChild(start);
 	fragment.appendChild(end);
 	return fragment;

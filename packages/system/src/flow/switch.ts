@@ -136,7 +136,7 @@ function extractMatches(children: unknown): MatchComponent<unknown>[] {
  * </Switch>
  * ```
  */
-export function Switch(props: SwitchProps): Node {
+export function Switch(props: SwitchProps): DocumentFragment {
 	const { fallback, children } = props;
 
 	const start = document.createComment("jayjs-switch-start");
@@ -207,7 +207,7 @@ export function Switch(props: SwitchProps): Node {
 		effect(update);
 	});
 
-	const fragment = document.createDocumentFragment();
+	const fragment: DocumentFragment = document.createDocumentFragment();
 	fragment.appendChild(start);
 	fragment.appendChild(end);
 	return fragment;

@@ -55,7 +55,7 @@ function normalizeToNode(value: unknown): Node {
  * </Show>
  * ```
  */
-export function Show<T>(props: ShowProps<T>): Node {
+export function Show<T>(props: ShowProps<T>): DocumentFragment {
 	const { when, fallback, children } = props;
 
 	const start = document.createComment("jayjs-show-start");
@@ -122,7 +122,7 @@ export function Show<T>(props: ShowProps<T>): Node {
 		effect(update);
 	});
 
-	const fragment = document.createDocumentFragment();
+	const fragment: DocumentFragment = document.createDocumentFragment();
 	fragment.appendChild(start);
 	fragment.appendChild(end);
 	return fragment;
