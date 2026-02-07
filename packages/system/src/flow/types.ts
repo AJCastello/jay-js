@@ -23,7 +23,7 @@ export function resolveAccessor<T>(value: MaybeAccessor<T>): T {
 /**
  * JSX child element type
  */
-export type JSXElement = Node | string | number | boolean | null | undefined;
+export type JSXElement = Node | string | number | boolean | Promise<HTMLElement | DocumentFragment> | null | undefined;
 
 /**
  * Children can be a single element, array of elements, or a render function

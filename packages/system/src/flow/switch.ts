@@ -60,12 +60,12 @@ function normalizeToNode(value: unknown): Node {
  * </Switch>
  * ```
  */
-export function Match<T>(props: MatchProps<T>): MatchComponent<T> {
+export function Match<T>(props: MatchProps<T>): DocumentFragment {
 	return {
 		[MATCH_MARKER]: true,
 		when: props.when,
 		children: props.children,
-	};
+	} as unknown as DocumentFragment;
 }
 
 /**
