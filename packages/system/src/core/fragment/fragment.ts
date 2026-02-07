@@ -16,11 +16,15 @@ export function Fragment({ children, ...props }: IFragment): DocumentFragment {
 		});
 
 	if (Array.isArray(children)) {
-		children.forEach((item) => {
-			fragment.append(item);
-		});
+		children
+			.filter((item) => item !== null && item !== undefined && item !== false && item !== true)
+			.forEach((item) => {
+				fragment.append(item);
+			});
 	} else {
-		children && fragment.append(children);
+		if (children !== null && children !== undefined && children !== false && children !== true) {
+			fragment.append(children);
+		}
 	}
 
 	return fragment;
