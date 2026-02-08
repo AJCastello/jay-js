@@ -95,19 +95,14 @@ export type KeySelector<T> = keyof T | ((item: T, index: number) => string | num
  */
 export type EachProps<T extends object> = {
 	/**
-	 * Data source - array or reactive accessor returning array
+	 * Data source - reactive accessor returning array
 	 */
-	data: MaybeAccessor<T[] | readonly T[] | null | undefined>;
+	data: () => T[] | readonly T[] | null | undefined;
 
 	/**
 	 * Key property or function for tracking items
 	 */
 	key: KeySelector<T>;
-
-	/**
-	 * Fallback content when array is empty or null
-	 */
-	fallback?: JSXElement;
 
 	/**
 	 * Render function for each item

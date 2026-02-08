@@ -251,42 +251,6 @@ describe("Flow Control Components", () => {
 			expect(lis[2].textContent).toBe("C");
 		});
 
-		it("should render fallback when empty", async () => {
-			const items = state<{ id: number; name: string }[]>([]);
-
-			const node = Each({
-				data: () => items.value,
-				key: "id",
-				fallback: document.createTextNode("No items"),
-				children: (item) => {
-					const li = document.createElement("li");
-					li.textContent = item.name;
-					return li;
-				},
-			});
-
-			container.appendChild(node);
-			await waitForEffects();
-
-			expect(container.textContent).toBe("No items");
-		});
-
-		it("should render fallback when null", async () => {
-			const items = state<{ id: number }[] | null>(null);
-
-			const node = Each({
-				data: () => items.value,
-				key: "id",
-				fallback: document.createTextNode("Empty"),
-				children: (item) => document.createTextNode(String(item.id)),
-			});
-
-			container.appendChild(node);
-			await waitForEffects();
-
-			expect(container.textContent).toBe("Empty");
-		});
-
 		it("should support function key selector", async () => {
 			const items = state([
 				{ category: "a", sku: 1 },
