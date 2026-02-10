@@ -27,10 +27,10 @@
     }
   },
   "scripts": {
-    "prebuild": "rimraf ./dist",
-    "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
-    "build": "bun build src/index.ts src/jsx-runtime.ts src/jsx-dev-runtime.ts --outdir dist --target browser --format esm --external @jay-js/system && bun run build:types",
-    "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
+		"build": "bun run build:remove && bun build src/index.ts src/jsx-runtime.ts src/jsx-dev-runtime.ts --outdir dist --target browser --format esm --external @jay-js/system && bun run build:types && bun run build:clean",
+    "build:remove": "rimraf ./dist",
+		"build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
+    "build:clean": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write ./src",
