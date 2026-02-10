@@ -82,10 +82,10 @@
     }
   },
   "scripts": {
-    "prebuild": "rimraf ./dist",
+    "build": "bun run build:remove && bun tsc --skipLibCheck && bun run build:types && bun run build:clean",
+		"build:remove": "rimraf ./dist",
     "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
-    "build": "tsc --skipLibCheck",
-    "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
+		"build:clean": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write ./src",
@@ -123,7 +123,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.2.3",
     "@vitest/ui": "^4.0.4",
-    "jsdom": "^27.0.1",
+    "jsdom": "^28.0.0",
     "typescript": "^5.4.5",
     "vitest": "^4.0.4"
   },

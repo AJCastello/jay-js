@@ -18,9 +18,9 @@
   },
   "scripts": {
     "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
-    "prebuild": "rimraf ./dist",
-    "build": "bun build src/index.ts --outdir dist --target browser --format esm --external @jay-js/system && bun run build:types",
-    "postbuild": "cpy ./src/**/*.{css,styled} ./dist && clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
+    "build": "bun run build:remove && bun build src/index.ts --outdir dist --target browser --format esm --external @jay-js/system && bun run build:types",
+    "build:remove": "rimraf ./dist",
+    "build:clean": "cpy ./src/**/*.{css,styled} ./dist && clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write ./src",

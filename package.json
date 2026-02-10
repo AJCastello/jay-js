@@ -6,7 +6,7 @@
   "repository": "https://github.com/AJCastello/jay-js.git",
   "scripts": {
     "reset": "nx reset",
-    "build": "nx run-many -t build",
+    "build": "NX_SKIP_VSCODE_EXTENSION_INSTALL=true nx run-many -t build",
     "build:ui": "nx build @jay-js/ui",
     "build:system": "nx build @jay-js/system",
     "build:cli": "nx build @jay-js/cli",
