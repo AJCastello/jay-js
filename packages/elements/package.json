@@ -19,7 +19,7 @@
   "scripts": {
     "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
     "prebuild": "rimraf ./dist",
-    "build": "bun build src/index.ts --outdir dist --target browser --format esm --external @jay-js/system && npm run build:types",
+    "build": "bun build src/index.ts --outdir dist --target browser --format esm --external @jay-js/system && bun run build:types",
     "postbuild": "cpy ./src/**/*.{css,styled} ./dist && clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",

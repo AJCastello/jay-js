@@ -123,6 +123,7 @@ export class EditorIntegration {
 				const child = spawn(editorConfig.command, args, {
 					detached: true,
 					stdio: "ignore",
+					shell: true,
 				});
 
 				child.unref();

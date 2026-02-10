@@ -28,7 +28,7 @@
   "scripts": {
     "prebuild": "rimraf ./dist",
     "build:types": "tsc --emitDeclarationOnly --declaration --skipLibCheck",
-    "build": "bun build src/index.ts --outdir dist --target node --format esm --external gray-matter --external marked --external zod && bun build src/vite-plugin/index.ts --outdir dist/vite-plugin --target node --format esm && npm run build:types",
+    "build": "bun build src/index.ts --outdir dist --target node --format esm --external gray-matter --external marked --external zod && bun build src/vite-plugin/index.ts --outdir dist/vite-plugin --target node --format esm && bun run build:types",
     "postbuild": "clean-package && cpy ./package.json ./dist && cpy ./README.md ./dist && clean-package restore",
     "pub": "cd ./dist && npm publish --access public",
     "typecheck": "tsc --noEmit",

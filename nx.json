@@ -13,5 +13,8 @@
   "affected": {
     "defaultBase": "main"
   },
+  "cli": {
+    "analytics": false
+  },
   "nxCloudAccessToken": "ODNjN2EwNzYtNDQ1ZS00MTViLWI2ZWYtM2UzYjU1ODk5OGE0fHJlYWQtd3JpdGU="
 }
