@@ -4,6 +4,16 @@
 
 ### Changed
 
+- **BREAKING**: `handleToast` agora retorna um controller `{ show, dismiss, update }` em vez de uma função emitter.
+- `handleToast` aceita `maxVisible` para limitar toasts visíveis com fila automática (FIFO).
+- `show()` retorna um `id` único para cada toast, permitindo `dismiss(id)` e `update(id, options)` programáticos.
+- `dismiss()` sem argumento remove todos os toasts ativos e limpa a fila.
+- `update(id, { children, duration })` substitui o conteúdo ou redefine o timer de um toast ativo.
+- Tipos públicos exportados: `TToastItem`, `TToastControls`, `THandleToastConfig`.
+- `Toast` component usa `MutationObserver` em vez de `ResizeObserver` para auto-remoção quando vazio (corrige memory leak).
+
+### Changed
+
 - Migração do componente `Button` para TSX, removendo dependência direta do pacote de elements (legado).
 - `Button` não aceita mais `tag` customizável (sempre renderiza `<button>`).
 - Migração dos componentes básicos de formulário para TSX: `Checkbox`, `Radio`, `Range`, `FileInput`, `Select`, `TextArea`, `TextInput`, `Toggle`.

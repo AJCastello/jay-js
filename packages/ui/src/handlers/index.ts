@@ -1,3 +1,4 @@
+export type { THandleToastConfig, TToastControls, TToastItem } from "../components/toast/toast.types.js";
 export * from "./handle-drawer.js";
 /**
  * @deprecated Use handleDrawer instead. Will be removed in v5.0.0
@@ -5,7 +6,6 @@ export * from "./handle-drawer.js";
  */
 export { handleDrawer as useDrawer } from "./handle-drawer.js";
 export * from "./handle-modal.js";
-
 /**
  * @deprecated Use handleModal instead. Will be removed in v5.0.0
  * @see handleModal

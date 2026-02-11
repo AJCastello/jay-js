@@ -1,87 +1,143 @@
-import { Toast, type TToast } from "../components";
+import { Toast } from "../components";
+import type {
+	THandleToastConfig,
+	TToast,
+	TToastControls,
+	TToastHorizontal,
+	TToastItem,
+	TToastVertical,
+} from "../components/toast/toast.types";
 
-/**
- * Configuration options for the handleToast function
- */
-type THandleToast = {
-	/**
-	 * Optional ID of the toast container element
-	 * If provided, toast will be rendered in the element with this ID
-	 */
-	toastId?: string;
-	/**
-	 * @deprecated Use toastId instead
-	 */
-	for?: string;
+type TToastEntry = {
+	element: HTMLElement;
+	timer: ReturnType<typeof setTimeout> | null;
+	positionKey: string;
 };
 
-/**
- * A function to create and manage toast notifications
- *
- * @param props - Configuration options for the toast
- * @returns A function that creates and displays a toast notification
- * @throws Error if no toast container element is found
- */
-export function handleToast({ ...props }: THandleToast = {}) {
-	const toastContainerId = props.toastId || props.for;
-	const selector = toastContainerId ? `#${toastContainerId}` : ".toast-container";
-	const toastContainer = document.querySelector(selector);
+let toastCounter = 0;
 
-	if (!toastContainer) {
+function generateToastId(): string {
+	return `toast-${++toastCounter}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+export function handleToast(config: THandleToastConfig = {}): TToastControls {
+	const toastContainerId = config.toastId || config.for;
+	const selector = toastContainerId ? `#${toastContainerId}` : ".toast-container";
+	const containerEl = document.querySelector(selector);
+
+	if (!containerEl) {
 		throw new Error(`handleToast: No element found for selector: ${selector}`);
 	}
 
-	return ({ duration, vertical, horizontal, children, ...props }: TToast): void => {
-		const toastSettings = (toastContainer as HTMLDivElement).dataset;
+	const container = containerEl as HTMLDivElement;
+	const containerSettings = container.dataset;
 
-		if (!vertical) {
-			vertical = (toastSettings.vertical as TToast["vertical"]) || "toast-top";
-		}
-		if (!horizontal) {
-			horizontal = (toastSettings.horizontal as TToast["horizontal"]) || "toast-end";
-		}
-		if (!duration) {
-			duration = Number(toastSettings.duration) || 5000;
-		}
+	const defaults = {
+		duration: Number(containerSettings.duration) || config.defaults?.duration || 5000,
+		vertical: (containerSettings.vertical as TToastVertical) || config.defaults?.vertical || "toast-top",
+		horizontal: (containerSettings.horizontal as TToastHorizontal) || config.defaults?.horizontal || "toast-end",
+	};
 
-		const toastList = toastContainer.querySelectorAll(".toast");
-		let existingToast: Element | null = null;
+	const maxVisible = config.maxVisible ?? Number.POSITIVE_INFINITY;
+	const activeToasts = new Map<string, TToastEntry>();
+	const queue: Array<TToastItem & { _id: string }> = [];
 
-		if (toastList.length > 0) {
-			const toastListArray = Array.from(toastList);
-			existingToast =
-				toastListArray.find((toastItem) => {
-					return toastItem.classList.contains(vertical as string) && toastItem.classList.contains(horizontal as string);
-				}) || null;
-		}
+	function getOrCreateBucket(vertical: string, horizontal: string): HTMLElement {
+		const toastList = container.querySelectorAll(".toast");
+		const existing = Array.from(toastList).find(
+			(el) => el.classList.contains(vertical) && el.classList.contains(horizontal),
+		);
+		if (existing) return existing as HTMLElement;
 
-		if (existingToast) {
-			const currentToast = existingToast as HTMLDivElement;
-			if (children) {
-				const currentNode = children as HTMLElement;
-				currentToast.prepend(currentNode);
-				setTimeout(() => {
-					currentNode.remove();
-				}, duration);
-				return;
-			}
-		}
+		const bucket = Toast({ vertical, horizontal } as TToast);
+		container.appendChild(bucket);
+		return bucket;
+	}
 
-		const newToast = Toast({
-			...props,
-			duration,
-			vertical,
-			horizontal,
-			children,
-		});
+	function promoteFromQueue(): void {
+		if (queue.length === 0 || activeToasts.size >= maxVisible) return;
+		const next = queue.shift();
+		if (!next) return;
+		const { _id, ...options } = next;
+		showInternal(options, _id);
+	}
 
-		if (children) {
-			const currentNode = children as HTMLElement;
-			setTimeout(() => {
-				currentNode.remove();
+	function showInternal(options: TToastItem, id: string): void {
+		const vertical = options.vertical || defaults.vertical;
+		const horizontal = options.horizontal || defaults.horizontal;
+		const duration = options.duration ?? defaults.duration;
+		const positionKey = `${vertical} ${horizontal}`;
+
+		const bucket = getOrCreateBucket(vertical, horizontal);
+		const element = options.children;
+		bucket.prepend(element);
+
+		let timer: ReturnType<typeof setTimeout> | null = null;
+		if (duration > 0) {
+			timer = setTimeout(() => {
+				dismiss(id);
 			}, duration);
 		}
 
-		toastContainer.appendChild(newToast);
-	};
+		activeToasts.set(id, { element, timer, positionKey });
+	}
+
+	function show(options: TToastItem): string {
+		const id = options.id || generateToastId();
+
+		if (activeToasts.size >= maxVisible) {
+			queue.push({ ...options, _id: id });
+			return id;
+		}
+
+		showInternal(options, id);
+		return id;
+	}
+
+	function dismiss(id?: string): void {
+		if (!id) {
+			const ids = Array.from(activeToasts.keys());
+			for (const toastId of ids) {
+				dismiss(toastId);
+			}
+			queue.length = 0;
+			return;
+		}
+
+		const entry = activeToasts.get(id);
+		if (!entry) return;
+
+		if (entry.timer) clearTimeout(entry.timer);
+		entry.element.remove();
+		activeToasts.delete(id);
+
+		promoteFromQueue();
+	}
+
+	function update(id: string, options: Partial<TToastItem>): void {
+		const entry = activeToasts.get(id);
+		if (!entry) return;
+
+		if (options.children) {
+			const parent = entry.element.parentElement;
+			if (parent) {
+				parent.insertBefore(options.children, entry.element);
+				entry.element.remove();
+				entry.element = options.children;
+			}
+		}
+
+		if (options.duration !== undefined) {
+			if (entry.timer) clearTimeout(entry.timer);
+			if (options.duration > 0) {
+				entry.timer = setTimeout(() => {
+					dismiss(id);
+				}, options.duration);
+			} else {
+				entry.timer = null;
+			}
+		}
+	}
+
+	return { show, dismiss, update };
 }

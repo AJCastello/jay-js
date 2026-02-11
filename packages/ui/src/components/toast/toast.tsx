@@ -24,12 +24,13 @@ export function Toast({
 		</div>,
 	);
 
-	const resizeObserver = new ResizeObserver(() => {
+	const observer = new MutationObserver(() => {
 		if (!toast.firstChild) {
+			observer.disconnect();
 			toast.remove();
 		}
 	});
 
-	resizeObserver.observe(toast);
+	observer.observe(toast, { childList: true });
 	return toast;
 }
