@@ -4,10 +4,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 // terminal
-import { face } from "../../../../utils/terminal";
+import { face } from "../../../../utils/terminal.js";
 
 // modules
-import { parseMarkdown } from "./parse-markdown";
+import { parseMarkdown } from "./parse-markdown.js";
 
 export async function transformMarkdownFile(filePath: string) {
 	const markdownContent = await fs.readFile(filePath, "utf8");

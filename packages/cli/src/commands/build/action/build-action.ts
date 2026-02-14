@@ -1,10 +1,10 @@
 // types
 
 import inquirer, { type QuestionCollection } from "inquirer";
-import { faceChalk } from "../../../utils/terminal";
-import { initPrepare } from "../modules/prepare/init-prepare";
-import { initStatic } from "../modules/static/init-static";
-import type { TBuildCommandOptions } from "../types";
+import { faceChalk } from "../../../utils/terminal.js";
+import { initPrepare } from "../modules/prepare/init-prepare.js";
+import { initStatic } from "../modules/static/init-static.js";
+import type { TBuildCommandOptions } from "../types/index.js";
 
 export async function buildAction(options: TBuildCommandOptions) {
 	if (options.prepare) {

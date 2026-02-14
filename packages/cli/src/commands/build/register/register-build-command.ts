@@ -1,5 +1,5 @@
 import type { Command } from "commander";
-import { buildAction } from "../action/build-action";
+import { buildAction } from "../action/build-action.js";
 
 export function registerBuildCommand(program: Command) {
 	program

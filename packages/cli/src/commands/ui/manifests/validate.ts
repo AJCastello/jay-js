@@ -1,4 +1,4 @@
-import type { ComponentCategory, ComponentManifest, ComponentRegistry } from "./types";
+import type { ComponentCategory, ComponentManifest, ComponentRegistry } from "./types.js";
 
 /**
  * Validation utilities for Jay.js Component Manifest

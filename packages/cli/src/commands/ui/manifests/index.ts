@@ -5,7 +5,7 @@
  */
 
 // Component Registry
-export { componentRegistry } from "./components";
+export { componentRegistry } from "./components.js";
 // Types
 export type {
 	ComponentCategory,
@@ -14,8 +14,8 @@ export type {
 	ComponentManifest,
 	ComponentRegistry,
 	HandlerDependency,
-} from "./types";
-export type { ValidationIssue, ValidationResult } from "./validate";
+} from "./types.js";
+export type { ValidationIssue, ValidationResult } from "./validate.js";
 // Validation utilities
 export {
 	detectCircularDependencies,
@@ -24,4 +24,4 @@ export {
 	validateComponent,
 	validateDependencies,
 	validateRegistry,
-} from "./validate";
+} from "./validate.js";

@@ -1,5 +1,5 @@
-import { componentRegistry } from "../manifests/components";
-import type { ComponentRegistry, HandlerDependency } from "../manifests/types";
+import { componentRegistry } from "../manifests/components.js";
+import type { ComponentRegistry, HandlerDependency } from "../manifests/types.js";
 
 /**
  * Resultado da resolução de dependências

@@ -1,7 +1,7 @@
 import path from "node:path";
 import fs from "fs-extra";
 import { faceChalk, log } from "../../../utils/terminal.js";
-import type { HandlerDependency } from "../manifests/types";
+import type { HandlerDependency } from "../manifests/types.js";
 import { downloadFromGithub } from "../services/github-downloader.js";
 
 const GITHUB_REPO = "AJCastello/jay-js";

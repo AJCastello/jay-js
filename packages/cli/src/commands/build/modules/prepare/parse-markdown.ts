@@ -1,7 +1,7 @@
 // parsers
 import matter from "gray-matter";
 import { marked } from "marked";
-import { log } from "../../../../utils/terminal";
+import { log } from "../../../../utils/terminal.js";
 
 export async function parseMarkdown(src: string): Promise<Record<string, any>> {
 	try {

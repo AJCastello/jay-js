@@ -2,8 +2,8 @@ import path from "node:path";
 import degit from "degit";
 import fs from "fs-extra";
 import os from "os";
-import { toKebabCase } from "../../../utils/case";
-import { face, log } from "../../../utils/terminal";
+import { toKebabCase } from "../../../utils/case.js";
+import { face, log } from "../../../utils/terminal.js";
 
 export async function downloadTemplateFiles(templateId: string, projectName: string) {
 	const templatePath = `templates/${templateId}`;

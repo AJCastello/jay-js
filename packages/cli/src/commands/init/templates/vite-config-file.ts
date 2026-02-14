@@ -1,4 +1,4 @@
-import type { IJayJSCLIInitOptions } from "../types";
+import type { IJayJSCLIInitOptions } from "../types/index.js";
 
 function staticImports() {
 	return `import { jayJsViteStatic } from "@jay-js/static/vite-plugin";

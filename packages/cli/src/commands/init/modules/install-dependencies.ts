@@ -1,10 +1,10 @@
 // node
 import { execSync } from "node:child_process";
 // utils
-import { toKebabCase } from "../../../utils/case";
-import { log } from "../../../utils/terminal";
+import { toKebabCase } from "../../../utils/case.js";
+import { log } from "../../../utils/terminal.js";
 // types
-import type { IJayJSCLIInitOptions } from "../types";
+import type { IJayJSCLIInitOptions } from "../types/index.js";
 
 export function installDependencies(options: IJayJSCLIInitOptions) {
 	if (options.installDependencies !== "none") {

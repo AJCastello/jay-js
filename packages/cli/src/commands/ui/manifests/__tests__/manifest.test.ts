@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { componentRegistry } from "../components";
+import { componentRegistry } from "../components.js";
 import {
 	detectCircularDependencies,
 	formatValidationReport,
@@ -7,7 +7,7 @@ import {
 	validateComponent,
 	validateDependencies,
 	validateRegistry,
-} from "../validate";
+} from "../validate.js";
 
 describe("Component Manifest Validation", () => {
 	describe("validateRegistry", () => {

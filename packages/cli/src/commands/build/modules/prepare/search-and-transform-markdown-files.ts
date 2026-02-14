@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 // modules
-import { transformMarkdownFile } from "./transform-markdown-file";
+import { transformMarkdownFile } from "./transform-markdown-file.js";
 
 async function removeMarkdownFile(filePath: string) {
 	await fs.unlink(filePath);

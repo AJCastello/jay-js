@@ -1,7 +1,7 @@
 import path from "node:path";
 import fs from "fs-extra";
-import { jayJsOptions } from "../../../../options/jayjs-define-options";
-import { face, log } from "../../../../utils/terminal";
+import { jayJsOptions } from "../../../../options/jayjs-define-options.js";
+import { face, log } from "../../../../utils/terminal.js";
 
 export async function manageDirectories() {
 	try {

@@ -1,27 +1,32 @@
 {
-  "compilerOptions": {
-    "target": "ES6",
-    "module": "ESNext",
-    "lib": [
-      "ESNext",
-      "DOM"
-    ],
-    "moduleResolution": "Node",
-    "allowSyntheticDefaultImports": true,
-    "sourceMap": true,
-    "declaration": true,
-    "outDir": "./dist",
-    "strict": true,
-    "noImplicitAny": true,
-    "skipLibCheck": true,
-    "types": ["node"]
-  },
-  "include": ["./src/**/*","./src/index.ts"],
-  "exclude": [
-    "./node_modules",
-    "./dist",
-    "**/__tests__/**",
-    "**/*.test.ts",
-    "**/*.spec.ts"
-  ]
+	"compilerOptions": {
+		"target": "ES6",
+		"module": "NodeNext",
+		"lib": [
+			"ESNext",
+			"DOM"
+		],
+		"moduleResolution": "NodeNext",
+		"allowSyntheticDefaultImports": true,
+		"sourceMap": true,
+		"declaration": true,
+		"outDir": "./dist",
+		"strict": true,
+		"noImplicitAny": true,
+		"skipLibCheck": true,
+		"types": [
+			"node"
+		]
+	},
+	"include": [
+		"./src/**/*",
+		"./src/index.ts"
+	],
+	"exclude": [
+		"./node_modules",
+		"./dist",
+		"**/__tests__/**",
+		"**/*.test.ts",
+		"**/*.spec.ts"
+	]
 }

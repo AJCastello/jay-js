@@ -1,4 +1,4 @@
-import type { ComponentRegistry } from "./types";
+import type { ComponentRegistry } from "./types.js";
 
 /**
  * Jay.js UI Component Registry
