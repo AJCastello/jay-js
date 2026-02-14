@@ -1,3 +1,4 @@
+import { setDefaultDuration } from "../../handlers/handle-toast";
 import { Toast } from "../toast/toast";
 import type { ToasterProps } from "../toast/toast.types";
 
@@ -16,6 +17,8 @@ export function ToastContainer(props: ToasterProps = {}): HTMLElement {
 		classNames: props.classNames,
 		pauseWhenPageIsHidden: props.pauseWhenPageIsHidden !== undefined ? props.pauseWhenPageIsHidden : true,
 	};
+
+	setDefaultDuration(config.duration || 4000);
 
 	const toastElement = Toast(config);
 

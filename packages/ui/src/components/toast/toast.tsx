@@ -1,4 +1,4 @@
-import { expandedState, heightsState, toastsState } from "../../handlers/handle-toast";
+import { expandedState, heightsState, toast as toastApi, toastsState } from "../../handlers/handle-toast";
 import type { ToasterProps } from "./toast.types";
 import { ToastItem } from "./toast-item";
 import "./toast.css";
@@ -19,8 +19,10 @@ export function Toast(config: ToasterProps = {}): HTMLElement {
 	const heightsMap = new Map<string, number>();
 
 	const updateHeights = (id: string, height: number) => {
+		const current = heightsMap.get(id);
+		if (current === height) return;
 		heightsMap.set(id, height);
-		heightsState.set(new Map(heightsMap));
+		heightsState.set(new Map(heightsMap), { silent: true });
 	};
 
 	const dismissToast = (id: string) => {
@@ -32,6 +34,7 @@ export function Toast(config: ToasterProps = {}): HTMLElement {
 				heightsMap.delete(id);
 			}, 200);
 		}
+		toastApi.dismiss(id);
 	};
 
 	container.addEventListener("mouseenter", () => {
@@ -46,7 +49,6 @@ export function Toast(config: ToasterProps = {}): HTMLElement {
 
 	const render = () => {
 		const toasts = toastsState.get();
-		const heights = heightsState.get();
 		const expanded = expandedState.get();
 
 		const toastsToShow = toasts.slice(-visibleToasts);
@@ -71,72 +73,40 @@ export function Toast(config: ToasterProps = {}): HTMLElement {
 			}
 		}
 
-		const fragment = document.createDocumentFragment();
-		const toRender: HTMLElement[] = [];
-
 		for (let i = 0; i < toastsToShow.length; i++) {
-			const toast = toastsToShow[i];
-			const existingElement = container.querySelector(`[data-toast-id="${toast.id}"]`);
+			const t = toastsToShow[i];
+			const existingElement = container.querySelector(`[data-toast-id="${t.id}"]`);
 
 			if (!existingElement) {
 				const toastElement = ToastItem({
-					toast,
+					toast: t,
 					config,
 					index: i,
 					totalToasts: toastsToShow.length,
-					heights,
+					heights: heightsState.get(),
 					expanded,
 					onHeightUpdate: updateHeights,
 					onDismiss: dismissToast,
 				});
 
-				toastElement.dataset.toastId = toast.id;
-				toRender.push(toastElement);
+				toastElement.dataset.toastId = t.id;
+				container.appendChild(toastElement);
 			} else {
 				const htmlElement = existingElement as HTMLElement;
 				htmlElement.dataset.expanded = (expanded || i === toastsToShow.length - 1).toString();
-
-				if (i !== toastsToShow.length - 1) {
-					const offset = calculateOffset(i, heights, toast.id, toastsToShow);
-					htmlElement.style.setProperty("--offset-y", `${offset}px`);
-				} else {
-					htmlElement.style.removeProperty("--offset-y");
-				}
 			}
-		}
-
-		for (const element of toRender) {
-			fragment.appendChild(element);
-		}
-
-		if (fragment.hasChildNodes()) {
-			container.appendChild(fragment);
 		}
 	};
 
 	toastsState.sub("toast-renderer", render, true);
-	heightsState.sub("toast-heights-renderer", render);
 	expandedState.sub("toast-expanded-renderer", render);
 
 	observeRemoval(container, () => {
 		toastsState.unsub("toast-renderer");
-		heightsState.unsub("toast-heights-renderer");
 		expandedState.unsub("toast-expanded-renderer");
 	});
 
 	return container;
-}
-
-function calculateOffset(index: number, heights: Map<string, number>, _currentId: string, toasts: any[]): number {
-	let offset = 0;
-
-	for (let i = index + 1; i < toasts.length; i++) {
-		const toast = toasts[i];
-		const height = heights.get(toast.id) || 0;
-		offset += height + 8;
-	}
-
-	return offset * -1;
 }
 
 function observeRemoval(element: HTMLElement, callback: () => void): () => void {

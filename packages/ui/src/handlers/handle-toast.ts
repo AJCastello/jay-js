@@ -2,6 +2,7 @@ import { state } from "@jay-js/system";
 import type { ExternalToast, PromiseData, PromiseT, ToastT } from "../components/toast/toast.types";
 
 let toastCounter = 0;
+let globalDefaultDuration = 4000;
 
 function generateToastId(): string {
 	return `toast-${Date.now()}-${++toastCounter}`;
@@ -13,18 +14,23 @@ const expandedState = state<boolean>(false);
 
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 
+function setDefaultDuration(duration: number) {
+	globalDefaultDuration = duration;
+}
+
 function addToast(data: Omit<ToastT, "id" | "createdAt"> & { id?: string }): string {
 	const id = data.id || generateToastId();
-	const toast: ToastT = {
+	const duration = data.duration !== undefined ? data.duration : globalDefaultDuration;
+	const newToast: ToastT = {
 		...data,
 		id,
+		duration,
 		createdAt: Date.now(),
 	};
 
-	toastsState.set((toasts) => [...toasts, toast]);
+	toastsState.set((toasts) => [...toasts, newToast]);
 
-	if (toast.duration !== 0 && toast.duration !== undefined) {
-		const duration = toast.duration || 4000;
+	if (duration > 0) {
 		const timer = setTimeout(() => {
 			dismissToast(id);
 		}, duration);
@@ -42,11 +48,13 @@ function dismissToast(id: string): void {
 	}
 
 	toastsState.set((toasts) => toasts.filter((t) => t.id !== id));
-	heightsState.set((heights) => {
-		const newHeights = new Map(heights);
+
+	const currentHeights = heightsState.get();
+	if (currentHeights.has(id)) {
+		const newHeights = new Map(currentHeights);
 		newHeights.delete(id);
-		return newHeights;
-	});
+		heightsState.set(newHeights, { silent: true });
+	}
 }
 
 function updateToast(id: string, data: Partial<ToastT>): void {
@@ -62,7 +70,7 @@ function updateToast(id: string, data: Partial<ToastT>): void {
 						timers.delete(id);
 					}
 
-					if (data.duration !== 0) {
+					if (data.duration > 0) {
 						const timer = setTimeout(() => {
 							dismissToast(id);
 						}, data.duration);
@@ -193,5 +201,5 @@ toast.dismiss = (id?: string): void => {
 	dismissToast(id);
 };
 
-export { toast, toastsState, heightsState, expandedState };
+export { toast, toastsState, heightsState, expandedState, setDefaultDuration };
 export type { ExternalToast, ToasterProps, ToastT } from "../components/toast/toast.types";

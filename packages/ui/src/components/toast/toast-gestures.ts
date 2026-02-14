@@ -129,6 +129,8 @@ export function setupSwipeHandlers(element: HTMLElement, onDismiss: () => void):
 
 	const onMouseDown = (e: MouseEvent) => {
 		if (e.button !== 0) return;
+		const target = e.target as HTMLElement;
+		if (target.closest("button, a, [role='button'], input, select, textarea")) return;
 		handleStart(e.clientX, e.clientY);
 	};
 
