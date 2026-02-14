@@ -1,29 +1,32 @@
-import { cn } from "../../utils";
-import type { TToast } from "../toast/toast.types";
+import { Toast } from "../toast/toast";
+import type { ToasterProps } from "../toast/toast.types";
 
-export function ToastContainer({
-	className,
-	horizontal = "toast-end",
-	vertical = "toast-top",
-	duration = 5000,
-	asChild = false,
-	dataset,
-	children,
-	...props
-}: TToast = {}) {
-	const containerClassName = cn("toast-container", className);
-	const extraDataset = typeof dataset === "function" ? dataset() : dataset;
-	const mergedDataset = {
-		horizontal: horizontal || "",
-		vertical: vertical || "",
-		duration: duration.toString() || "",
-		asChild: asChild ? "true" : "false",
-		...(extraDataset ?? {}),
+export function ToastContainer(props: ToasterProps = {}): HTMLElement {
+	const config: ToasterProps = {
+		position: props.position || "top-right",
+		richColors: props.richColors !== undefined ? props.richColors : false,
+		expand: props.expand !== undefined ? props.expand : false,
+		duration: props.duration || 4000,
+		visibleToasts: props.visibleToasts || 3,
+		closeButton: props.closeButton !== undefined ? props.closeButton : true,
+		className: props.className,
+		style: props.style,
+		offset: props.offset,
+		theme: props.theme || "system",
+		classNames: props.classNames,
+		pauseWhenPageIsHidden: props.pauseWhenPageIsHidden !== undefined ? props.pauseWhenPageIsHidden : true,
 	};
 
-	return (
-		<div {...(props as any)} className={containerClassName} dataset={mergedDataset}>
-			{children}
-		</div>
-	);
+	const toastElement = Toast(config);
+
+	let container = document.querySelector(".jayjs-toaster-root");
+	if (!container) {
+		container = document.createElement("div");
+		container.className = "jayjs-toaster-root";
+		document.body.appendChild(container);
+	}
+
+	container.appendChild(toastElement);
+
+	return toastElement;
 }

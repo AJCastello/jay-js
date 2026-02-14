@@ -1,143 +1,197 @@
-import { Toast } from "../components";
-import type {
-	THandleToastConfig,
-	TToast,
-	TToastControls,
-	TToastHorizontal,
-	TToastItem,
-	TToastVertical,
-} from "../components/toast/toast.types";
-
-type TToastEntry = {
-	element: HTMLElement;
-	timer: ReturnType<typeof setTimeout> | null;
-	positionKey: string;
-};
+import { state } from "@jay-js/system";
+import type { ExternalToast, PromiseData, PromiseT, ToastT } from "../components/toast/toast.types";
 
 let toastCounter = 0;
 
 function generateToastId(): string {
-	return `toast-${++toastCounter}-${Math.random().toString(36).slice(2, 7)}`;
+	return `toast-${Date.now()}-${++toastCounter}`;
 }
 
-export function handleToast(config: THandleToastConfig = {}): TToastControls {
-	const toastContainerId = config.toastId || config.for;
-	const selector = toastContainerId ? `#${toastContainerId}` : ".toast-container";
-	const containerEl = document.querySelector(selector);
+const toastsState = state<ToastT[]>([]);
+const heightsState = state<Map<string, number>>(new Map());
+const expandedState = state<boolean>(false);
 
-	if (!containerEl) {
-		throw new Error(`handleToast: No element found for selector: ${selector}`);
-	}
+const timers = new Map<string, ReturnType<typeof setTimeout>>();
 
-	const container = containerEl as HTMLDivElement;
-	const containerSettings = container.dataset;
-
-	const defaults = {
-		duration: Number(containerSettings.duration) || config.defaults?.duration || 5000,
-		vertical: (containerSettings.vertical as TToastVertical) || config.defaults?.vertical || "toast-top",
-		horizontal: (containerSettings.horizontal as TToastHorizontal) || config.defaults?.horizontal || "toast-end",
+function addToast(data: Omit<ToastT, "id" | "createdAt"> & { id?: string }): string {
+	const id = data.id || generateToastId();
+	const toast: ToastT = {
+		...data,
+		id,
+		createdAt: Date.now(),
 	};
 
-	const maxVisible = config.maxVisible ?? Number.POSITIVE_INFINITY;
-	const activeToasts = new Map<string, TToastEntry>();
-	const queue: Array<TToastItem & { _id: string }> = [];
+	toastsState.set((toasts) => [...toasts, toast]);
 
-	function getOrCreateBucket(vertical: string, horizontal: string): HTMLElement {
-		const toastList = container.querySelectorAll(".toast");
-		const existing = Array.from(toastList).find(
-			(el) => el.classList.contains(vertical) && el.classList.contains(horizontal),
-		);
-		if (existing) return existing as HTMLElement;
-
-		const bucket = Toast({ vertical, horizontal } as TToast);
-		container.appendChild(bucket);
-		return bucket;
+	if (toast.duration !== 0 && toast.duration !== undefined) {
+		const duration = toast.duration || 4000;
+		const timer = setTimeout(() => {
+			dismissToast(id);
+		}, duration);
+		timers.set(id, timer);
 	}
 
-	function promoteFromQueue(): void {
-		if (queue.length === 0 || activeToasts.size >= maxVisible) return;
-		const next = queue.shift();
-		if (!next) return;
-		const { _id, ...options } = next;
-		showInternal(options, _id);
-	}
-
-	function showInternal(options: TToastItem, id: string): void {
-		const vertical = options.vertical || defaults.vertical;
-		const horizontal = options.horizontal || defaults.horizontal;
-		const duration = options.duration ?? defaults.duration;
-		const positionKey = `${vertical} ${horizontal}`;
-
-		const bucket = getOrCreateBucket(vertical, horizontal);
-		const element = options.children;
-		bucket.prepend(element);
-
-		let timer: ReturnType<typeof setTimeout> | null = null;
-		if (duration > 0) {
-			timer = setTimeout(() => {
-				dismiss(id);
-			}, duration);
-		}
-
-		activeToasts.set(id, { element, timer, positionKey });
-	}
-
-	function show(options: TToastItem): string {
-		const id = options.id || generateToastId();
-
-		if (activeToasts.size >= maxVisible) {
-			queue.push({ ...options, _id: id });
-			return id;
-		}
-
-		showInternal(options, id);
-		return id;
-	}
-
-	function dismiss(id?: string): void {
-		if (!id) {
-			const ids = Array.from(activeToasts.keys());
-			for (const toastId of ids) {
-				dismiss(toastId);
-			}
-			queue.length = 0;
-			return;
-		}
-
-		const entry = activeToasts.get(id);
-		if (!entry) return;
-
-		if (entry.timer) clearTimeout(entry.timer);
-		entry.element.remove();
-		activeToasts.delete(id);
-
-		promoteFromQueue();
-	}
-
-	function update(id: string, options: Partial<TToastItem>): void {
-		const entry = activeToasts.get(id);
-		if (!entry) return;
-
-		if (options.children) {
-			const parent = entry.element.parentElement;
-			if (parent) {
-				parent.insertBefore(options.children, entry.element);
-				entry.element.remove();
-				entry.element = options.children;
-			}
-		}
-
-		if (options.duration !== undefined) {
-			if (entry.timer) clearTimeout(entry.timer);
-			if (options.duration > 0) {
-				entry.timer = setTimeout(() => {
-					dismiss(id);
-				}, options.duration);
-			} else {
-				entry.timer = null;
-			}
-		}
-	}
-
-	return { show, dismiss, update };
+	return id;
 }
+
+function dismissToast(id: string): void {
+	const timer = timers.get(id);
+	if (timer) {
+		clearTimeout(timer);
+		timers.delete(id);
+	}
+
+	toastsState.set((toasts) => toasts.filter((t) => t.id !== id));
+	heightsState.set((heights) => {
+		const newHeights = new Map(heights);
+		newHeights.delete(id);
+		return newHeights;
+	});
+}
+
+function updateToast(id: string, data: Partial<ToastT>): void {
+	toastsState.set((toasts) =>
+		toasts.map((t) => {
+			if (t.id === id) {
+				const updated = { ...t, ...data };
+
+				if (data.duration !== undefined) {
+					const existingTimer = timers.get(id);
+					if (existingTimer) {
+						clearTimeout(existingTimer);
+						timers.delete(id);
+					}
+
+					if (data.duration !== 0) {
+						const timer = setTimeout(() => {
+							dismissToast(id);
+						}, data.duration);
+						timers.set(id, timer);
+					}
+				}
+
+				return updated;
+			}
+			return t;
+		}),
+	);
+}
+
+function toast(message: string | HTMLElement, data?: ExternalToast): string {
+	return addToast({
+		type: "default",
+		message,
+		...data,
+	});
+}
+
+toast.success = (message: string | HTMLElement, data?: ExternalToast): string => {
+	return addToast({
+		type: "success",
+		message,
+		...data,
+	});
+};
+
+toast.error = (message: string | HTMLElement, data?: ExternalToast): string => {
+	return addToast({
+		type: "error",
+		message,
+		...data,
+	});
+};
+
+toast.warning = (message: string | HTMLElement, data?: ExternalToast): string => {
+	return addToast({
+		type: "warning",
+		message,
+		...data,
+	});
+};
+
+toast.info = (message: string | HTMLElement, data?: ExternalToast): string => {
+	return addToast({
+		type: "info",
+		message,
+		...data,
+	});
+};
+
+toast.loading = (message: string | HTMLElement, data?: ExternalToast): string => {
+	return addToast({
+		type: "loading",
+		message,
+		duration: 0,
+		...data,
+	});
+};
+
+toast.promise = <T>(promise: PromiseT<T>, data: PromiseData<T>, options?: ExternalToast): Promise<T> => {
+	const id = addToast({
+		type: "loading",
+		message: data.loading || "Loading...",
+		duration: 0,
+		promise: true,
+		...options,
+	});
+
+	const promiseToResolve = typeof promise === "function" ? promise() : promise;
+
+	promiseToResolve
+		.then((response) => {
+			const successMessage = typeof data.success === "function" ? data.success(response) : data.success || "Success!";
+
+			const successDescription =
+				data.description && typeof data.description === "function" ? data.description(response) : data.description;
+
+			updateToast(id, {
+				type: "success",
+				message: successMessage,
+				description: successDescription,
+				duration: options?.duration || 4000,
+			});
+		})
+		.catch((error) => {
+			const errorMessage = typeof data.error === "function" ? data.error(error) : data.error || "Error occurred";
+
+			const errorDescription =
+				data.description && typeof data.description === "function" ? data.description(error) : data.description;
+
+			updateToast(id, {
+				type: "error",
+				message: errorMessage,
+				description: errorDescription,
+				duration: options?.duration || 4000,
+			});
+		})
+		.finally(() => {
+			if (data.finally) {
+				void data.finally();
+			}
+		});
+
+	return promiseToResolve;
+};
+
+toast.custom = (jsx: HTMLElement, data?: ExternalToast): string => {
+	return addToast({
+		type: "default",
+		message: "",
+		jsx,
+		...data,
+	});
+};
+
+toast.dismiss = (id?: string): void => {
+	if (!id) {
+		const allIds = toastsState.get().map((t) => t.id);
+		for (const toastId of allIds) {
+			dismissToast(toastId);
+		}
+		return;
+	}
+	dismissToast(id);
+};
+
+export { toast, toastsState, heightsState, expandedState };
+export type { ExternalToast, ToasterProps, ToastT } from "../components/toast/toast.types";

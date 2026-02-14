@@ -1,0 +1,212 @@
+@keyframes toast-enter {
+	from {
+		opacity: 0;
+		transform: translateY(-100%) scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes toast-enter-bottom {
+	from {
+		opacity: 0;
+		transform: translateY(100%) scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes toast-exit {
+	from {
+		opacity: 1;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+}
+
+@keyframes toast-swipe-out {
+	to {
+		transform: translateX(var(--swipe-end-x));
+		opacity: 0;
+	}
+}
+
+.jayjs-toast-container {
+	position: fixed;
+	z-index: 9999;
+	pointer-events: none;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	max-width: 100%;
+	width: fit-content;
+}
+
+.jayjs-toast-container[data-position="top-left"] {
+	top: 1rem;
+	left: 1rem;
+}
+
+.jayjs-toast-container[data-position="top-center"] {
+	top: 1rem;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.jayjs-toast-container[data-position="top-right"] {
+	top: 1rem;
+	right: 1rem;
+}
+
+.jayjs-toast-container[data-position="bottom-left"] {
+	bottom: 1rem;
+	left: 1rem;
+}
+
+.jayjs-toast-container[data-position="bottom-center"] {
+	bottom: 1rem;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.jayjs-toast-container[data-position="bottom-right"] {
+	bottom: 1rem;
+	right: 1rem;
+}
+
+.jayjs-toast {
+	@apply relative pointer-events-auto min-w-[20rem] max-w-[28rem] rounded-lg shadow-lg;
+	@apply transition-all duration-300 ease-out;
+	animation: toast-enter 0.3s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+	touch-action: pan-y;
+	user-select: none;
+}
+
+.jayjs-toast[data-position^="bottom"] {
+	animation: toast-enter-bottom 0.3s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+}
+
+.jayjs-toast[data-removing="true"] {
+	animation: toast-exit 0.2s ease-out forwards;
+}
+
+.jayjs-toast[data-swiping="true"] {
+	transition: none;
+}
+
+.jayjs-toast[data-expanded="true"] {
+	@apply shadow-xl;
+}
+
+.jayjs-toast:not(:last-child) {
+	@apply opacity-90;
+}
+
+.jayjs-toast:not(:last-child):not([data-expanded="true"]) {
+	transform: scale(0.97) translateY(var(--offset-y, 0));
+}
+
+.jayjs-toast-content {
+	@apply flex items-start gap-3 p-4;
+}
+
+.jayjs-toast-icon {
+	@apply flex-shrink-0 mt-0.5;
+}
+
+.jayjs-toast-text {
+	@apply flex-1 min-w-0;
+}
+
+.jayjs-toast-title {
+	@apply text-sm font-semibold leading-5;
+}
+
+.jayjs-toast-description {
+	@apply text-sm leading-5 mt-1 opacity-90;
+}
+
+.jayjs-toast-actions {
+	@apply flex gap-2 mt-3;
+}
+
+.jayjs-toast-action-button,
+.jayjs-toast-cancel-button {
+	@apply px-3 py-1.5 text-sm font-medium rounded-md;
+	@apply transition-colors duration-200;
+	@apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.jayjs-toast-action-button {
+	@apply bg-white text-gray-900 hover:bg-gray-100;
+	@apply focus:ring-gray-500;
+}
+
+.jayjs-toast-cancel-button {
+	@apply bg-transparent text-current hover:bg-white/10;
+	@apply focus:ring-white/50;
+}
+
+.jayjs-toast-close {
+	@apply absolute top-2 right-2 p-1.5 rounded-md;
+	@apply text-current opacity-60 hover:opacity-100;
+	@apply transition-opacity duration-200;
+	@apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-current;
+}
+
+.jayjs-toast[data-type="success"] {
+	@apply bg-success text-success-content;
+}
+
+.jayjs-toast[data-type="error"] {
+	@apply bg-error text-error-content;
+}
+
+.jayjs-toast[data-type="warning"] {
+	@apply bg-warning text-warning-content;
+}
+
+.jayjs-toast[data-type="info"] {
+	@apply bg-info text-info-content;
+}
+
+.jayjs-toast[data-type="default"],
+.jayjs-toast[data-type="loading"] {
+	@apply bg-base-100 text-base-content border border-base-300;
+}
+
+.jayjs-toast[data-rich-colors="true"][data-type="success"] {
+	@apply bg-green-600 text-white;
+}
+
+.jayjs-toast[data-rich-colors="true"][data-type="error"] {
+	@apply bg-red-600 text-white;
+}
+
+.jayjs-toast[data-rich-colors="true"][data-type="warning"] {
+	@apply bg-yellow-500 text-white;
+}
+
+.jayjs-toast[data-rich-colors="true"][data-type="info"] {
+	@apply bg-blue-600 text-white;
+}
+
+@media (max-width: 640px) {
+	.jayjs-toast-container {
+		left: 1rem !important;
+		right: 1rem !important;
+		transform: none !important;
+		max-width: calc(100% - 2rem);
+	}
+
+	.jayjs-toast {
+		@apply min-w-0 max-w-full;
+	}
+}
