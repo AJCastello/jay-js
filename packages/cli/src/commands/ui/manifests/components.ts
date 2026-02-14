@@ -731,46 +731,50 @@ export const componentRegistry: ComponentRegistry = {
 
 		toast: {
 			name: "toast",
-			description: "Notificação temporária",
-			category: "feedback",
-			type: "primary",
-			dependencies: {
-				components: ["toast-container"],
-				handlers: [
-					{
-						name: "handle-toast",
-						description: "Criação e controle de notificações toast",
-						prompt: true,
-					},
-				],
-				utils: ["cn"],
-				npm: ["clsx", "tailwind-merge"],
-			},
-			files: {
-				component: "toast/toast.tsx",
-				types: "toast/toast.types.ts",
-				index: "toast/index.ts",
-			},
-			version: "1.0.0",
-			docs: "https://jay-js.dev/docs/components/toast",
+		description: "Sistema de notificações com suporte a promises, swipe-to-dismiss e rich features",
+		category: "feedback",
+		type: "primary",
+		dependencies: {
+			components: ["toast-container"],
+			handlers: [
+				{
+					name: "handle-toast",
+					description: "API principal para criação de toasts (toast.success, toast.error, toast.promise, etc)",
+					prompt: true,
+				},
+			],
+			utils: ["cn"],
+			npm: ["clsx", "tailwind-merge", "@jay-js/system"],
 		},
-
-		"toast-container": {
-			name: "toast-container",
-			description: "Container para múltiplos toasts",
-			category: "feedback",
-			type: "sub",
-			dependencies: {
-				utils: ["cn"],
-			},
-			files: {
-				component: "toast-container/toast-container.tsx",
-				types: "toast-container/toast-container.types.ts",
-				index: "toast-container/index.ts",
-			},
-			version: "1.0.0",
+		files: {
+			component: "toast/toast.tsx",
+			types: "toast/toast.types.ts",
+			index: "toast/index.ts",
+			auxiliary: [
+				"toast/toast-icons.tsx",
+				"toast/toast-item.tsx",
+				"toast/toast-gestures.ts",
+				"toast/toast.css",
+			],
 		},
+		version: "2.0.0",
+		docs: "https://jay-js.dev/docs/components/toast",
+	},
 
+	"toast-container": {
+		name: "toast-container",
+		description: "Container para renderização de toasts com estado global reativo",
+		category: "feedback",
+		type: "sub",
+		dependencies: {
+			components: ["toast"],
+			npm: ["@jay-js/system"],
+		},
+		files: {
+			component: "toast-container/toast-container.tsx",
+			index: "toast-container/index.ts",
+		},
+		version: "2.0.0",
 		loading: {
 			name: "loading",
 			description: "Indicador de carregamento",
