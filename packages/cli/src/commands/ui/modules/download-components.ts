@@ -2,15 +2,14 @@ import path from "node:path";
 import fs from "fs-extra";
 import { faceChalk, log } from "../../../utils/terminal.js";
 import { downloadFromGithub } from "../services/github-downloader.js";
-import { validateComponent } from "../utils/validate-component.js";
+import { downloadHandlers } from "./download-handlers.js";
+import { downloadUtils } from "./download-utils.js";
 import {
-	resolveDependencies,
 	formatDependencyTree,
 	getResolutionStats,
 	type ResolutionOptions,
+	resolveDependencies,
 } from "./resolve-dependencies.js";
-import { downloadHandlers } from "./download-handlers.js";
-import { downloadUtils } from "./download-utils.js";
 
 const GITHUB_REPO = "AJCastello/jay-js";
 const GITHUB_BRANCH = "main";
@@ -58,12 +57,7 @@ export async function downloadComponents(
 	componentNames: string[],
 	options: DownloadOptions = {},
 ): Promise<DownloadResult> {
-	const {
-		dryRun = false,
-		showTree = true,
-		includeOptional = false,
-		componentsOnly = false,
-	} = options;
+	const { dryRun = false, showTree = true, includeOptional = false, componentsOnly = false } = options;
 
 	// Resolver dependências
 	log`{cyan 📦} Resolvendo dependências...`;
@@ -138,10 +132,7 @@ export async function downloadComponents(
 			log`{green ✓} Componente {cyan ${component}} instalado`;
 			result.components.downloaded.push(component);
 		} catch (error) {
-			console.error(
-				faceChalk`{red ✗} Falha ao instalar componente ${component}:`,
-				error,
-			);
+			console.error(faceChalk`{red ✗} Falha ao instalar componente ${component}:`, error);
 			result.components.failed.push(component);
 		}
 	}

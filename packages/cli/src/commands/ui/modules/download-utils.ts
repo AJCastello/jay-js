@@ -31,10 +31,7 @@ export interface UtilsDownloadResult {
  * const result = await downloadUtils(['cn']);
  * ```
  */
-export async function downloadUtils(
-	utils: string[],
-	targetDir?: string,
-): Promise<UtilsDownloadResult> {
+export async function downloadUtils(utils: string[], targetDir?: string): Promise<UtilsDownloadResult> {
 	// Usar src/lib como diretório padrão (convenção comum)
 	const utilsDir = targetDir || path.join(process.cwd(), "src", "lib");
 
@@ -72,10 +69,7 @@ export async function downloadUtils(
 			log`{green ✓} Utilitário {cyan ${util}} instalado`;
 			result.downloaded.push(util);
 		} catch (error) {
-			console.error(
-				faceChalk`{red ✗} Falha ao instalar utilitário ${util}:`,
-				error,
-			);
+			console.error(faceChalk`{red ✗} Falha ao instalar utilitário ${util}:`, error);
 			result.failed.push(util);
 		}
 	}
@@ -86,10 +80,7 @@ export async function downloadUtils(
 /**
  * Verifica se um utilitário existe no projeto
  */
-export async function utilExists(
-	utilName: string,
-	targetDir?: string,
-): Promise<boolean> {
+export async function utilExists(utilName: string, targetDir?: string): Promise<boolean> {
 	const utilsDir = targetDir || path.join(process.cwd(), "src", "lib");
 	const utilPath = path.join(utilsDir, `${utilName}.ts`);
 	return await fs.pathExists(utilPath);
@@ -98,9 +89,7 @@ export async function utilExists(
 /**
  * Lista todos os utilitários instalados no projeto
  */
-export async function listInstalledUtils(
-	targetDir?: string,
-): Promise<string[]> {
+export async function listInstalledUtils(targetDir?: string): Promise<string[]> {
 	const utilsDir = targetDir || path.join(process.cwd(), "src", "lib");
 
 	if (!(await fs.pathExists(utilsDir))) {
@@ -108,9 +97,7 @@ export async function listInstalledUtils(
 	}
 
 	const files = await fs.readdir(utilsDir);
-	return files
-		.filter((file) => file.endsWith(".ts"))
-		.map((file) => file.replace(".ts", ""));
+	return files.filter((file) => file.endsWith(".ts")).map((file) => file.replace(".ts", ""));
 }
 
 /**

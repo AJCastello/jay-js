@@ -1,7 +1,7 @@
 import path from "node:path";
 import fs from "fs-extra";
-import type { HandlerDependency } from "../manifests/types";
 import { faceChalk, log } from "../../../utils/terminal.js";
+import type { HandlerDependency } from "../manifests/types";
 import { downloadFromGithub } from "../services/github-downloader.js";
 
 const GITHUB_REPO = "AJCastello/jay-js";
@@ -74,10 +74,7 @@ export async function downloadHandlers(
 			log`{green ✓} Handler {cyan ${handler.name}} instalado`;
 			result.downloaded.push(handler.name);
 		} catch (error) {
-			console.error(
-				faceChalk`{red ✗} Falha ao instalar handler ${handler.name}:`,
-				error,
-			);
+			console.error(faceChalk`{red ✗} Falha ao instalar handler ${handler.name}:`, error);
 			result.failed.push(handler.name);
 		}
 	}
@@ -88,10 +85,7 @@ export async function downloadHandlers(
 /**
  * Verifica se um handler existe no projeto
  */
-export async function handlerExists(
-	handlerName: string,
-	targetDir?: string,
-): Promise<boolean> {
+export async function handlerExists(handlerName: string, targetDir?: string): Promise<boolean> {
 	const handlersDir = targetDir || path.join(process.cwd(), "src", "handlers");
 	const handlerPath = path.join(handlersDir, `${handlerName}.ts`);
 	return await fs.pathExists(handlerPath);
@@ -100,9 +94,7 @@ export async function handlerExists(
 /**
  * Lista todos os handlers instalados no projeto
  */
-export async function listInstalledHandlers(
-	targetDir?: string,
-): Promise<string[]> {
+export async function listInstalledHandlers(targetDir?: string): Promise<string[]> {
 	const handlersDir = targetDir || path.join(process.cwd(), "src", "handlers");
 
 	if (!(await fs.pathExists(handlersDir))) {
@@ -110,9 +102,7 @@ export async function listInstalledHandlers(
 	}
 
 	const files = await fs.readdir(handlersDir);
-	return files
-		.filter((file) => file.endsWith(".ts"))
-		.map((file) => file.replace(".ts", ""));
+	return files.filter((file) => file.endsWith(".ts")).map((file) => file.replace(".ts", ""));
 }
 
 /**
@@ -121,9 +111,7 @@ export async function listInstalledHandlers(
  * @param handlers - Handlers com prompt habilitado
  * @returns Handlers confirmados pelo usuário
  */
-export async function promptOptionalHandlers(
-	handlers: HandlerDependency[],
-): Promise<HandlerDependency[]> {
+export async function promptOptionalHandlers(handlers: HandlerDependency[]): Promise<HandlerDependency[]> {
 	// Por enquanto, retorna todos (implementação futura com inquirer)
 	// TODO: Implementar prompt interativo com inquirer
 	return handlers.filter((h) => h.prompt);

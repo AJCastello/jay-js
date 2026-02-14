@@ -28,6 +28,8 @@ export interface ComponentFiles {
 	types: string;
 	/** Path to the index export file (e.g., "modal/index.ts") */
 	index: string;
+	/** Optional array of auxiliary files (e.g., helper components, styles, utilities) */
+	auxiliary?: string[];
 }
 
 /**

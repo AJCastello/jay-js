@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-	resolveDependencies,
-	formatDependencyTree,
-	getResolutionStats,
-	type ResolutionOptions,
-} from "../resolve-dependencies";
 import { componentRegistry } from "../../manifests/components";
+import { formatDependencyTree, getResolutionStats, resolveDependencies } from "../resolve-dependencies";
 
 describe("Dependency Resolution System", () => {
 	describe("resolveDependencies", () => {

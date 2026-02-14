@@ -26,9 +26,7 @@ describe("Component Manifest Validation", () => {
 			expect(componentRegistry.lastUpdated).toBeDefined();
 
 			// Não deve ter erros relacionados a estrutura
-			const structureErrors = result.issues.filter(
-				(i) => i.category === "structure" && i.severity === "error",
-			);
+			const structureErrors = result.issues.filter((i) => i.category === "structure" && i.severity === "error");
 			expect(structureErrors).toHaveLength(0);
 		});
 
@@ -49,11 +47,7 @@ describe("Component Manifest Validation", () => {
 
 		it("deve validar sub-componente válido", () => {
 			const manifest = componentRegistry.components["card-title"];
-			const issues = validateComponent(
-				"card-title",
-				manifest,
-				componentRegistry,
-			);
+			const issues = validateComponent("card-title", manifest, componentRegistry);
 
 			const errors = issues.filter((i) => i.severity === "error");
 			expect(errors).toHaveLength(0);
@@ -68,9 +62,7 @@ describe("Component Manifest Validation", () => {
 		});
 
 		it("deve validar que todos os componentes têm arquivos corretos", () => {
-			for (const [name, manifest] of Object.entries(
-				componentRegistry.components,
-			)) {
+			for (const [_name, manifest] of Object.entries(componentRegistry.components)) {
 				expect(manifest.files.component).toMatch(/\.tsx$/);
 				expect(manifest.files.types).toMatch(/\.types\.ts$/);
 				expect(manifest.files.index).toMatch(/index\.ts$/);
@@ -116,9 +108,7 @@ describe("Component Manifest Validation", () => {
 		});
 
 		it("deve validar que dependências de componentes existem", () => {
-			for (const [name, manifest] of Object.entries(
-				componentRegistry.components,
-			)) {
+			for (const [_name, manifest] of Object.entries(componentRegistry.components)) {
 				if (manifest.dependencies?.components) {
 					for (const dep of manifest.dependencies.components) {
 						expect(componentRegistry.components[dep]).toBeDefined();
@@ -128,9 +118,7 @@ describe("Component Manifest Validation", () => {
 		});
 
 		it("deve validar que todos os componentes usam utilitário cn", () => {
-			for (const [name, manifest] of Object.entries(
-				componentRegistry.components,
-			)) {
+			for (const [_name, manifest] of Object.entries(componentRegistry.components)) {
 				expect(manifest.dependencies?.utils).toContain("cn");
 			}
 		});
@@ -147,23 +135,17 @@ describe("Component Manifest Validation", () => {
 
 	describe("Component Structure", () => {
 		it("deve ter 42 componentes primários", () => {
-			const primaryCount = Object.values(componentRegistry.components).filter(
-				(m) => m.type === "primary",
-			).length;
+			const primaryCount = Object.values(componentRegistry.components).filter((m) => m.type === "primary").length;
 			expect(primaryCount).toBe(42);
 		});
 
 		it("deve ter 29 sub-componentes", () => {
-			const subCount = Object.values(componentRegistry.components).filter(
-				(m) => m.type === "sub",
-			).length;
+			const subCount = Object.values(componentRegistry.components).filter((m) => m.type === "sub").length;
 			expect(subCount).toBe(29);
 		});
 
 		it("deve ter componentes em todas as 8 categorias", () => {
-			const categories = new Set(
-				Object.values(componentRegistry.components).map((m) => m.category),
-			);
+			const categories = new Set(Object.values(componentRegistry.components).map((m) => m.category));
 			expect(categories.size).toBe(8);
 			expect(categories).toContain("layout");
 			expect(categories).toContain("form");
@@ -293,16 +275,12 @@ describe("Component Manifest Validation", () => {
 		it("todos os componentes primários devem ter docs ou info de ausência", () => {
 			const result = validateRegistry(componentRegistry);
 
-			const primaryComponents = Object.entries(
-				componentRegistry.components,
-			).filter(([_, m]) => m.type === "primary");
+			const primaryComponents = Object.entries(componentRegistry.components).filter(([_, m]) => m.type === "primary");
 
 			for (const [name, manifest] of primaryComponents) {
 				if (!manifest.docs) {
 					// Deve ter warning sobre ausência de documentação
-					const docsWarnings = result.issues.filter(
-						(i) => i.component === name && i.category === "docs",
-					);
+					const docsWarnings = result.issues.filter((i) => i.component === name && i.category === "docs");
 					expect(docsWarnings.length).toBeGreaterThanOrEqual(0);
 				}
 			}

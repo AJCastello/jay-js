@@ -4,6 +4,8 @@
  * Public exports for the component manifest system
  */
 
+// Component Registry
+export { componentRegistry } from "./components";
 // Types
 export type {
 	ComponentCategory,
@@ -13,10 +15,7 @@ export type {
 	ComponentRegistry,
 	HandlerDependency,
 } from "./types";
-
-// Component Registry
-export { componentRegistry } from "./components";
-
+export type { ValidationIssue, ValidationResult } from "./validate";
 // Validation utilities
 export {
 	detectCircularDependencies,
@@ -26,5 +25,3 @@ export {
 	validateDependencies,
 	validateRegistry,
 } from "./validate";
-
-export type { ValidationIssue, ValidationResult } from "./validate";

@@ -1,9 +1,4 @@
-import type {
-	ComponentCategory,
-	ComponentDependencies,
-	ComponentManifest,
-	ComponentRegistry,
-} from "./types";
+import type { ComponentCategory, ComponentManifest, ComponentRegistry } from "./types";
 
 /**
  * Validation utilities for Jay.js Component Manifest
@@ -222,9 +217,7 @@ export function validateComponent(
 /**
  * Valida dependências entre componentes
  */
-export function validateDependencies(
-	registry: ComponentRegistry,
-): ValidationIssue[] {
+export function validateDependencies(registry: ComponentRegistry): ValidationIssue[] {
 	const issues: ValidationIssue[] = [];
 
 	// Verifica componentes órfãos (sub-componentes sem parent)
@@ -278,8 +271,7 @@ export function validateDependencies(
 					severity: "error",
 					component: name,
 					category: "npm",
-					message:
-						'Componente usa "cn" mas não declara dependências npm necessárias',
+					message: 'Componente usa "cn" mas não declara dependências npm necessárias',
 					details: 'Deve incluir "clsx" e "tailwind-merge"',
 				});
 			}
@@ -292,9 +284,7 @@ export function validateDependencies(
 /**
  * Detecta dependências circulares entre componentes
  */
-export function detectCircularDependencies(
-	registry: ComponentRegistry,
-): ValidationIssue[] {
+export function detectCircularDependencies(registry: ComponentRegistry): ValidationIssue[] {
 	const issues: ValidationIssue[] = [];
 	const visited = new Set<string>();
 	const recursionStack = new Set<string>();
@@ -378,9 +368,7 @@ export function formatValidationReport(result: ValidationResult): string {
 		if (errors.length > 0) {
 			lines.push("ERRORS:");
 			for (const issue of errors) {
-				lines.push(
-					`  ✗ [${issue.component}] ${issue.category}: ${issue.message}`,
-				);
+				lines.push(`  ✗ [${issue.component}] ${issue.category}: ${issue.message}`);
 				if (issue.details) {
 					lines.push(`    Details: ${issue.details}`);
 				}
@@ -391,9 +379,7 @@ export function formatValidationReport(result: ValidationResult): string {
 		if (warnings.length > 0) {
 			lines.push("WARNINGS:");
 			for (const issue of warnings) {
-				lines.push(
-					`  ⚠ [${issue.component}] ${issue.category}: ${issue.message}`,
-				);
+				lines.push(`  ⚠ [${issue.component}] ${issue.category}: ${issue.message}`);
 				if (issue.details) {
 					lines.push(`    Details: ${issue.details}`);
 				}
@@ -404,9 +390,7 @@ export function formatValidationReport(result: ValidationResult): string {
 		if (info.length > 0) {
 			lines.push("INFO:");
 			for (const issue of info) {
-				lines.push(
-					`  ℹ [${issue.component}] ${issue.category}: ${issue.message}`,
-				);
+				lines.push(`  ℹ [${issue.component}] ${issue.category}: ${issue.message}`);
 				if (issue.details) {
 					lines.push(`    Details: ${issue.details}`);
 				}

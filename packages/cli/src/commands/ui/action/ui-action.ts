@@ -1,13 +1,7 @@
 import { faceChalk, log } from "../../../utils/terminal.js";
-import {
-	downloadComponents,
-	type DownloadOptions,
-} from "../modules/download-components.js";
+import { type DownloadOptions, downloadComponents } from "../modules/download-components.js";
 
-export async function ui(
-	components: string[],
-	options: DownloadOptions = {},
-) {
+export async function ui(components: string[], options: DownloadOptions = {}) {
 	try {
 		const componentList = components.join(", ");
 		log`{bold 📦 Instalando componentes:} {cyan ${componentList}}`;

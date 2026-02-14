@@ -1,9 +1,5 @@
-import type {
-	ComponentManifest,
-	ComponentRegistry,
-	HandlerDependency,
-} from "../manifests/types";
 import { componentRegistry } from "../manifests/components";
+import type { ComponentRegistry, HandlerDependency } from "../manifests/types";
 
 /**
  * Resultado da resolução de dependências
@@ -58,15 +54,8 @@ export interface ResolutionOptions {
  * // result.utils = ['cn']
  * ```
  */
-export function resolveDependencies(
-	componentNames: string[],
-	options: ResolutionOptions = {},
-): ResolutionResult {
-	const {
-		includeOptional = false,
-		componentsOnly = false,
-		registry = componentRegistry,
-	} = options;
+export function resolveDependencies(componentNames: string[], options: ResolutionOptions = {}): ResolutionResult {
+	const { includeOptional = false, componentsOnly = false, registry = componentRegistry } = options;
 
 	const components = new Set<string>();
 	const handlers = new Map<string, HandlerDependency>();
@@ -85,24 +74,12 @@ export function resolveDependencies(
 
 	// Resolver dependências para cada componente
 	for (const name of componentNames) {
-		const node = resolveComponent(
-			name,
-			registry,
-			components,
-			handlers,
-			utils,
-			npm,
-			includeOptional,
-			componentsOnly,
-		);
+		const node = resolveComponent(name, registry, components, handlers, utils, npm, includeOptional, componentsOnly);
 		tree.push(node);
 	}
 
 	// Ordenar componentes para instalação (dependências primeiro)
-	const orderedComponents = topologicalSort(
-		Array.from(components),
-		registry,
-	);
+	const orderedComponents = topologicalSort(Array.from(components), registry);
 
 	return {
 		components: orderedComponents,
@@ -218,10 +195,7 @@ function resolveComponent(
  *
  * Garante que sub-componentes sejam instalados antes dos componentes que os utilizam
  */
-function topologicalSort(
-	componentNames: string[],
-	registry: ComponentRegistry,
-): string[] {
+function topologicalSort(componentNames: string[], registry: ComponentRegistry): string[] {
 	const visited = new Set<string>();
 	const result: string[] = [];
 
@@ -258,10 +232,7 @@ function topologicalSort(
  * @param indent - Nível de indentação
  * @returns Linhas formatadas para exibição
  */
-export function formatDependencyTree(
-	tree: DependencyNode[],
-	indent = 0,
-): string[] {
+export function formatDependencyTree(tree: DependencyNode[], indent = 0): string[] {
 	const lines: string[] = [];
 	const prefix = "  ".repeat(indent);
 
