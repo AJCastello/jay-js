@@ -1,56 +1,68 @@
-import { expandedState, heightsState, toast as toastApi, toastsState } from "../../handlers/handle-toast";
+import { toast as toastApi, toastsState } from "../../handlers/handle-toast";
+import { cn } from "../../utils/cn";
 import type { ToasterProps } from "./toast.types";
 import { ToastItem } from "./toast-item";
 import "./toast.css";
 
 export function Toast(config: ToasterProps = {}): HTMLElement {
-	const container = document.createElement("div");
-	container.className = "jayjs-toast-container";
-	container.dataset.position = config.position || "top-right";
-
-	if (config.className) {
-		container.className += ` ${config.className}`;
-	}
-
-	if (config.style) {
-		Object.assign(container.style, config.style);
-	}
-
+	const instanceId = Math.random().toString(36).slice(2, 9);
 	const heightsMap = new Map<string, number>();
+	let expanded = config.expand || false;
+	const visibleToasts = config.visibleToasts || 3;
+	const position = config.position || "top-right";
+	const isBottom = position.startsWith("bottom");
 
 	const updateHeights = (id: string, height: number) => {
 		const current = heightsMap.get(id);
 		if (current === height) return;
 		heightsMap.set(id, height);
-		heightsState.set(new Map(heightsMap), { silent: true });
+		updatePositions();
 	};
 
 	const dismissToast = (id: string) => {
-		const toastElement = container.querySelector(`[data-toast-id="${id}"]`);
-		if (toastElement) {
-			(toastElement as HTMLElement).dataset.removing = "true";
+		const toastEl = container.querySelector(`[data-toast-id="${id}"]`) as HTMLElement | null;
+		if (toastEl) {
+			toastEl.dataset.removing = "true";
 			setTimeout(() => {
-				toastElement.remove();
+				toastEl.remove();
 				heightsMap.delete(id);
+				updatePositions();
 			}, 200);
 		}
 		toastApi.dismiss(id);
 	};
 
-	container.addEventListener("mouseenter", () => {
-		expandedState.set(true);
-	});
+	function updatePositions() {
+		const items = Array.from(
+			container.querySelectorAll("[data-toast-id]:not([data-removing='true'])"),
+		) as HTMLElement[];
 
-	container.addEventListener("mouseleave", () => {
-		expandedState.set(false);
-	});
+		for (let i = 0; i < items.length; i++) {
+			const el = items[i];
+			const isLast = i === items.length - 1;
 
-	const visibleToasts = config.visibleToasts || 3;
+			el.dataset.expanded = (expanded || isLast).toString();
 
-	const render = () => {
+			if (!expanded && !isLast) {
+				let offset = 0;
+				for (let j = i + 1; j < items.length; j++) {
+					const jId = items[j].dataset.toastId;
+					if (jId) {
+						const h = heightsMap.get(jId) || 0;
+						offset += h + 8;
+					}
+				}
+				el.style.setProperty("--offset-y", `${isBottom ? offset : -offset}px`);
+				el.style.setProperty("--toast-scale", `${1 - (items.length - 1 - i) * 0.03}`);
+			} else {
+				el.style.removeProperty("--offset-y");
+				el.style.removeProperty("--toast-scale");
+			}
+		}
+	}
+
+	function render() {
 		const toasts = toastsState.get();
-		const expanded = expandedState.get();
-
 		const toastsToShow = toasts.slice(-visibleToasts);
 
 		const existingIds = new Set(
@@ -68,63 +80,60 @@ export function Toast(config: ToasterProps = {}): HTMLElement {
 					setTimeout(() => {
 						element.remove();
 						heightsMap.delete(id);
+						updatePositions();
 					}, 200);
 				}
 			}
 		}
 
-		for (let i = 0; i < toastsToShow.length; i++) {
-			const t = toastsToShow[i];
-			const existingElement = container.querySelector(`[data-toast-id="${t.id}"]`);
+		for (const t of toastsToShow) {
+			const existing = container.querySelector(`[data-toast-id="${t.id}"]`);
 
-			if (!existingElement) {
+			if (!existing) {
 				const toastElement = ToastItem({
 					toast: t,
 					config,
-					index: i,
-					totalToasts: toastsToShow.length,
-					heights: heightsState.get(),
-					expanded,
+					position,
 					onHeightUpdate: updateHeights,
 					onDismiss: dismissToast,
 				});
-
 				toastElement.dataset.toastId = t.id;
 				container.appendChild(toastElement);
-			} else {
-				const htmlElement = existingElement as HTMLElement;
-				htmlElement.dataset.expanded = (expanded || i === toastsToShow.length - 1).toString();
 			}
 		}
-	};
 
-	toastsState.sub("toast-renderer", render, true);
-	expandedState.sub("toast-expanded-renderer", render);
-
-	observeRemoval(container, () => {
-		toastsState.unsub("toast-renderer");
-		expandedState.unsub("toast-expanded-renderer");
-	});
-
-	return container;
-}
-
-function observeRemoval(element: HTMLElement, callback: () => void): () => void {
-	const observer = new MutationObserver((mutations) => {
-		for (const mutation of mutations) {
-			for (const removed of Array.from(mutation.removedNodes)) {
-				if (removed === element) {
-					callback();
-					observer.disconnect();
-					return;
-				}
-			}
-		}
-	});
-
-	if (element.parentNode) {
-		observer.observe(element.parentNode, { childList: true });
+		requestAnimationFrame(() => updatePositions());
 	}
 
-	return () => observer.disconnect();
+	const container = (
+		<div
+			className={cn("jayjs-toast-container", config.className)}
+			dataset={{ position }}
+			onmouseenter={() => {
+				expanded = true;
+				updatePositions();
+			}}
+			onmouseleave={() => {
+				expanded = config.expand || false;
+				updatePositions();
+			}}
+			onmount={() => {
+				toastsState.sub(`toast-renderer-${instanceId}`, render, true);
+
+				return () => {
+					toastsState.unsub(`toast-renderer-${instanceId}`);
+				};
+			}}
+		/>
+	) as HTMLElement;
+
+	if (config.style) {
+		Object.assign(container.style, config.style);
+	}
+
+	if (config.offset) {
+		container.style.setProperty("--toast-offset", config.offset);
+	}
+
+	return container;
 }

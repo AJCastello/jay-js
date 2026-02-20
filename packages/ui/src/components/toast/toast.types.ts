@@ -14,6 +14,7 @@ export type ToastClassNames = {
 	actionButton?: string;
 	cancelButton?: string;
 	closeButton?: string;
+	icon?: string;
 	success?: string;
 	error?: string;
 	warning?: string;
@@ -27,7 +28,6 @@ export type ToastT = {
 	message: string | HTMLElement;
 	description?: string | HTMLElement;
 	duration?: number;
-	position?: ToastPosition;
 	icon?: HTMLElement | string;
 	action?: ActionButtonProps;
 	cancel?: ActionButtonProps;
@@ -66,19 +66,5 @@ export type ToasterProps = {
 	className?: string;
 	style?: Partial<CSSStyleDeclaration>;
 	offset?: string;
-	theme?: "light" | "dark" | "system";
 	classNames?: ToastClassNames;
-	pauseWhenPageIsHidden?: boolean;
 };
-
-export type ToastHeights = {
-	[key: string]: number;
-};
-
-export type ToastState = {
-	toasts: ToastT[];
-	heights: ToastHeights;
-	expanded: boolean;
-};
-
-export type ToastActionType = "ADD" | "UPDATE" | "REMOVE" | "REMOVE_ALL" | "SET_HEIGHT" | "SET_EXPANDED";

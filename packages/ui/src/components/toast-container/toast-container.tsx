@@ -13,9 +13,7 @@ export function ToastContainer(props: ToasterProps = {}): HTMLElement {
 		className: props.className,
 		style: props.style,
 		offset: props.offset,
-		theme: props.theme || "system",
 		classNames: props.classNames,
-		pauseWhenPageIsHidden: props.pauseWhenPageIsHidden !== undefined ? props.pauseWhenPageIsHidden : true,
 	};
 
 	setDefaultDuration(config.duration || 4000);

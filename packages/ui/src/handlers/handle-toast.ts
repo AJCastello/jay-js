@@ -9,8 +9,6 @@ function generateToastId(): string {
 }
 
 const toastsState = state<ToastT[]>([]);
-const heightsState = state<Map<string, number>>(new Map());
-const expandedState = state<boolean>(false);
 
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 
@@ -48,13 +46,6 @@ function dismissToast(id: string): void {
 	}
 
 	toastsState.set((toasts) => toasts.filter((t) => t.id !== id));
-
-	const currentHeights = heightsState.get();
-	if (currentHeights.has(id)) {
-		const newHeights = new Map(currentHeights);
-		newHeights.delete(id);
-		heightsState.set(newHeights, { silent: true });
-	}
 }
 
 function updateToast(id: string, data: Partial<ToastT>): void {
@@ -201,5 +192,5 @@ toast.dismiss = (id?: string): void => {
 	dismissToast(id);
 };
 
-export { toast, toastsState, heightsState, expandedState, setDefaultDuration };
+export { toast, toastsState, setDefaultDuration };
 export type { ExternalToast, ToasterProps, ToastT } from "../components/toast/toast.types";

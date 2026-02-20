@@ -39,6 +39,8 @@
 }
 
 .jayjs-toast-container {
+	--toast-offset: 1rem;
+
 	position: fixed;
 	z-index: 9999;
 	pointer-events: none;
@@ -50,35 +52,35 @@
 }
 
 .jayjs-toast-container[data-position="top-left"] {
-	top: 1rem;
-	left: 1rem;
+	top: var(--toast-offset);
+	left: var(--toast-offset);
 }
 
 .jayjs-toast-container[data-position="top-center"] {
-	top: 1rem;
+	top: var(--toast-offset);
 	left: 50%;
 	transform: translateX(-50%);
 }
 
 .jayjs-toast-container[data-position="top-right"] {
-	top: 1rem;
-	right: 1rem;
+	top: var(--toast-offset);
+	right: var(--toast-offset);
 }
 
 .jayjs-toast-container[data-position="bottom-left"] {
-	bottom: 1rem;
-	left: 1rem;
+	bottom: var(--toast-offset);
+	left: var(--toast-offset);
 }
 
 .jayjs-toast-container[data-position="bottom-center"] {
-	bottom: 1rem;
+	bottom: var(--toast-offset);
 	left: 50%;
 	transform: translateX(-50%);
 }
 
 .jayjs-toast-container[data-position="bottom-right"] {
-	bottom: 1rem;
-	right: 1rem;
+	bottom: var(--toast-offset);
+	right: var(--toast-offset);
 }
 
 .jayjs-toast {
@@ -95,6 +97,7 @@
 
 .jayjs-toast[data-removing="true"] {
 	animation: toast-exit 0.2s ease-out forwards;
+	pointer-events: none;
 }
 
 .jayjs-toast[data-swiping="true"] {
@@ -110,7 +113,11 @@
 }
 
 .jayjs-toast:not(:last-child):not([data-expanded="true"]) {
-	transform: scale(0.97) translateY(var(--offset-y, 0));
+	transform: scale(var(--toast-scale, 0.97)) translateY(var(--offset-y, 0));
+}
+
+.jayjs-toast:not(:last-child)[data-expanded="true"] {
+	transform: scale(1) translateY(0);
 }
 
 .jayjs-toast-content {

@@ -61,6 +61,12 @@ export type TState<T> = {
 	 * Accessor property for the state value
 	 */
 	value: T;
+
+	/**
+	 * Returns the raw underlying data without proxy wrapping.
+	 * Safe for JSON.stringify and other operations that should not trigger subscriptions.
+	 */
+	toRaw: () => T;
 };
 
 /**

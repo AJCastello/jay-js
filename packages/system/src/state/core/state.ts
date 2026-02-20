@@ -406,6 +406,10 @@ export const state = <T>(data: T): TState<T> => {
 		set value(newData: T) {
 			this.set(newData);
 		},
+
+		toRaw: (): T => {
+			return _data;
+		},
 	};
 
 	return state;

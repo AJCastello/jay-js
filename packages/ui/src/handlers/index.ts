@@ -17,4 +17,4 @@ export * from "./handle-modal.js";
  * @see handleModal
  */
 export { handleModal as useModal } from "./handle-modal.js";
-export { expandedState, heightsState, setDefaultDuration, toast, toastsState } from "./handle-toast.js";
+export { setDefaultDuration, toast, toastsState } from "./handle-toast.js";
