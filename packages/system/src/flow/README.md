@@ -40,56 +40,6 @@ import { Show } from '@jay-js/system';
 
 ---
 
-### `<Switch>` / `<Match>`
-
-Multiple exclusive conditions - renders the first matching case.
-
-```tsx
-import { Switch, Match } from '@jay-js/system';
-
-// Basic routing example
-<Switch fallback={<NotFound />}>
-  <Match when={() => route.value === 'home'}>
-    <Home />
-  </Match>
-  <Match when={() => route.value === 'about'}>
-    <About />
-  </Match>
-  <Match when={() => route.value === 'contact'}>
-    <Contact />
-  </Match>
-</Switch>
-
-// With query states
-<Switch>
-  <Match when={() => query.isLoading}>
-    <Spinner />
-  </Match>
-  <Match when={() => query.isError}>
-    {(error) => <ErrorMessage error={error} />}
-  </Match>
-  <Match when={() => query.isSuccess}>
-    <Content data={query.data} />
-  </Match>
-</Switch>
-```
-
-#### Switch Props
-
-| Prop | Type | Description |
-|------|------|-------------|
-| `fallback` | `JSXElement` | Content when no Match conditions are truthy. |
-| `children` | `Match[]` | Match components to evaluate. |
-
-#### Match Props
-
-| Prop | Type | Description |
-|------|------|-------------|
-| `when` | `T \| (() => T)` | Condition to evaluate. |
-| `children` | `JSXElement \| ((value: T) => JSXElement)` | Content or render function. |
-
----
-
 ### `<Each>`
 
 Declarative list iteration with efficient keyed updates.
@@ -139,7 +89,7 @@ import { Each } from '@jay-js/system';
 ## Complete Example
 
 ```tsx
-import { Show, Switch, Match, Each, query, state } from '@jay-js/system';
+import { Show, Each, query, state } from '@jay-js/system';
 
 interface User {
   id: number;
@@ -167,58 +117,54 @@ const UsersList = () => (
     </select>
 
     {/* Query state handling */}
-    <Switch>
-      <Match when={() => usersQuery.isLoading}>
-        <div class="skeleton-list">
-          <div class="skeleton-item" />
-          <div class="skeleton-item" />
-          <div class="skeleton-item" />
-        </div>
-      </Match>
+    <Show when={() => usersQuery.isLoading}>
+      <div class="skeleton-list">
+        <div class="skeleton-item" />
+        <div class="skeleton-item" />
+        <div class="skeleton-item" />
+      </div>
+    </Show>
 
-      <Match when={() => usersQuery.isError}>
-        <div class="error-state">
-          <p>Failed to load users: {() => usersQuery.error?.message}</p>
-          <button onclick={() => usersQuery.refetch()}>
-            Try Again
-          </button>
-        </div>
-      </Match>
+    <Show when={() => usersQuery.isError}>
+      <div class="error-state">
+        <p>Failed to load users: {() => usersQuery.error?.message}</p>
+        <button onclick={() => usersQuery.refetch()}>
+          Try Again
+        </button>
+      </div>
+    </Show>
 
-      <Match when={() => usersQuery.isSuccess}>
-        <div class="users-content">
-          {/* Background refresh indicator */}
-          <Show when={() => usersQuery.isFetching}>
-            <span class="refresh-indicator">Refreshing...</span>
-          </Show>
+    <Show when={() => usersQuery.isSuccess}>
+      <div class="users-content">
+        <Show when={() => usersQuery.isFetching}>
+          <span class="refresh-indicator">Refreshing...</span>
+        </Show>
 
-          {/* Filtered user list */}
-          <Each
-            data={() => {
-              const users = usersQuery.data ?? [];
-              const role = filterRole.value;
-              return role === 'all'
-                ? users
-                : users.filter(u => u.role === role);
-            }}
-            key="id"
-            fallback={<p class="empty">No users match the filter</p>}
-          >
-            {(user) => (
-              <div class="user-card">
-                <div class="user-info">
-                  <strong>{user.name}</strong>
-                  <span class="email">{user.email}</span>
-                </div>
-                <Show when={() => user.role === 'admin'}>
-                  <span class="badge admin">Admin</span>
-                </Show>
+        <Each
+          data={() => {
+            const users = usersQuery.data ?? [];
+            const role = filterRole.value;
+            return role === 'all'
+              ? users
+              : users.filter(u => u.role === role);
+          }}
+          key="id"
+          fallback={<p class="empty">No users match the filter</p>}
+        >
+          {(user) => (
+            <div class="user-card">
+              <div class="user-info">
+                <strong>{user.name}</strong>
+                <span class="email">{user.email}</span>
               </div>
-            )}
-          </Each>
-        </div>
-      </Match>
-    </Switch>
+              <Show when={() => user.role === 'admin'}>
+                <span class="badge admin">Admin</span>
+              </Show>
+            </div>
+          )}
+        </Each>
+      </div>
+    </Show>
   </div>
 );
 ```

@@ -4,7 +4,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { state } from "../../state/core/state.js";
 import { Show } from "../show.js";
-import { Switch, Match } from "../switch.js";
 import { Each } from "../each.js";
 
 // Helper to wait for microtasks
@@ -108,118 +107,6 @@ describe("Flow Control Components", () => {
 			await waitForEffects();
 
 			expect(container.textContent).toBe("Static true");
-		});
-	});
-
-	describe("Switch/Match", () => {
-		it("should render first matching case", async () => {
-			const status = state("loading");
-
-			const node = Switch({
-				children: [
-					Match({
-						when: () => status.value === "loading",
-						children: document.createTextNode("Loading..."),
-					}),
-					Match({
-						when: () => status.value === "success",
-						children: document.createTextNode("Success!"),
-					}),
-					Match({
-						when: () => status.value === "error",
-						children: document.createTextNode("Error!"),
-					}),
-				],
-			});
-
-			container.appendChild(node);
-			await waitForEffects();
-
-			expect(container.textContent).toBe("Loading...");
-		});
-
-		it("should switch between cases reactively", async () => {
-			const status = state("loading");
-
-			const node = Switch({
-				children: [
-					Match({
-						when: () => status.value === "loading",
-						children: document.createTextNode("Loading..."),
-					}),
-					Match({
-						when: () => status.value === "success",
-						children: document.createTextNode("Success!"),
-					}),
-				],
-			});
-
-			container.appendChild(node);
-			await waitForEffects();
-
-			expect(container.textContent).toBe("Loading...");
-
-			status.value = "success";
-			await waitForEffects();
-
-			expect(container.textContent).toBe("Success!");
-		});
-
-		it("should render fallback when no match", async () => {
-			const status = state("unknown");
-
-			const node = Switch({
-				fallback: document.createTextNode("Not found"),
-				children: [
-					Match({
-						when: () => status.value === "loading",
-						children: document.createTextNode("Loading..."),
-					}),
-				],
-			});
-
-			container.appendChild(node);
-			await waitForEffects();
-
-			expect(container.textContent).toBe("Not found");
-		});
-
-		it("should only render first truthy match", async () => {
-			const node = Switch({
-				children: [
-					Match({
-						when: () => true,
-						children: document.createTextNode("First"),
-					}),
-					Match({
-						when: () => true,
-						children: document.createTextNode("Second"),
-					}),
-				],
-			});
-
-			container.appendChild(node);
-			await waitForEffects();
-
-			expect(container.textContent).toBe("First");
-		});
-
-		it("should pass value to match render function", async () => {
-			const count = state(5);
-
-			const node = Switch({
-				children: [
-					Match({
-						when: () => (count.value > 0 ? count.value : false),
-						children: (n) => document.createTextNode(`Count: ${n}`),
-					}),
-				],
-			});
-
-			container.appendChild(node);
-			await waitForEffects();
-
-			expect(container.textContent).toBe("Count: 5");
 		});
 	});
 

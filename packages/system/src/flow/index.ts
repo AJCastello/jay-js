@@ -8,12 +8,9 @@
  */
 
 export { Show } from "./show.js";
-export { Switch, Match } from "./switch.js";
 export { Each } from "./each.js";
 export type {
 	ShowProps,
-	SwitchProps,
-	MatchProps,
 	EachProps,
 	Accessor,
 	MaybeAccessor,

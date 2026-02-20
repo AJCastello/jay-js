@@ -55,37 +55,6 @@ export type ShowProps<T> = {
 };
 
 /**
- * Props for the Switch component
- */
-export type SwitchProps = {
-	/**
-	 * Fallback content when no Match conditions are truthy
-	 */
-	fallback?: JSXElement;
-
-	/**
-	 * Match components as children
-	 */
-	children: JSXElement | JSXElement[];
-};
-
-/**
- * Props for the Match component
- */
-export type MatchProps<T> = {
-	/**
-	 * Condition to evaluate. When truthy, this match is selected.
-	 */
-	when: MaybeAccessor<T | null | undefined | false>;
-
-	/**
-	 * Content to render when this match is selected.
-	 * Can be a render function that receives the resolved value.
-	 */
-	children: JSXElement | ((item: NonNullable<T>) => JSXElement);
-};
-
-/**
  * Key selector for Each component
  */
 export type KeySelector<T> = keyof T | ((item: T, index: number) => string | number | symbol);
@@ -110,16 +79,4 @@ export type EachProps<T extends object> = {
 	children: (item: T, index: number) => JSXElement;
 };
 
-/**
- * Internal marker for Match component identification
- */
-export const MATCH_MARKER = Symbol("jayjs-match");
 
-/**
- * Internal type for Match component with marker
- */
-export type MatchComponent<T> = {
-	[MATCH_MARKER]: true;
-	when: MaybeAccessor<T | null | undefined | false>;
-	children: JSXElement | ((item: NonNullable<T>) => JSXElement);
-};
