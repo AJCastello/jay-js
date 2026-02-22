@@ -1,0 +1,9 @@
+{
+  "name": "@jay-js/elements",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/elements/src",
+  "projectType": "library",
+  "implicitDependencies": ["@jay-js/system"],
+  "targets": {},
+  "tags": ["scope:elements", "type:library", "deprecated"]
+}

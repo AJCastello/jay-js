@@ -1,0 +1,9 @@
+{
+  "name": "@jay-js/jsx",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/jsx/src",
+  "projectType": "library",
+  "implicitDependencies": ["@jay-js/system"],
+  "targets": {},
+  "tags": ["scope:jsx", "type:library", "deprecated"]
+}
