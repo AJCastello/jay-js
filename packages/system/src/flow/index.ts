@@ -7,14 +7,14 @@
  * @module @jay-js/system/flow
  */
 
-export { Show } from "./show.js";
 export { Each } from "./each.js";
+export { Show } from "./show.js";
 export type {
-	ShowProps,
-	EachProps,
 	Accessor,
-	MaybeAccessor,
-	KeySelector,
+	EachProps,
 	FlowChildren,
 	JSXElement,
+	KeySelector,
+	MaybeAccessor,
+	ShowProps,
 } from "./types.js";

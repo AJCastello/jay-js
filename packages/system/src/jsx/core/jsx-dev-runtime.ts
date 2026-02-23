@@ -16,7 +16,9 @@ export interface JSXProps {
 /**
  * Type definition for JSX component function
  */
-export type JSXComponent = (props: JSXProps) => HTMLElement | DocumentFragment | Promise<HTMLElement | DocumentFragment>;
+export type JSXComponent = (
+	props: JSXProps,
+) => HTMLElement | DocumentFragment | Promise<HTMLElement | DocumentFragment>;
 
 /**
  * JSX Development transformation function

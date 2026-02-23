@@ -26,20 +26,20 @@ const derivedSourceCleanups = new Map<number, Array<() => void>>();
 /**
  * Creates a derived state that automatically recalculates whenever states
  * accessed within the function change.
- * 
+ *
  * The derived state includes a dispose() method for manual cleanup and
  * automatic cleanup via FinalizationRegistry when garbage collected.
  *
  * @template T Type of derived value
  * @param fn Function that calculates the derived value
  * @returns A derived state that updates when any dependency changes
- * 
+ *
  * @example
  * ```typescript
  * const firstName = state("John");
  * const lastName = state("Doe");
  * const fullName = derived(() => `${firstName.value} ${lastName.value}`);
- * 
+ *
  * // When no longer needed:
  * fullName.dispose();
  * ```
@@ -60,7 +60,7 @@ export function derived<T>(fn: () => T): TDerivedState<T> {
 	// Add metadata for unique hash generation
 	(effectFn as any)[DERIVED_MARKER] = true;
 	(effectFn as any)._derivedId = derivedId;
-	
+
 	// Add method to register source cleanup (called by state.subscribeEffect)
 	(effectFn as any)._registerSourceCleanup = (cleanup: () => void) => {
 		const cleanups = derivedSourceCleanups.get(derivedId);
@@ -75,10 +75,10 @@ export function derived<T>(fn: () => T): TDerivedState<T> {
 	const performCleanup = () => {
 		if (disposed) return;
 		disposed = true;
-		
+
 		// Clean up listeners of the derived state
 		derivedState.clear();
-		
+
 		// Clean up subscriptions in source states
 		const cleanups = derivedSourceCleanups.get(derivedId);
 		if (cleanups) {
@@ -91,7 +91,7 @@ export function derived<T>(fn: () => T): TDerivedState<T> {
 
 	// Add dispose method
 	derivedState.dispose = performCleanup;
-	
+
 	// Add disposed getter
 	Object.defineProperty(derivedState, "disposed", {
 		get: () => disposed,

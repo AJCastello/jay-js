@@ -30,7 +30,7 @@ export type JSXElement = Node | string | number | boolean | Promise<HTMLElement 
  */
 export type FlowChildren<T = void> = T extends void
 	? JSXElement | JSXElement[]
-	: ((item: T) => JSXElement | JSXElement[]);
+	: (item: T) => JSXElement | JSXElement[];
 
 /**
  * Props for the Show component
@@ -78,5 +78,3 @@ export type EachProps<T extends object> = {
 	 */
 	children: (item: T, index: number) => JSXElement;
 };
-
-
