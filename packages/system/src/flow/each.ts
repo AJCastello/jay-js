@@ -33,6 +33,6 @@ import type { EachProps } from "./types.js";
  * ```
  */
 export function Each<T extends object>(props: EachProps<T>): DocumentFragment {
-	const { data, key, children } = props;
-	return eachFn(data, key, children);
+	const { data, key, children, fallback } = props;
+	return eachFn(data, key, children, fallback);
 }

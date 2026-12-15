@@ -82,6 +82,7 @@ export function each<T extends object>(
 	getter: () => Array<T> | ReadonlyArray<T> | null | undefined,
 	key: TKeySelector<T>,
 	render: (item: T, index: number) => any,
+	fallback?: any,
 ): DocumentFragment {
 	const start = document.createComment("jayjs-each-start");
 	const end = document.createComment("jayjs-each-end");
@@ -126,6 +127,33 @@ export function each<T extends object>(
 	};
 
 	const cache = new Map<TKey, Entry>();
+
+	let fallbackNodes: Node[] = [];
+	let fallbackActive = false;
+
+	function removeFallback() {
+		for (const node of fallbackNodes) {
+			if ((node as any).remove) {
+				(node as any).remove();
+			} else if (node.parentNode) {
+				node.parentNode.removeChild(node);
+			}
+		}
+		fallbackNodes = [];
+		fallbackActive = false;
+	}
+
+	function insertFallback() {
+		if (fallback === undefined || fallback === null) return;
+		const nodes = normalizeChildrenToNodes(fallback);
+		const parent = start.parentNode;
+		if (!parent) return;
+		for (const node of nodes) {
+			parent.insertBefore(node, end);
+		}
+		fallbackNodes = nodes;
+		fallbackActive = true;
+	}
 
 	function nextManagedSibling(after: ChildNode): ChildNode {
 		let n = after.nextSibling;
@@ -256,6 +284,21 @@ export function each<T extends object>(
 		const listProxy = getter() ?? [];
 		const length = (listProxy as any).length ?? 0;
 		void (listProxy as any).length; // subscribe only to array length changes
+
+		if (length === 0) {
+			for (const [cachedKey, entry] of cache) {
+				removeEntry(entry);
+				cache.delete(cachedKey);
+			}
+			if (!fallbackActive) {
+				insertFallback();
+			}
+			return;
+		}
+
+		if (fallbackActive) {
+			removeFallback();
+		}
 
 		keyToIndex.clear();
 		untrack(() => {

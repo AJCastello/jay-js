@@ -173,5 +173,99 @@ describe("Flow Control Components", () => {
 			expect(container.textContent).toContain("1:2");
 			expect(container.textContent).toContain("2:3");
 		});
+
+		it("should render fallback when data returns empty array", async () => {
+			const node = Each({
+				data: () => [],
+				key: "id" as any,
+				fallback: document.createTextNode("No items"),
+				children: (item: any) => document.createTextNode(item.name),
+			});
+
+			container.appendChild(node);
+			await waitForEffects();
+
+			expect(container.textContent).toContain("No items");
+		});
+
+		it("should render fallback when data returns null", async () => {
+			const node = Each({
+				data: () => null,
+				key: "id" as any,
+				fallback: document.createTextNode("Empty"),
+				children: (item: any) => document.createTextNode(item.name),
+			});
+
+			container.appendChild(node);
+			await waitForEffects();
+
+			expect(container.textContent).toContain("Empty");
+		});
+
+		it("should remove fallback when list becomes non-empty", async () => {
+			const items = state<{ id: number; name: string }[]>([]);
+
+			const node = Each({
+				data: () => items.value,
+				key: "id",
+				fallback: document.createTextNode("No items"),
+				children: (item) => {
+					const span = document.createElement("span");
+					span.textContent = item.name;
+					return span;
+				},
+			});
+
+			container.appendChild(node);
+			await waitForEffects();
+
+			expect(container.textContent).toContain("No items");
+
+			items.value = [{ id: 1, name: "Alice" }];
+			await waitForEffects();
+
+			expect(container.textContent).not.toContain("No items");
+			expect(container.textContent).toContain("Alice");
+		});
+
+		it("should show fallback again when list becomes empty", async () => {
+			const items = state([{ id: 1, name: "Alice" }]);
+
+			const node = Each({
+				data: () => items.value,
+				key: "id",
+				fallback: document.createTextNode("No items"),
+				children: (item) => {
+					const span = document.createElement("span");
+					span.textContent = item.name;
+					return span;
+				},
+			});
+
+			container.appendChild(node);
+			await waitForEffects();
+
+			expect(container.textContent).toContain("Alice");
+			expect(container.textContent).not.toContain("No items");
+
+			items.value = [];
+			await waitForEffects();
+
+			expect(container.textContent).toContain("No items");
+			expect(container.querySelectorAll("span").length).toBe(0);
+		});
+
+		it("should work with empty list and no fallback prop", async () => {
+			const node = Each({
+				data: () => [],
+				key: "id" as any,
+				children: (item: any) => document.createTextNode(item.name),
+			});
+
+			container.appendChild(node);
+			await waitForEffects();
+
+			expect(container.textContent).toBe("");
+		});
 	});
 });

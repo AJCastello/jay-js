@@ -74,6 +74,11 @@ export type EachProps<T extends object> = {
 	key: KeySelector<T>;
 
 	/**
+	 * Content to render when array is empty or null
+	 */
+	fallback?: JSXElement;
+
+	/**
 	 * Render function for each item
 	 */
 	children: (item: T, index: number) => JSXElement;
